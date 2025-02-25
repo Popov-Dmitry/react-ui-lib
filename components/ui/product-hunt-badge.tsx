@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, MouseEvent } from "react";
 import { unslug } from "@/utils/unslug";
 
 type AwardBadgeType = "golden-kitty" | "product-of-the-day" | "product-of-the-month" | "product-of-the-week";
@@ -9,9 +9,58 @@ interface AwardBadgeProps {
   link?: string;
 }
 
+const identityMatrix =
+  "1, 0, 0, 0," +
+  "0, 1, 0, 0," +
+  "0, 0, 1, 0," +
+  "0, 0, 0, 1";
+
 export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const ref = useRef<HTMLAnchorElement>(null);
   const [firstOverlayPosition, setFirstOverlayPosition] = useState<number>(0);
+  const [matrix, setMatrix] = useState<string>(identityMatrix);
+
+  const onMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
+    const left = ref?.current?.getBoundingClientRect()?.left || 0;
+    const right = ref?.current?.getBoundingClientRect()?.right || 0;
+    const top = ref?.current?.getBoundingClientRect()?.top || 0;
+    const bottom = ref?.current?.getBoundingClientRect()?.bottom || 0;
+    const xCenter = (left + right) / 2;
+    const yCenter = (top + bottom) / 2;
+    setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
+
+    const maxScale = 1;
+    const minScale = 0.97;
+    const scale = [
+      maxScale - (maxScale - minScale) * Math.abs(xCenter - e.clientX) / (xCenter - left),
+      maxScale - (maxScale - minScale) * Math.abs(yCenter - e.clientY) / (yCenter - top),
+      maxScale - (maxScale - minScale) * (Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / (xCenter - left + yCenter - top),
+    ];
+    const maxRotate = 0.25;
+    const minRotate = -0.25;
+    const rotate = {
+      x1: 0.06 * ((yCenter - e.clientY) / yCenter - (xCenter - e.clientX) / xCenter),
+      x2: maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left), // [-0.25; 0.25]
+      x3: 0,
+      y0: 0,
+      y2: maxRotate - (maxRotate - minRotate) * Math.abs(top - e.clientY) / (top - bottom), // [-0.25; 0.25]
+      y3: 0,
+      z0: -(maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left)), // [0.25; -0.25]
+      z1: -(maxRotate - (maxRotate - minRotate) * Math.abs(top - e.clientY) / (top - bottom)), // [0.25; -0.25]
+      z3: 0
+    };
+    setMatrix(
+      `${scale[0]}, ${rotate.y0}, ${rotate.z0}, 0,` +
+      `${rotate.x1}, ${scale[1]}, ${rotate.z1}, 0,` +
+      `${rotate.x2}, ${rotate.y2}, ${scale[2]}, 0,` +
+      `${rotate.x3}, ${rotate.y3}, ${rotate.z3}, 1`
+    );
+  };
+
+  const onMouseLeave = () => {
+    setFirstOverlayPosition(0);
+    setMatrix(identityMatrix);
+  }
 
   return (
     <a
@@ -19,17 +68,14 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       href={link}
       target="_blank"
       className="block w-[180px] sm:w-[260px] h-auto cursor-pointer"
-      onMouseMove={(e) => {
-        const xCenter = ((ref?.current?.getBoundingClientRect()?.left || 0) + (ref?.current?.getBoundingClientRect()?.right || 0)) / 2;
-        const yCenter = ((ref?.current?.getBoundingClientRect()?.top || 0) + (ref?.current?.getBoundingClientRect()?.bottom || 0)) / 2;
-        setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
-      }}
-      onMouseLeave={() => setFirstOverlayPosition(0)}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
     >
       <div
         style={{
-          transform: "perspective(500px) matrix3d(0.999997, 0, 0.00255617, 0, 3.28178e-06, 0.999999, -0.00128386, 0, -0.00255617, 0.00128387, 0.999996, 0, 0, 0, 0, 1)",
-          transformOrigin: "center center"
+          transform: `perspective(500px) matrix3d(${matrix})`,
+          transformOrigin: "center center",
+          transitionDuration: "200ms"
         }}
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 54" className="w-[180px] sm:w-[260px] h-auto">
