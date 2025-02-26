@@ -238,7 +238,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition}deg)`,
               transformOrigin: "center center",
-              animation: !isHovered ? "overlayAnimation1 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation1 5s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(358, 100%, 62%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -246,7 +246,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 10}deg)`,
               transformOrigin: "center center",
-              animation: !isHovered ? "overlayAnimation2 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation2 5s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(30, 100%, 50%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -254,7 +254,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 20}deg)`,
               transformOrigin: "center center",
-              animation: !isHovered ? "overlayAnimation3 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation3 5s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(60, 100%, 50%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -262,7 +262,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 30}deg)`,
               transformOrigin: "center center",
-              animation: !isHovered ? "overlayAnimation4 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation4 5s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(96, 100%, 50%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -270,7 +270,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 40}deg)`,
               transformOrigin: "center center",
-              animation: !isHovered ? "overlayAnimation5 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation5 5s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(233, 85%, 47%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -278,7 +278,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 50}deg)`,
               transformOrigin: "center center",
-              animation: !isHovered ? "overlayAnimation6 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation6 5s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(271, 85%, 47%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -286,7 +286,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 60}deg)`,
               transformOrigin: "center center",
-              animation: !isHovered ? "overlayAnimation7 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation7 5s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(300, 20%, 35%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -294,21 +294,21 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 70}deg)`,
               transformOrigin: "center center",
-              animation: !isHovered ? "overlayAnimation8 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation8 5s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="transparent" filter="url(#blur1)" opacity="0.5"></polygon>
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 80}deg)`,
               transformOrigin: "center center",
-              animation: !isHovered ? "overlayAnimation9 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation9 5s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="transparent" filter="url(#blur1)" opacity="0.5"></polygon>
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 90}deg)`,
               transformOrigin: "center center",
-              animation: !isHovered ? "overlayAnimation10 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation10 5s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="white" filter="url(#blur1)" opacity="0.5"></polygon>
             </g>
