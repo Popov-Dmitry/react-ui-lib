@@ -99,12 +99,16 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     setMatrix(newMatrix);
     setTimeout(() => setMatrix(identityMatrix), 200);
 
-    setDisableInOutOverlayAnimation(false);
-    setTimeout(() => {
-      setDisableOverlayAnimation(false);
-      setDisableInOutOverlayAnimation(true);
-      setFirstOverlayPosition(0);
-    }, 200);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setDisableInOutOverlayAnimation(false);
+        setTimeout(() => {
+          setDisableOverlayAnimation(false);
+          setDisableInOutOverlayAnimation(true);
+          setFirstOverlayPosition(0);
+        }, 300);
+      });
+    });
   };
 
   const overlayAnimations = [...Array(10).keys()].map((e) => (
