@@ -10,16 +10,17 @@ interface AwardBadgeProps {
 }
 
 const identityMatrix =
-  "1, 0, 0, 0," +
-  "0, 1, 0, 0," +
-  "0, 0, 1, 0," +
+  "1, 0, 0, 0, " +
+  "0, 1, 0, 0, " +
+  "0, 0, 1, 0, " +
   "0, 0, 0, 1";
 
 export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const ref = useRef<HTMLAnchorElement>(null);
   const [firstOverlayPosition, setFirstOverlayPosition] = useState<number>(0);
   const [matrix, setMatrix] = useState<string>(identityMatrix);
-  const [isOverlayAnimating, setIsOverlayAnimating] = useState(true);
+  const [animationMatrix, setAnimationMatrix] = useState<string[]>([]);
+  const [isHovered, setIsHovered] = useState(false);
 
   const onMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
     const left = ref?.current?.getBoundingClientRect()?.left || 0;
@@ -51,17 +52,87 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       z3: 0
     };
     setMatrix(
-      `${scale[0]}, ${rotate.y0}, ${rotate.z0}, 0,` +
-      `${rotate.x1}, ${scale[1]}, ${rotate.z1}, 0,` +
-      `${rotate.x2}, ${rotate.y2}, ${scale[2]}, 0,` +
+      `${scale[0]}, ${rotate.y0}, ${rotate.z0}, 0, ` +
+      `${rotate.x1}, ${scale[1]}, ${rotate.z1}, 0, ` +
+      `${rotate.x2}, ${rotate.y2}, ${scale[2]}, 0, ` +
       `${rotate.x3}, ${rotate.y3}, ${rotate.z3}, 1`
     );
   };
 
-  const onMouseLeave = () => {
+  const onMouseLeave = (e: MouseEvent<HTMLAnchorElement>) => {
+    // if (refG.current)
+    //   refG.current.style.transitionDuration = "200ms";
+    // console.log(e.clientY, e.clientX);
+    // console.log(matrix);
+
+
+    const left = ref?.current?.getBoundingClientRect()?.left || 0;
+    const right = ref?.current?.getBoundingClientRect()?.right || 0;
+    const top = ref?.current?.getBoundingClientRect()?.top || 0;
+    const bottom = ref?.current?.getBoundingClientRect()?.bottom || 0;
+    const xCenter = (left + right) / 2;
+    const yCenter = (top + bottom) / 2;
+    // setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
+
+    const oppositeX = right - e.clientX + left;
+    const oppositeY = bottom - e.clientY + top;
+
+    console.log(left, right);
+
+    const diffs = [10, 20, 30];
+    const maxScale = 1;
+    const minScale = 0.97;
+    const maxRotate = 0.25;
+    const minRotate = -0.25;
+    const directionX = xCenter - e.clientX < 0 ? 1 : -1;
+    const directionY = xCenter - e.clientY < 0 ? 1 : -1;
+    const directionZ = -directionX;
+
+    const diffsMatrix = diffs.map((diff) => {
+      const scale = [
+        maxScale - (maxScale - minScale) * Math.abs(xCenter - oppositeX - diff / 10) / (xCenter - left),
+        maxScale - (maxScale - minScale) * Math.abs(yCenter - oppositeY - diff / 10) / (yCenter - top),
+        maxScale - (maxScale - minScale) * (Math.abs(xCenter - oppositeX - diff / 10) + Math.abs(yCenter - oppositeY - diff / 10)) / (xCenter - left + yCenter - top)
+      ];
+      const rotate = {
+        x1: 0.06 * ((yCenter - oppositeY - diff / 100) / yCenter - (xCenter - oppositeX - diff / 100) / xCenter),
+        x2: directionX * (maxRotate - (maxRotate - minRotate) * Math.abs(right - oppositeX - diff) / (right - left)), // [-0.25; 0.25]
+        x3: 0,
+        y0: 0,
+        y2: directionY * (maxRotate - (maxRotate - minRotate) * Math.abs(top - oppositeY - diff) / (top - bottom)), // [-0.25; 0.25]
+        y3: 0,
+        z0: -directionZ * ((maxRotate - (maxRotate - minRotate) * Math.abs(right - oppositeX - diff) / (right - left))), // [0.25; -0.25]
+        z1: -directionZ * ((maxRotate - (maxRotate - minRotate) * Math.abs(top - oppositeY - diff) / (top - bottom))), // [0.25; -0.25]
+        z3: 0
+      };
+
+      return `${scale[0]}, ${rotate.y0}, ${rotate.z0}, 0, ` +
+        `${rotate.x1}, ${scale[1]}, ${rotate.z1}, 0, ` +
+        `${rotate.x2}, ${rotate.y2}, ${scale[2]}, 0, ` +
+        `${rotate.x3}, ${rotate.y3}, ${rotate.z3}, 1`;
+    });
+
+    const newMatrix = matrix.split(", ").map((item, index) => {
+      if (index === 2 || index === 4 || index === 8) {
+        // console.log(parseFloat(item));
+        return -parseFloat(item);
+      } else if (index === 0 || index === 5 || index === 10) {
+        return "0.98";
+      } else if (index === 6) {
+        return -(maxRotate - (maxRotate - minRotate) * Math.abs(top - oppositeY) / (top - bottom));
+      } else if (index === 9) {
+        return maxRotate - (maxRotate - minRotate) * Math.abs(top - oppositeY) / (top - bottom)
+      }
+      return item;
+    }).join(", ");
+    console.log([matrix, newMatrix, identityMatrix]);
+
+    // console.log([matrix, ...diffsMatrix, identityMatrix]);
+
+    setAnimationMatrix([matrix, newMatrix, identityMatrix]);
     setFirstOverlayPosition(0);
     setMatrix(identityMatrix);
-    setIsOverlayAnimating(true);
+    setIsHovered(false);
   };
 
   const overlayAnimations = [...Array(10).keys()].map((e) => (
@@ -80,7 +151,6 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     `
   )).join(" ");
 
-
   return (
     <a
       ref={ref}
@@ -89,17 +159,59 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       className="block w-[180px] sm:w-[260px] h-auto cursor-pointer"
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      onMouseEnter={() => setIsOverlayAnimating(false)}
+      onMouseEnter={() => setIsHovered(true)}
     >
       <style>
-        {overlayAnimations}
+        {`
+          @keyframes matrixAnimation {
+            0% {
+              transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+            }
+            33% {
+              transform: matrix3d(0.9999, 0.002, -0.017, 0, -0.00017, 0.9998, 0.017, 0, 0.017, -0.017, 0.9998, 0, 0, 0, 0, 1);
+            }
+            66% {
+              transform: matrix3d(0.9998, -0.002, 0.017, 0, 0.00017, 0.9999, -0.017, 0, -0.017, 0.017, 0.9999, 0, 0, 0, 0, 1);
+            }
+            100% {
+              transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+            }
+          }
+          
+          @keyframes returnWithWobble {
+            0% {
+              transform: matrix3d(${animationMatrix[0]}); /* Покачивание */
+            }
+            // 25% {
+            //   transform: matrix3d(${animationMatrix[1]}); /* Покачивание */
+            // }
+            80% {
+              transform: matrix3d(${animationMatrix[1]}); /* Покачивание */
+            }
+            // 75% {
+            //   transform: matrix3d(${animationMatrix[3]}); /* Финальная позиция */
+            // }
+            100% {
+              transform: matrix3d(${animationMatrix[2]}); /* Финальная позиция */
+            }
+          }
+          
+          ${overlayAnimations}
+        `}
       </style>
       <div
         style={{
           transform: `perspective(500px) matrix3d(${matrix})`,
           transformOrigin: "center center",
-          transitionDuration: "200ms"
+          // transitionDuration: "200ms",
+          // animation: !isHovered ? "returnWithWobble 500ms ease-in-out" : "none",
+          // animation: !isHovered ? "matrixAnimation 3s ease-in-out infinite" : "linear 200ms"
+          transition: !isHovered ? "none" : "transform 200ms ease-out",
+          // transform: transform,
+          animation: !isHovered ? "returnWithWobble 500ms linear" : "none",
+          // "--start-transform": `matrix3d(${matrix})`,
         }}
+        // className={styles.matrixAnimation}
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 54" className="w-[180px] sm:w-[260px] h-auto">
           <defs>
@@ -126,7 +238,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition}deg)`,
               transformOrigin: "center center",
-              animation: isOverlayAnimating ?"overlayAnimation1 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation1 3s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(358, 100%, 62%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -134,7 +246,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 10}deg)`,
               transformOrigin: "center center",
-              animation: isOverlayAnimating ?"overlayAnimation2 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation2 3s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(30, 100%, 50%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -142,7 +254,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 20}deg)`,
               transformOrigin: "center center",
-              animation: isOverlayAnimating ?"overlayAnimation3 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation3 3s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(60, 100%, 50%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -150,7 +262,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 30}deg)`,
               transformOrigin: "center center",
-              animation: isOverlayAnimating ?"overlayAnimation4 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation4 3s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(96, 100%, 50%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -158,7 +270,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 40}deg)`,
               transformOrigin: "center center",
-              animation: isOverlayAnimating ?"overlayAnimation5 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation5 3s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(233, 85%, 47%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -166,7 +278,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 50}deg)`,
               transformOrigin: "center center",
-              animation: isOverlayAnimating ?"overlayAnimation6 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation6 3s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(271, 85%, 47%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -174,7 +286,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 60}deg)`,
               transformOrigin: "center center",
-              animation: isOverlayAnimating ?"overlayAnimation7 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation7 3s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="hsl(300, 20%, 35%)" filter="url(#blur1)"
                        opacity="0.5"></polygon>
@@ -182,21 +294,21 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             <g style={{
               transform: `rotate(${firstOverlayPosition + 70}deg)`,
               transformOrigin: "center center",
-              animation: isOverlayAnimating ?"overlayAnimation8 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation8 3s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="transparent" filter="url(#blur1)" opacity="0.5"></polygon>
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 80}deg)`,
               transformOrigin: "center center",
-              animation: isOverlayAnimating ?"overlayAnimation9 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation9 3s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="transparent" filter="url(#blur1)" opacity="0.5"></polygon>
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 90}deg)`,
               transformOrigin: "center center",
-              animation: isOverlayAnimating ?"overlayAnimation10 3s infinite" : ""
+              animation: !isHovered ? "overlayAnimation10 3s infinite" : ""
             }}>
               <polygon points="0,0 260,54 260,0 0,54" fill="white" filter="url(#blur1)" opacity="0.5"></polygon>
             </g>
