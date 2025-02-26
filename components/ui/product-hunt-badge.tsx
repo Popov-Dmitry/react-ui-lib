@@ -59,13 +59,13 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     const minRotate = -0.25;
     const rotate = {
       x1: 0.25 * ((yCenter - e.clientY) / yCenter - (xCenter - e.clientX) / xCenter),
-      x2: maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left), // [-0.25; 0.25]
+      x2: maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left),
       x3: 0,
       y0: 0,
-      y2: maxRotate - (maxRotate - minRotate) * (top - e.clientY) / (top - bottom), // [-0.25; 0.25]
+      y2: maxRotate - (maxRotate - minRotate) * (top - e.clientY) / (top - bottom),
       y3: 0,
-      z0: -(maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left)), // [0.25; -0.25]
-      z1: (0.5 - (0.5 + 0.9) * (top - e.clientY) / (top - bottom)), // [0.25; -0.25]
+      z0: -(maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left)),
+      z1: (0.2 - (0.2 + 0.6) * (top - e.clientY) / (top - bottom)),
       z3: 0
     };
     setMatrix(
@@ -83,15 +83,16 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
 
     const maxRotate = 0.25;
     const minRotate = -0.25;
+    const weakening = 10;
     const newMatrix = matrix.split(", ").map((item, index) => {
       if (index === 2 || index === 4 || index === 8) {
-        return -parseFloat(item);
+        return -parseFloat(item) / weakening;
       } else if (index === 0 || index === 5 || index === 10) {
         return "1";
       } else if (index === 6) {
-        return maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom);
+        return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
       } else if (index === 9) {
-        return maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom);
+        return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
       }
       return item;
     }).join(", ");
