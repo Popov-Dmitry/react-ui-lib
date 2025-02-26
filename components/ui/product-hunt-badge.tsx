@@ -19,10 +19,25 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const ref = useRef<HTMLAnchorElement>(null);
   const [firstOverlayPosition, setFirstOverlayPosition] = useState<number>(0);
   const [matrix, setMatrix] = useState<string>(identityMatrix);
-  const [animationMatrix, setAnimationMatrix] = useState<string[]>([]);
-  const [isHovered, setIsHovered] = useState<boolean>(false);
   const [disableInOutOverlayAnimation, setDisableInOutOverlayAnimation] = useState<boolean>(true);
   const [disableOverlayAnimation, setDisableOverlayAnimation] = useState<boolean>(false);
+
+  const onMouseEnter = (e: MouseEvent<HTMLAnchorElement>) => {
+    setDisableOverlayAnimation(true);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setDisableInOutOverlayAnimation(false);
+        setTimeout(() => setDisableInOutOverlayAnimation(true), 200);
+        const left = ref?.current?.getBoundingClientRect()?.left || 0;
+        const right = ref?.current?.getBoundingClientRect()?.right || 0;
+        const top = ref?.current?.getBoundingClientRect()?.top || 0;
+        const bottom = ref?.current?.getBoundingClientRect()?.bottom || 0;
+        const xCenter = (left + right) / 2;
+        const yCenter = (top + bottom) / 2;
+        setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
+      });
+    });
+  };
 
   const onMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
     const left = ref?.current?.getBoundingClientRect()?.left || 0;
@@ -31,7 +46,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     const bottom = ref?.current?.getBoundingClientRect()?.bottom || 0;
     const xCenter = (left + right) / 2;
     const yCenter = (top + bottom) / 2;
-    setTimeout(() => setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5), 150)
+    setTimeout(() => setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5), 150);
 
     const maxScale = 1;
     const minScale = 0.97;
@@ -62,56 +77,12 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   };
 
   const onMouseLeave = (e: MouseEvent<HTMLAnchorElement>) => {
-    // if (refG.current)
-    //   refG.current.style.transitionDuration = "200ms";
-    // console.log(e.clientY, e.clientX);
-    // console.log(matrix);
-
-
-    const left = ref?.current?.getBoundingClientRect()?.left || 0;
-    const right = ref?.current?.getBoundingClientRect()?.right || 0;
     const top = ref?.current?.getBoundingClientRect()?.top || 0;
     const bottom = ref?.current?.getBoundingClientRect()?.bottom || 0;
-    const xCenter = (left + right) / 2;
-    const yCenter = (top + bottom) / 2;
-    // setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
-
-    const oppositeX = right - e.clientX + left;
     const oppositeY = bottom - e.clientY + top;
 
-    // const diffs = [10, 20, 30];
-    // const maxScale = 1;
-    // const minScale = 0.97;
     const maxRotate = 0.25;
     const minRotate = -0.25;
-    // const directionX = xCenter - e.clientX < 0 ? 1 : -1;
-    // const directionY = xCenter - e.clientY < 0 ? 1 : -1;
-    // const directionZ = -directionX;
-
-    // const diffsMatrix = diffs.map((diff) => {
-    //   const scale = [
-    //     maxScale - (maxScale - minScale) * Math.abs(xCenter - oppositeX - diff / 10) / (xCenter - left),
-    //     maxScale - (maxScale - minScale) * Math.abs(yCenter - oppositeY - diff / 10) / (yCenter - top),
-    //     maxScale - (maxScale - minScale) * (Math.abs(xCenter - oppositeX - diff / 10) + Math.abs(yCenter - oppositeY - diff / 10)) / (xCenter - left + yCenter - top)
-    //   ];
-    //   const rotate = {
-    //     x1: 0.06 * ((yCenter - oppositeY - diff / 100) / yCenter - (xCenter - oppositeX - diff / 100) / xCenter),
-    //     x2: directionX * (maxRotate - (maxRotate - minRotate) * Math.abs(right - oppositeX - diff) / (right - left)), // [-0.25; 0.25]
-    //     x3: 0,
-    //     y0: 0,
-    //     y2: directionY * (maxRotate - (maxRotate - minRotate) * Math.abs(top - oppositeY - diff) / (top - bottom)), // [-0.25; 0.25]
-    //     y3: 0,
-    //     z0: -directionZ * ((maxRotate - (maxRotate - minRotate) * Math.abs(right - oppositeX - diff) / (right - left))), // [0.25; -0.25]
-    //     z1: -directionZ * ((maxRotate - (maxRotate - minRotate) * Math.abs(top - oppositeY - diff) / (top - bottom))), // [0.25; -0.25]
-    //     z3: 0
-    //   };
-    //
-    //   return `${scale[0]}, ${rotate.y0}, ${rotate.z0}, 0, ` +
-    //     `${rotate.x1}, ${scale[1]}, ${rotate.z1}, 0, ` +
-    //     `${rotate.x2}, ${rotate.y2}, ${scale[2]}, 0, ` +
-    //     `${rotate.x3}, ${rotate.y3}, ${rotate.z3}, 1`;
-    // });
-
     const newMatrix = matrix.split(", ").map((item, index) => {
       if (index === 2 || index === 4 || index === 8) {
         return -parseFloat(item);
@@ -120,21 +91,15 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       } else if (index === 6) {
         return maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom);
       } else if (index === 9) {
-        return maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)
+        return maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom);
       }
       return item;
     }).join(", ");
-    console.log([matrix, identityMatrix, newMatrix, identityMatrix]);
 
-    // console.log([matrix, ...diffsMatrix, identityMatrix]);
     setMatrix(newMatrix);
     setTimeout(() => setMatrix(identityMatrix), 200);
 
-    // setAnimationMatrix([matrix, newMatrix, identityMatrix]);
-    setAnimationMatrix([matrix, identityMatrix, newMatrix, identityMatrix]);
     setFirstOverlayPosition(0);
-    // setMatrix(identityMatrix);
-    setIsHovered(false);
     setDisableInOutOverlayAnimation(false);
     setTimeout(() => {
       setDisableOverlayAnimation(false);
@@ -145,16 +110,16 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const overlayAnimations = [...Array(10).keys()].map((e) => (
     `
     @keyframes overlayAnimation${e + 1} {
-            0% {
-              transform: rotate(${(e - 1) * 10}deg);
-            }
-            50% {
-              transform: rotate(${e * 10}deg);
-            }
-            100% {
-              transform: rotate(${(e - 1) * 10}deg);
-            }
-          }
+      0% {
+        transform: rotate(${(e - 1) * 10}deg);
+      }
+      50% {
+        transform: rotate(${e * 10}deg);
+      }
+      100% {
+        transform: rotate(${(e - 1) * 10}deg);
+      }
+    }
     `
   )).join(" ");
 
@@ -166,59 +131,10 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       className="block w-[180px] sm:w-[260px] h-auto cursor-pointer"
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      onMouseEnter={(e) => {
-        setDisableOverlayAnimation(true);
-        // setIsHovered(true); // Включаем transform после 2-х кадров (гарантированно)
-        // setDisableInOutOverlayAnimation(false);
-        // setTimeout(() => setDisableInOutOverlayAnimation(true), 200);
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            setIsHovered(true); // Включаем transform после 2-х кадров (гарантированно)
-            setDisableInOutOverlayAnimation(false);
-            setTimeout(() => setDisableInOutOverlayAnimation(true), 200);
-            const left = ref?.current?.getBoundingClientRect()?.left || 0;
-            const right = ref?.current?.getBoundingClientRect()?.right || 0;
-            const top = ref?.current?.getBoundingClientRect()?.top || 0;
-            const bottom = ref?.current?.getBoundingClientRect()?.bottom || 0;
-            const xCenter = (left + right) / 2;
-            const yCenter = (top + bottom) / 2;
-            setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
-          });
-        });
-      }}
+      onMouseEnter={onMouseEnter}
     >
       <style>
         {`
-          @keyframes matrixAnimation {
-            0% {
-              transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-            }
-            33% {
-              transform: matrix3d(0.9999, 0.002, -0.017, 0, -0.00017, 0.9998, 0.017, 0, 0.017, -0.017, 0.9998, 0, 0, 0, 0, 1);
-            }
-            66% {
-              transform: matrix3d(0.9998, -0.002, 0.017, 0, 0.00017, 0.9999, -0.017, 0, -0.017, 0.017, 0.9999, 0, 0, 0, 0, 1);
-            }
-            100% {
-              transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-            }
-          }
-          
-          @keyframes returnWithWobble {
-            0% {
-              transform: matrix3d(${animationMatrix[0]});
-            }
-            66% {
-              transform: matrix3d(${animationMatrix[1]});
-            }
-            80% {
-              transform: matrix3d(${animationMatrix[2]});
-            }
-            100% {
-              transform: matrix3d(${animationMatrix[3]});
-            }
-          }
-          
           ${overlayAnimations}
         `}
       </style>
@@ -226,13 +142,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
         style={{
           transform: `perspective(500px) matrix3d(${matrix})`,
           transformOrigin: "center center",
-          // transitionDuration: "200ms",
-          // animation: !isHovered ? "returnWithWobble 500ms ease-in-out" : "none",
-          // animation: !isHovered ? "matrixAnimation 3s ease-in-out infinite" : "linear 200ms"
-          transition: "transform 200ms ease-out",
-          // transform: transform,
-          // animation: !isHovered ? "returnWithWobble 1000ms linear" : "none",
-          // "--start-transform": `matrix3d(${matrix})`,
+          transition: "transform 200ms ease-out"
         }}
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 54" className="w-[180px] sm:w-[260px] h-auto">
