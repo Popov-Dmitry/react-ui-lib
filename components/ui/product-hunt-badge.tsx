@@ -83,7 +83,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
 
     const maxRotate = 0.25;
     const minRotate = -0.25;
-    const weakening = 10;
+    const weakening = 4;
     const newMatrix = matrix.split(", ").map((item, index) => {
       if (index === 2 || index === 4 || index === 8) {
         return -parseFloat(item) / weakening;
@@ -145,7 +145,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       </style>
       <div
         style={{
-          transform: `perspective(500px) matrix3d(${matrix})`,
+          transform: `perspective(700px) matrix3d(${matrix})`,
           transformOrigin: "center center",
           transition: "transform 200ms ease-out"
         }}
