@@ -117,11 +117,11 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
         // console.log(parseFloat(item));
         return -parseFloat(item);
       } else if (index === 0 || index === 5 || index === 10) {
-        return "0.98";
+        return "1";
       } else if (index === 6) {
-        return -(maxRotate - (maxRotate - minRotate) * Math.abs(top - oppositeY) / (top - bottom));
+        return (0.5 - (0.5 + 0.9) * (top - oppositeY) / (top - bottom));
       } else if (index === 9) {
-        return maxRotate - (maxRotate - minRotate) * Math.abs(top - oppositeY) / (top - bottom)
+        return maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)
       }
       return item;
     }).join(", ");
@@ -129,6 +129,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
 
     // console.log([matrix, ...diffsMatrix, identityMatrix]);
 
+    // setAnimationMatrix([matrix, newMatrix, identityMatrix]);
     setAnimationMatrix([matrix, newMatrix, identityMatrix]);
     setFirstOverlayPosition(0);
     setMatrix(identityMatrix);
