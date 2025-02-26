@@ -26,14 +26,14 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     setDisableOverlayAnimation(true);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        setDisableInOutOverlayAnimation(false);
-        setTimeout(() => setDisableInOutOverlayAnimation(true), 200);
         const left = ref?.current?.getBoundingClientRect()?.left || 0;
         const right = ref?.current?.getBoundingClientRect()?.right || 0;
         const top = ref?.current?.getBoundingClientRect()?.top || 0;
         const bottom = ref?.current?.getBoundingClientRect()?.bottom || 0;
         const xCenter = (left + right) / 2;
         const yCenter = (top + bottom) / 2;
+        setDisableInOutOverlayAnimation(false);
+        setTimeout(() => setDisableInOutOverlayAnimation(true), 300);
         setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
       });
     });
@@ -99,11 +99,11 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     setMatrix(newMatrix);
     setTimeout(() => setMatrix(identityMatrix), 200);
 
-    setFirstOverlayPosition(0);
     setDisableInOutOverlayAnimation(false);
     setTimeout(() => {
       setDisableOverlayAnimation(false);
       setDisableInOutOverlayAnimation(true);
+      setFirstOverlayPosition(0);
     }, 200);
   };
 
