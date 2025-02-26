@@ -1,4 +1,4 @@
-import React, { useRef, useState, MouseEvent } from "react";
+import React, { useRef, useState, MouseEvent, useEffect } from "react";
 import { unslug } from "@/utils/unslug";
 
 type AwardBadgeType = "golden-kitty" | "product-of-the-day" | "product-of-the-month" | "product-of-the-week";
@@ -114,25 +114,26 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
 
     const newMatrix = matrix.split(", ").map((item, index) => {
       if (index === 2 || index === 4 || index === 8) {
-        // console.log(parseFloat(item));
         return -parseFloat(item);
       } else if (index === 0 || index === 5 || index === 10) {
         return "1";
       } else if (index === 6) {
-        return (0.5 - (0.5 + 0.9) * (top - oppositeY) / (top - bottom));
+        return maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom);
       } else if (index === 9) {
         return maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)
       }
       return item;
     }).join(", ");
-    console.log([matrix, newMatrix, identityMatrix]);
+    console.log([matrix, identityMatrix, newMatrix, identityMatrix]);
 
     // console.log([matrix, ...diffsMatrix, identityMatrix]);
+    setMatrix(newMatrix);
+    setTimeout(() => setMatrix(identityMatrix), 200);
 
     // setAnimationMatrix([matrix, newMatrix, identityMatrix]);
-    setAnimationMatrix([matrix, newMatrix, identityMatrix]);
+    setAnimationMatrix([matrix, identityMatrix, newMatrix, identityMatrix]);
     setFirstOverlayPosition(0);
-    setMatrix(identityMatrix);
+    // setMatrix(identityMatrix);
     setIsHovered(false);
   };
 
@@ -181,19 +182,16 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
           
           @keyframes returnWithWobble {
             0% {
-              transform: matrix3d(${animationMatrix[0]}); /* Покачивание */
+              transform: matrix3d(${animationMatrix[0]});
             }
-            // 25% {
-            //   transform: matrix3d(${animationMatrix[1]}); /* Покачивание */
-            // }
+            66% {
+              transform: matrix3d(${animationMatrix[1]});
+            }
             80% {
-              transform: matrix3d(${animationMatrix[1]}); /* Покачивание */
+              transform: matrix3d(${animationMatrix[2]});
             }
-            // 75% {
-            //   transform: matrix3d(${animationMatrix[3]}); /* Финальная позиция */
-            // }
             100% {
-              transform: matrix3d(${animationMatrix[2]}); /* Финальная позиция */
+              transform: matrix3d(${animationMatrix[3]});
             }
           }
           
@@ -202,14 +200,15 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       </style>
       <div
         style={{
+          // transform: `perspective(500px) matrix3d(${matrix})`,
           transform: `perspective(500px) matrix3d(${matrix})`,
           transformOrigin: "center center",
           // transitionDuration: "200ms",
           // animation: !isHovered ? "returnWithWobble 500ms ease-in-out" : "none",
           // animation: !isHovered ? "matrixAnimation 3s ease-in-out infinite" : "linear 200ms"
-          transition: !isHovered ? "none" : "transform 200ms ease-out",
+          transition: "transform 200ms ease-out",
           // transform: transform,
-          animation: !isHovered ? "returnWithWobble 500ms linear" : "none",
+          // animation: !isHovered ? "returnWithWobble 1000ms linear" : "none",
           // "--start-transform": `matrix3d(${matrix})`,
         }}
         // className={styles.matrixAnimation}
