@@ -25,145 +25,108 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const enterTimeout = useRef<NodeJS.Timeout>(null);
   const leaveTimeout = useRef<NodeJS.Timeout>(null);
 
+  const getDimensions = () => {
+    const left = ref?.current?.getBoundingClientRect()?.left || 0;
+    const right = ref?.current?.getBoundingClientRect()?.right || 0;
+    const top = ref?.current?.getBoundingClientRect()?.top || 0;
+    const bottom = ref?.current?.getBoundingClientRect()?.bottom || 0;
+
+    return { left, right, top, bottom };
+  };
+
+  const getMatrix = ( clientX: number, clientY: number ) => {
+    const { left, right, top, bottom } = getDimensions();
+    const xCenter = (left + right) / 2;
+    const yCenter = (top + bottom) / 2;
+    const maxRotate = 0.25;
+    const minRotate = -0.25;
+    const maxScale = 1;
+    const minScale = 0.97;
+    const scale = [
+      maxScale - (maxScale - minScale) * Math.abs(xCenter - clientX) / (xCenter - left),
+      maxScale - (maxScale - minScale) * Math.abs(yCenter - clientY) / (yCenter - top),
+      maxScale - (maxScale - minScale) * (Math.abs(xCenter - clientX) + Math.abs(yCenter - clientY)) / (xCenter - left + yCenter - top)
+    ];
+
+    const rotate = {
+      x1: 0.25 * ((yCenter - clientY) / yCenter - (xCenter - clientX) / xCenter),
+      x2: maxRotate - (maxRotate - minRotate) * Math.abs(right - clientX) / (right - left),
+      x3: 0,
+      y0: 0,
+      y2: maxRotate - (maxRotate - minRotate) * (top - clientY) / (top - bottom),
+      y3: 0,
+      z0: -(maxRotate - (maxRotate - minRotate) * Math.abs(right - clientX) / (right - left)),
+      z1: (0.2 - (0.2 + 0.6) * (top - clientY) / (top - bottom)),
+      z3: 0
+    };
+    return `${scale[0]}, ${rotate.y0}, ${rotate.z0}, 0, ` +
+      `${rotate.x1}, ${scale[1]}, ${rotate.z1}, 0, ` +
+      `${rotate.x2}, ${rotate.y2}, ${scale[2]}, 0, ` +
+      `${rotate.x3}, ${rotate.y3}, ${rotate.z3}, 1`;
+  };
+
+  const getOppositeMatrix = (_matrix: string, clientY: number) => {
+    const { top, bottom } = getDimensions();
+    const oppositeY = bottom - clientY + top;
+    const maxRotate = 0.25;
+    const minRotate = -0.25;
+    const weakening = 4;
+    return _matrix.split(", ").map((item, index) => {
+      if (index === 2 || index === 4 || index === 8) {
+        return -parseFloat(item) / weakening;
+      } else if (index === 0 || index === 5 || index === 10) {
+        return "1";
+      } else if (index === 6) {
+        return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
+      } else if (index === 9) {
+        return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
+      }
+      return item;
+    }).join(", ");
+  };
+
   const onMouseEnter = (e: MouseEvent<HTMLAnchorElement>) => {
     if (leaveTimeout.current) {
       clearTimeout(leaveTimeout.current);
     }
     setDisableOverlayAnimation(true);
-    // requestAnimationFrame(() => {
-      // requestAnimationFrame(() => {
-        const left = ref?.current?.getBoundingClientRect()?.left || 0;
-        const right = ref?.current?.getBoundingClientRect()?.right || 0;
-        const top = ref?.current?.getBoundingClientRect()?.top || 0;
-        const bottom = ref?.current?.getBoundingClientRect()?.bottom || 0;
-        const xCenter = (left + right) / 2;
-        const yCenter = (top + bottom) / 2;
-        setDisableInOutOverlayAnimation(false);
-        enterTimeout.current = setTimeout(() => setDisableInOutOverlayAnimation(true), 350);
-        setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
-      // });
-    // });
+    const { left, right, top, bottom } = getDimensions();
+    const xCenter = (left + right) / 2;
+    const yCenter = (top + bottom) / 2;
+    setDisableInOutOverlayAnimation(false);
+    enterTimeout.current = setTimeout(() => setDisableInOutOverlayAnimation(true), 350);
+    setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
 
+    const matrix = getMatrix(e.clientX, e.clientY);
+    const oppositeMatrix = getOppositeMatrix(matrix, e.clientY);
 
-    const oppositeY = bottom - e.clientY + top;
-
-    const maxRotate = 0.25;
-    const minRotate = -0.25;
-    const weakening = 4;
-
-
-    const maxScale = 1;
-    const minScale = 0.97;
-    const scale = [
-      maxScale - (maxScale - minScale) * Math.abs(xCenter - e.clientX) / (xCenter - left),
-      maxScale - (maxScale - minScale) * Math.abs(yCenter - e.clientY) / (yCenter - top),
-      maxScale - (maxScale - minScale) * (Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / (xCenter - left + yCenter - top)
-    ];
-
-    const rotate = {
-      x1: 0.25 * ((yCenter - e.clientY) / yCenter - (xCenter - e.clientX) / xCenter),
-      x2: maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left),
-      x3: 0,
-      y0: 0,
-      y2: maxRotate - (maxRotate - minRotate) * (top - e.clientY) / (top - bottom),
-      y3: 0,
-      z0: -(maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left)),
-      z1: (0.2 - (0.2 + 0.6) * (top - e.clientY) / (top - bottom)),
-      z3: 0
-    };
-    const _matrix =
-      `${scale[0]}, ${rotate.y0}, ${rotate.z0}, 0, ` +
-      `${rotate.x1}, ${scale[1]}, ${rotate.z1}, 0, ` +
-      `${rotate.x2}, ${rotate.y2}, ${scale[2]}, 0, ` +
-      `${rotate.x3}, ${rotate.y3}, ${rotate.z3}, 1`
-    ;
-
-    const newMatrix = _matrix.split(", ").map((item, index) => {
-      if (index === 2 || index === 4 || index === 8) {
-        return -parseFloat(item) / weakening;
-      } else if (index === 0 || index === 5 || index === 10) {
-        return "1";
-      } else if (index === 6) {
-        return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
-      } else if (index === 9) {
-        return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
-      }
-      return item;
-    }).join(", ");
-
-    setMatrix(_matrix);
+    setMatrix(matrix);
     setIsTimeoutFinished(false);
     setTimeout(() => {
-      setMatrix(newMatrix);
+      setMatrix(oppositeMatrix);
       setIsTimeoutFinished(true);
     }, 200);
   };
 
   const onMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
-    const left = ref?.current?.getBoundingClientRect()?.left || 0;
-    const right = ref?.current?.getBoundingClientRect()?.right || 0;
-    const top = ref?.current?.getBoundingClientRect()?.top || 0;
-    const bottom = ref?.current?.getBoundingClientRect()?.bottom || 0;
+    const { left, right, top, bottom } = getDimensions();
     const xCenter = (left + right) / 2;
     const yCenter = (top + bottom) / 2;
     setTimeout(() => setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5), 150);
 
-    const maxScale = 1;
-    const minScale = 0.97;
-    const scale = [
-      maxScale - (maxScale - minScale) * Math.abs(xCenter - e.clientX) / (xCenter - left),
-      maxScale - (maxScale - minScale) * Math.abs(yCenter - e.clientY) / (yCenter - top),
-      maxScale - (maxScale - minScale) * (Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / (xCenter - left + yCenter - top)
-    ];
-    const maxRotate = 0.25;
-    const minRotate = -0.25;
-    const rotate = {
-      x1: 0.25 * ((yCenter - e.clientY) / yCenter - (xCenter - e.clientX) / xCenter),
-      x2: maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left),
-      x3: 0,
-      y0: 0,
-      y2: maxRotate - (maxRotate - minRotate) * (top - e.clientY) / (top - bottom),
-      y3: 0,
-      z0: -(maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left)),
-      z1: (0.2 - (0.2 + 0.6) * (top - e.clientY) / (top - bottom)),
-      z3: 0
-    };
     if (isTimeoutFinished) {
-      setMatrix(
-        `${scale[0]}, ${rotate.y0}, ${rotate.z0}, 0, ` +
-        `${rotate.x1}, ${scale[1]}, ${rotate.z1}, 0, ` +
-        `${rotate.x2}, ${rotate.y2}, ${scale[2]}, 0, ` +
-        `${rotate.x3}, ${rotate.y3}, ${rotate.z3}, 1`
-      );
+      setMatrix(getMatrix(e.clientX, e.clientY));
     }
   };
 
   const onMouseLeave = (e: MouseEvent<HTMLAnchorElement>) => {
-    const top = ref?.current?.getBoundingClientRect()?.top || 0;
-    const bottom = ref?.current?.getBoundingClientRect()?.bottom || 0;
-    const oppositeY = bottom - e.clientY + top;
-
-    const maxRotate = 0.25;
-    const minRotate = -0.25;
-    const weakening = 4;
-    const newMatrix = matrix.split(", ").map((item, index) => {
-      if (index === 2 || index === 4 || index === 8) {
-        return -parseFloat(item) / weakening;
-      } else if (index === 0 || index === 5 || index === 10) {
-        return "1";
-      } else if (index === 6) {
-        return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
-      } else if (index === 9) {
-        return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
-      }
-      return item;
-    }).join(", ");
+    const oppositeMatrix = getOppositeMatrix(matrix, e.clientY);
 
     if (enterTimeout.current) {
       clearTimeout(enterTimeout.current);
     }
 
-    setMatrix(newMatrix);
+    setMatrix(oppositeMatrix);
     setTimeout(() => setMatrix(identityMatrix), 200);
 
     requestAnimationFrame(() => {
