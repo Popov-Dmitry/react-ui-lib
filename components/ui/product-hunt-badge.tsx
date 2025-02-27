@@ -21,6 +21,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const [matrix, setMatrix] = useState<string>(identityMatrix);
   const [disableInOutOverlayAnimation, setDisableInOutOverlayAnimation] = useState<boolean>(true);
   const [disableOverlayAnimation, setDisableOverlayAnimation] = useState<boolean>(false);
+  const enterTimeout = useRef<NodeJS.Timeout>(null);
   const leaveTimeout = useRef<NodeJS.Timeout>(null);
 
   const onMouseEnter = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -28,8 +29,8 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       clearTimeout(leaveTimeout.current);
     }
     setDisableOverlayAnimation(true);
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
+    // requestAnimationFrame(() => {
+      // requestAnimationFrame(() => {
         const left = ref?.current?.getBoundingClientRect()?.left || 0;
         const right = ref?.current?.getBoundingClientRect()?.right || 0;
         const top = ref?.current?.getBoundingClientRect()?.top || 0;
@@ -37,10 +38,10 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
         const xCenter = (left + right) / 2;
         const yCenter = (top + bottom) / 2;
         setDisableInOutOverlayAnimation(false);
-        setTimeout(() => setDisableInOutOverlayAnimation(true), 350);
+        enterTimeout.current = setTimeout(() => setDisableInOutOverlayAnimation(true), 350);
         setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
-      });
-    });
+      // });
+    // });
   };
 
   const onMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -101,6 +102,10 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       return item;
     }).join(", ");
 
+    if (enterTimeout.current) {
+      clearTimeout(enterTimeout.current);
+    }
+
     setMatrix(newMatrix);
     setTimeout(() => setMatrix(identityMatrix), 200);
 
@@ -116,7 +121,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     });
   };
 
-  const overlayAnimations = [...Array(10).keys()].map((e) => (
+  const overlayAnimations = [...Array(10).fill(firstOverlayPosition)].map((e) => (
     `
     @keyframes overlayAnimation${e + 1} {
       0% {
