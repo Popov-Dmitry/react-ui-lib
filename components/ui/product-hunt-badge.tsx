@@ -33,7 +33,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
         const xCenter = (left + right) / 2;
         const yCenter = (top + bottom) / 2;
         setDisableInOutOverlayAnimation(false);
-        setTimeout(() => setDisableInOutOverlayAnimation(true), 300);
+        setTimeout(() => setDisableInOutOverlayAnimation(true), 350);
         setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
       });
     });
@@ -103,14 +103,16 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         setDisableInOutOverlayAnimation(false);
+        setTimeout(() => setFirstOverlayPosition(0), 150);
         setTimeout(() => {
           setDisableOverlayAnimation(false);
           setDisableInOutOverlayAnimation(true);
-          setFirstOverlayPosition(0);
-        }, 300);
+        }, 350);
       });
     });
   };
+
+  console.log(firstOverlayPosition);
 
   const overlayAnimations = [...Array(10).keys()].map((e) => (
     `
