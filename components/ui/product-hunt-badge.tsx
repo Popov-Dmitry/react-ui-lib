@@ -23,7 +23,9 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const [disableOverlayAnimation, setDisableOverlayAnimation] = useState<boolean>(false);
   const [isTimeoutFinished, setIsTimeoutFinished] = useState<boolean>(false);
   const enterTimeout = useRef<NodeJS.Timeout>(null);
-  const leaveTimeout = useRef<NodeJS.Timeout>(null);
+  const leaveTimeout1 = useRef<NodeJS.Timeout>(null);
+  const leaveTimeout2 = useRef<NodeJS.Timeout>(null);
+  const leaveTimeout3 = useRef<NodeJS.Timeout>(null);
 
   const getDimensions = () => {
     const left = ref?.current?.getBoundingClientRect()?.left || 0;
@@ -86,8 +88,14 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   };
 
   const onMouseEnter = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (leaveTimeout.current) {
-      clearTimeout(leaveTimeout.current);
+    if (leaveTimeout1.current) {
+      clearTimeout(leaveTimeout1.current);
+    }
+    if (leaveTimeout2.current) {
+      clearTimeout(leaveTimeout2.current);
+    }
+    if (leaveTimeout3.current) {
+      clearTimeout(leaveTimeout3.current);
     }
     setDisableOverlayAnimation(true);
     const { left, right, top, bottom } = getDimensions();
@@ -132,9 +140,9 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         setDisableInOutOverlayAnimation(false);
-        setTimeout(() => setFirstOverlayPosition(-firstOverlayPosition / 4), 150);
-        setTimeout(() => setFirstOverlayPosition(0), 300);
-        leaveTimeout.current = setTimeout(() => {
+        leaveTimeout1.current = setTimeout(() => setFirstOverlayPosition(-firstOverlayPosition / 4), 150);
+        leaveTimeout2.current = setTimeout(() => setFirstOverlayPosition(0), 300);
+        leaveTimeout3.current = setTimeout(() => {
           setDisableOverlayAnimation(false);
           setDisableInOutOverlayAnimation(true);
         }, 500);
