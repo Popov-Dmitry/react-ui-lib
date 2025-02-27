@@ -15,6 +15,8 @@ const identityMatrix =
   "0, 0, 1, 0, " +
   "0, 0, 0, 1";
 
+const backgroundColor = ["#f3e3ac", "#ddd", "#f1cfa6"];
+
 export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const ref = useRef<HTMLAnchorElement>(null);
   const [firstOverlayPosition, setFirstOverlayPosition] = useState<number>(0);
@@ -201,7 +203,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
               <rect width="260" height="54" fill="white" rx="10"></rect>
             </mask>
           </defs>
-          <rect width="260" height="54" rx="10" fill="#ddd"></rect>
+          <rect width="260" height="54" rx="10" fill={backgroundColor[(place || 2) - 1] || backgroundColor[1]}></rect>
           <rect x="4" y="4" width="252" height="46" rx="8" fill="transparent" stroke="#bbb" strokeWidth="1"></rect>
           <text fontFamily="Helvetica-Bold, Helvetica" fontSize="9" fontWeight="bold" fill="#666" x="53" y="20">
             PRODUCT HUNT
