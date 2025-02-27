@@ -21,6 +21,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const [matrix, setMatrix] = useState<string>(identityMatrix);
   const [disableInOutOverlayAnimation, setDisableInOutOverlayAnimation] = useState<boolean>(true);
   const [disableOverlayAnimation, setDisableOverlayAnimation] = useState<boolean>(false);
+  const [isTimeoutFinished, setIsTimeoutFinished] = useState<boolean>(false);
   const enterTimeout = useRef<NodeJS.Timeout>(null);
   const leaveTimeout = useRef<NodeJS.Timeout>(null);
 
@@ -42,6 +43,60 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
         setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
       // });
     // });
+
+
+    const oppositeY = bottom - e.clientY + top;
+
+    const maxRotate = 0.25;
+    const minRotate = -0.25;
+    const weakening = 4;
+
+
+    const maxScale = 1;
+    const minScale = 0.97;
+    const scale = [
+      maxScale - (maxScale - minScale) * Math.abs(xCenter - e.clientX) / (xCenter - left),
+      maxScale - (maxScale - minScale) * Math.abs(yCenter - e.clientY) / (yCenter - top),
+      maxScale - (maxScale - minScale) * (Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / (xCenter - left + yCenter - top)
+    ];
+
+    const rotate = {
+      x1: 0.25 * ((yCenter - e.clientY) / yCenter - (xCenter - e.clientX) / xCenter),
+      x2: maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left),
+      x3: 0,
+      y0: 0,
+      y2: maxRotate - (maxRotate - minRotate) * (top - e.clientY) / (top - bottom),
+      y3: 0,
+      z0: -(maxRotate - (maxRotate - minRotate) * Math.abs(right - e.clientX) / (right - left)),
+      z1: (0.2 - (0.2 + 0.6) * (top - e.clientY) / (top - bottom)),
+      z3: 0
+    };
+    const _matrix =
+      `${scale[0]}, ${rotate.y0}, ${rotate.z0}, 0, ` +
+      `${rotate.x1}, ${scale[1]}, ${rotate.z1}, 0, ` +
+      `${rotate.x2}, ${rotate.y2}, ${scale[2]}, 0, ` +
+      `${rotate.x3}, ${rotate.y3}, ${rotate.z3}, 1`
+    ;
+
+    const newMatrix = _matrix.split(", ").map((item, index) => {
+      if (index === 2 || index === 4 || index === 8) {
+        return -parseFloat(item) / weakening;
+      } else if (index === 0 || index === 5 || index === 10) {
+        return "1";
+      } else if (index === 6) {
+        return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
+      } else if (index === 9) {
+        return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
+      }
+      return item;
+    }).join(", ");
+
+    setMatrix(_matrix);
+    setIsTimeoutFinished(false);
+    setTimeout(() => {
+      setMatrix(newMatrix);
+      setIsTimeoutFinished(true);
+    }, 200);
   };
 
   const onMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -73,12 +128,14 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       z1: (0.2 - (0.2 + 0.6) * (top - e.clientY) / (top - bottom)),
       z3: 0
     };
-    setMatrix(
-      `${scale[0]}, ${rotate.y0}, ${rotate.z0}, 0, ` +
-      `${rotate.x1}, ${scale[1]}, ${rotate.z1}, 0, ` +
-      `${rotate.x2}, ${rotate.y2}, ${scale[2]}, 0, ` +
-      `${rotate.x3}, ${rotate.y3}, ${rotate.z3}, 1`
-    );
+    if (isTimeoutFinished) {
+      setMatrix(
+        `${scale[0]}, ${rotate.y0}, ${rotate.z0}, 0, ` +
+        `${rotate.x1}, ${scale[1]}, ${rotate.z1}, 0, ` +
+        `${rotate.x2}, ${rotate.y2}, ${scale[2]}, 0, ` +
+        `${rotate.x3}, ${rotate.y3}, ${rotate.z3}, 1`
+      );
+    }
   };
 
   const onMouseLeave = (e: MouseEvent<HTMLAnchorElement>) => {
