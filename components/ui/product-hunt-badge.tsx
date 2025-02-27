@@ -158,13 +158,13 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     `
     @keyframes overlayAnimation${e + 1} {
       0% {
-        transform: rotate(${(e - 1) * 10}deg);
-      }
-      50% {
         transform: rotate(${e * 10}deg);
       }
+      50% {
+        transform: rotate(${(e + 1) * 10}deg);
+      }
       100% {
-        transform: rotate(${(e - 1) * 10}deg);
+        transform: rotate(${e * 10}deg);
       }
     }
     `
