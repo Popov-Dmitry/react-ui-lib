@@ -132,11 +132,12 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         setDisableInOutOverlayAnimation(false);
-        setTimeout(() => setFirstOverlayPosition(0), 150);
+        setTimeout(() => setFirstOverlayPosition(-firstOverlayPosition / 4), 150);
+        setTimeout(() => setFirstOverlayPosition(0), 300);
         leaveTimeout.current = setTimeout(() => {
           setDisableOverlayAnimation(false);
           setDisableInOutOverlayAnimation(true);
-        }, 350);
+        }, 500);
       });
     });
   };
