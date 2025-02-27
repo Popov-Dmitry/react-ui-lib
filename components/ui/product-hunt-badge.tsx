@@ -169,7 +169,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             PRODUCT HUNT
           </text>
           <text fontFamily="Helvetica-Bold, Helvetica" fontSize="16" fontWeight="bold" fill="#666" x="52" y="40">
-            {unslug(type)} Awards {place && `#${place}`}
+            {unslug(type)}{type === "golden-kitty" ? " Awards" : ""}{place && ` #${place}`}
           </text>
           <g transform="translate(8, 9)">
             <path fill="#666"
