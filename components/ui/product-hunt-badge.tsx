@@ -103,7 +103,11 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     const yCenter = (top + bottom) / 2;
     setDisableInOutOverlayAnimation(false);
     enterTimeout.current = setTimeout(() => setDisableInOutOverlayAnimation(true), 350);
-    setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5);
+      });
+    });
 
     const matrix = getMatrix(e.clientX, e.clientY);
     const oppositeMatrix = getOppositeMatrix(matrix, e.clientY);
@@ -150,7 +154,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     });
   };
 
-  const overlayAnimations = [...Array(10).fill(firstOverlayPosition)].map((e) => (
+  const overlayAnimations = [...Array(10).keys()].map((e) => (
     `
     @keyframes overlayAnimation${e + 1} {
       0% {
