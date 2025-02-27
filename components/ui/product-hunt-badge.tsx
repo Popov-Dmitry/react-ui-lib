@@ -1,4 +1,4 @@
-import React, { useRef, useState, MouseEvent } from "react";
+import React, { MouseEvent, useRef, useState } from "react";
 import { unslug } from "@/utils/unslug";
 
 type AwardBadgeType = "golden-kitty" | "product-of-the-day" | "product-of-the-month" | "product-of-the-week";
@@ -21,8 +21,12 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const [matrix, setMatrix] = useState<string>(identityMatrix);
   const [disableInOutOverlayAnimation, setDisableInOutOverlayAnimation] = useState<boolean>(true);
   const [disableOverlayAnimation, setDisableOverlayAnimation] = useState<boolean>(false);
+  const leaveTimeout = useRef<NodeJS.Timeout>(null);
 
   const onMouseEnter = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (leaveTimeout.current) {
+      clearTimeout(leaveTimeout.current);
+    }
     setDisableOverlayAnimation(true);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -104,15 +108,13 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       requestAnimationFrame(() => {
         setDisableInOutOverlayAnimation(false);
         setTimeout(() => setFirstOverlayPosition(0), 150);
-        setTimeout(() => {
+        leaveTimeout.current = setTimeout(() => {
           setDisableOverlayAnimation(false);
           setDisableInOutOverlayAnimation(true);
         }, 350);
       });
     });
   };
-
-  console.log(firstOverlayPosition);
 
   const overlayAnimations = [...Array(10).keys()].map((e) => (
     `
