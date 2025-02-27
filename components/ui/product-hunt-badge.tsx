@@ -1,5 +1,4 @@
 import React, { MouseEvent, useEffect, useRef, useState } from "react";
-import { unslug } from "@/utils/unslug";
 
 type AwardBadgeType = "golden-kitty" | "product-of-the-day" | "product-of-the-month" | "product-of-the-week";
 
@@ -21,6 +20,13 @@ const maxScale = 1;
 const minScale = 0.97;
 
 const backgroundColor = ["#f3e3ac", "#ddd", "#f1cfa6"];
+
+const title = {
+  "golden-kitty": "Golden Kitty Awards",
+  "product-of-the-day": "Product of the Day",
+  "product-of-the-month": "Product of the Month",
+  "product-of-the-week": "Product of the Week",
+};
 
 export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -218,7 +224,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
             PRODUCT HUNT
           </text>
           <text fontFamily="Helvetica-Bold, Helvetica" fontSize="16" fontWeight="bold" fill="#666" x="52" y="40">
-            {unslug(type)}{type === "golden-kitty" ? " Awards" : ""}{place && ` #${place}`}
+            {title[type]}{place && ` #${place}`}
           </text>
           <g transform="translate(8, 9)">
             <path fill="#666"
