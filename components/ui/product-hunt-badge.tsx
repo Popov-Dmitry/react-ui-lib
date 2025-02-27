@@ -1,4 +1,4 @@
-import React, { MouseEvent, useRef, useState } from "react";
+import React, { MouseEvent, useEffect, useRef, useState } from "react";
 import { unslug } from "@/utils/unslug";
 
 type AwardBadgeType = "golden-kitty" | "product-of-the-day" | "product-of-the-month" | "product-of-the-week";
@@ -26,6 +26,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
   const ref = useRef<HTMLAnchorElement>(null);
   const [firstOverlayPosition, setFirstOverlayPosition] = useState<number>(0);
   const [matrix, setMatrix] = useState<string>(identityMatrix);
+  const [currentMatrix, setCurrentMatrix] = useState<string>(identityMatrix);
   const [disableInOutOverlayAnimation, setDisableInOutOverlayAnimation] = useState<boolean>(true);
   const [disableOverlayAnimation, setDisableOverlayAnimation] = useState<boolean>(false);
   const [isTimeoutFinished, setIsTimeoutFinished] = useState<boolean>(false);
@@ -71,18 +72,19 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       `${rotate.x3}, ${rotate.y3}, ${rotate.z3}, 1`;
   };
 
-  const getOppositeMatrix = (_matrix: string, clientY: number) => {
+  const getOppositeMatrix = (_matrix: string, clientY: number, onMouseEnter?: boolean) => {
     const { top, bottom } = getDimensions();
     const oppositeY = bottom - clientY + top;
-    const weakening = 4;
+    const weakening = onMouseEnter ? 0.7 : 4;
+    const multiplier = onMouseEnter ? -1 : 1;
 
     return _matrix.split(", ").map((item, index) => {
       if (index === 2 || index === 4 || index === 8) {
-        return -parseFloat(item) / weakening;
+        return -parseFloat(item) * multiplier / weakening;
       } else if (index === 0 || index === 5 || index === 10) {
         return "1";
       } else if (index === 6) {
-        return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
+        return multiplier * (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
       } else if (index === 9) {
         return (maxRotate - (maxRotate - minRotate) * (top - oppositeY) / (top - bottom)) / weakening;
       }
@@ -115,13 +117,12 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     });
 
     const matrix = getMatrix(e.clientX, e.clientY);
-    const oppositeMatrix = getOppositeMatrix(matrix, e.clientY);
+    const oppositeMatrix = getOppositeMatrix(matrix, e.clientY, true);
 
-    setMatrix(matrix);
+    setMatrix(oppositeMatrix);
     setIsTimeoutFinished(false);
     setTimeout(() => {
-      setMatrix(oppositeMatrix);
-      setIsTimeoutFinished(true);
+      setIsTimeoutFinished(true)
     }, 200);
   };
 
@@ -133,7 +134,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     setTimeout(() => setFirstOverlayPosition((Math.abs(xCenter - e.clientX) + Math.abs(yCenter - e.clientY)) / 1.5), 150);
 
     if (isTimeoutFinished) {
-      setMatrix(getMatrix(e.clientX, e.clientY));
+      setCurrentMatrix(getMatrix(e.clientX, e.clientY));
     }
   };
 
@@ -144,8 +145,8 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       clearTimeout(enterTimeout.current);
     }
 
-    setMatrix(oppositeMatrix);
-    setTimeout(() => setMatrix(identityMatrix), 200);
+    setCurrentMatrix(oppositeMatrix);
+    setTimeout(() => setCurrentMatrix(identityMatrix), 200);
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -159,6 +160,12 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
       });
     });
   };
+
+  useEffect(() => {
+    if (isTimeoutFinished) {
+      setMatrix(currentMatrix);
+    }
+  }, [currentMatrix, isTimeoutFinished]);
 
   const overlayAnimations = [...Array(10).keys()].map((e) => (
     `
