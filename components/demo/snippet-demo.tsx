@@ -3,7 +3,7 @@ import { Snippet } from "@/components/ui/snippet";
 
 export const SnippetDemo = () => {
   return (
-    <div className="h-[100vh] flex flex-col gap-[20px] items-center justify-center px-16px">
+    <div className="h-[100vh] flex flex-col gap-20px items-center justify-center px-16px">
       <div className="flex flex-col w-100%">
         <div className="font-bold text-20px">Default</div>
         <Snippet text="npm init next-app" />

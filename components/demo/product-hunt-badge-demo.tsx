@@ -3,7 +3,7 @@ import { AwardBadge } from "@/components/ui/product-hunt-badge";
 
 export const ProductHuntBadgeDemo = () => {
   return (
-    <div className="h-[100vh] flex flex-col gap-[20px] items-center justify-center">
+    <div className="h-[100vh] flex flex-col gap-20px items-center justify-center">
       <AwardBadge
         type="golden-kitty"
         link="https://www.producthunt.com/golden-kitty-awards/hall-of-fame?year=2024#bootstrapped-small-teams-2"

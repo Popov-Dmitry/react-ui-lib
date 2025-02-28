@@ -1,0 +1,72 @@
+import React, { useState } from "react";
+import { ITab, Tabs } from "@/components/ui/tabs";
+
+const defaultTabs: ITab[] = [
+  {
+    title: "Apple",
+    value: "apple"
+  },
+  {
+    title: "Orange",
+    value: "orange"
+  },
+  {
+    title: "Mango",
+    value: "mango"
+  }
+];
+
+const disabledTabs: ITab[] = [
+  {
+    title: "Apple",
+    value: "apple"
+  },
+  {
+    title: "Orange",
+    value: "orange"
+  },
+  {
+    title: "Disabled",
+    value: "disabled",
+    disabled: true,
+  }
+];
+
+const iconsTabs: ITab[] = [
+  {
+    title: "Apple",
+    value: "apple",
+    icon: "https://www.svgrepo.com/show/530203/apple.svg"
+  },
+  {
+    value: "orange",
+    icon: "https://www.svgrepo.com/show/474519/orange.svg"
+  },
+  {
+    title: "Mango",
+    value: "mango"
+  }
+];
+
+export const TabsDemo = () => {
+  const [selected1, setSelected1] = useState<string>("apple");
+  const [selected2, setSelected2] = useState<string>("apple");
+  const [selected3, setSelected3] = useState<string>("apple");
+
+  return (
+    <div className="h-[100vh] flex flex-col gap-48px items-center justify-center">
+      <div className="flex flex-col">
+        <div className="font-bold text-20px">Default</div>
+        <Tabs selected={selected1} setSelected={setSelected1} tabs={defaultTabs} />
+      </div>
+      <div className="flex flex-col">
+        <div className="font-bold text-20px">Disabled tab</div>
+        <Tabs selected={selected2} setSelected={setSelected2} tabs={disabledTabs} />
+      </div>
+      <div className="flex flex-col">
+        <div className="font-bold text-20px">With icons</div>
+        <Tabs selected={selected3} setSelected={setSelected3} tabs={iconsTabs} />
+      </div>
+    </div>
+  );
+};
