@@ -52,6 +52,7 @@ export const TabsDemo = () => {
   const [selected1, setSelected1] = useState<string>("apple");
   const [selected2, setSelected2] = useState<string>("apple");
   const [selected3, setSelected3] = useState<string>("apple");
+  const [selected4, setSelected4] = useState<string>("apple");
 
   return (
     <div className="h-[100vh] flex flex-col gap-48px items-center justify-center">
@@ -66,6 +67,16 @@ export const TabsDemo = () => {
       <div className="flex flex-col">
         <div className="font-bold text-20px">With icons</div>
         <Tabs selected={selected3} setSelected={setSelected3} tabs={iconsTabs} />
+      </div>
+      <div className="flex flex-col">
+        <div className="font-bold text-20px">Custom color</div>
+        <Tabs
+          selected={selected4}
+          setSelected={setSelected4}
+          tabs={defaultTabs}
+          textColor="#ef4b4b"
+          inactiveTextColor="#ED8181FF"
+        />
       </div>
     </div>
   );
