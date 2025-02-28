@@ -1,27 +1,39 @@
-import { AwardBadge } from "@/components/ui/product-hunt-badge";
+import React, { ReactElement, useState } from "react";
+import { ProductHuntBadgeDemo } from "@/components/demo/product-hunt-badge-demo";
+
+interface Component {
+  title: string;
+  component: ReactElement;
+}
+
+const components: Component[] = [
+  {
+    title: "Product Hunt Badge",
+    component: <ProductHuntBadgeDemo />
+  }
+];
 
 export default function Home() {
+  const [currentComponent, setCurrentComponent] = useState<Component>(components[0]);
+
   return (
-    <div className="h-[100vh] flex flex-col gap-[20px] items-center justify-center">
-      <AwardBadge
-        type="golden-kitty"
-        link="https://www.producthunt.com/golden-kitty-awards/hall-of-fame?year=2024#bootstrapped-small-teams-2"
-      />
-      <AwardBadge
-        type="product-of-the-day"
-        place={1}
-        link="https://www.producthunt.com/golden-kitty-awards/hall-of-fame?year=2024#bootstrapped-small-teams-2"
-      />
-      <AwardBadge
-        type="product-of-the-month"
-        place={2}
-        link="https://www.producthunt.com/golden-kitty-awards/hall-of-fame?year=2024#bootstrapped-small-teams-2"
-      />
-      <AwardBadge
-        type="product-of-the-week"
-        place={3}
-        link="https://www.producthunt.com/golden-kitty-awards/hall-of-fame?year=2024#bootstrapped-small-teams-2"
-      />
-    </div>
+    <>
+      {currentComponent.component}
+      <div className="absolute top-[16px] left-[16px]">
+        {components.map((item) => (
+          <div key={item.title} className="flex gap-4px">
+            <input
+              type="radio"
+              name="component"
+              id={item.title}
+              value={item.title}
+              checked={currentComponent.title === item.title}
+              onClick={() => setCurrentComponent(item)}
+            />
+            <label htmlFor={item.title}>{item.title}</label>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
