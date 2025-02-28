@@ -129,10 +129,6 @@ module.exports = {
   ],
   theme: {
     extend: {
-      colors: {
-        background: "var(--background)",
-        primary: "var(--primary)",
-      },
       fontSize: {
         ...sizes
       },

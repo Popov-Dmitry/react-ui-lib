@@ -1,5 +1,6 @@
 import React, { ReactElement, useState } from "react";
 import { ProductHuntBadgeDemo } from "@/components/demo/product-hunt-badge-demo";
+import { SnippetDemo } from "@/components/demo/snippet-demo";
 
 interface Component {
   title: string;
@@ -10,6 +11,10 @@ const components: Component[] = [
   {
     title: "Product Hunt Badge",
     component: <ProductHuntBadgeDemo />
+  },
+  {
+    title: "Snippet",
+    component: <SnippetDemo />,
   }
 ];
 
