@@ -4,7 +4,9 @@ type TTheme = "system" | "light" | "dark";
 
 export const ThemeSwitcher = () => {
   const getInitialTheme = (): TTheme => {
-    if (typeof window === "undefined") return "system";
+    if (typeof window === "undefined") {
+      return "system";
+    }
     return localStorage.getItem("theme") as TTheme || "system";
   };
 

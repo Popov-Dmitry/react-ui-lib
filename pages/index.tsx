@@ -1,4 +1,4 @@
-import React, { ReactElement, useState } from "react";
+import React, { ReactElement, useEffect, useState } from "react";
 import { ProductHuntBadgeDemo } from "@/components/demo/product-hunt-badge-demo";
 import { SnippetDemo } from "@/components/demo/snippet-demo";
 import { TabsDemo } from "@/components/demo/tabs-demo";
@@ -31,6 +31,26 @@ const components: Component[] = [
 export default function Home() {
   const [currentComponent, setCurrentComponent] = useState<Component>(components[0]);
 
+  useEffect(() => {
+    let theme;
+    if (typeof window === "undefined") {
+      theme = "system";
+    } else {
+      theme = localStorage.getItem("theme") || "system";
+    }
+
+    const root = document.documentElement;
+
+    if (theme === "system") {
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.classList.toggle("dark", prefersDark);
+    } else {
+      root.classList.toggle("dark", theme === "dark");
+    }
+
+    localStorage.setItem("theme", theme);
+  }, []);
+
   return (
     <div className="bg-white dark:bg-black">
       {currentComponent.component}
@@ -45,7 +65,7 @@ export default function Home() {
               checked={currentComponent.title === item.title}
               onClick={() => setCurrentComponent(item)}
             />
-            <label htmlFor={item.title}>{item.title}</label>
+            <label htmlFor={item.title} className="dark:text-white">{item.title}</label>
           </div>
         ))}
       </div>

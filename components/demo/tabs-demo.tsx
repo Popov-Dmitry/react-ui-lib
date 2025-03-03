@@ -57,19 +57,19 @@ export const TabsDemo = () => {
   return (
     <div className="h-[100vh] flex flex-col gap-48px items-center justify-center">
       <div className="flex flex-col">
-        <div className="font-bold text-20px">Default</div>
+        <div className="font-bold text-20px dark:text-white">Default</div>
         <Tabs selected={selected1} setSelected={setSelected1} tabs={defaultTabs} />
       </div>
       <div className="flex flex-col">
-        <div className="font-bold text-20px">Disabled tab</div>
+        <div className="font-bold text-20px dark:text-white">Disabled tab</div>
         <Tabs selected={selected2} setSelected={setSelected2} tabs={disabledTabs} />
       </div>
       <div className="flex flex-col">
-        <div className="font-bold text-20px">With icons</div>
+        <div className="font-bold text-20px dark:text-white">With icons</div>
         <Tabs selected={selected3} setSelected={setSelected3} tabs={iconsTabs} />
       </div>
       <div className="flex flex-col">
-        <div className="font-bold text-20px">Custom color</div>
+        <div className="font-bold text-20px dark:text-white">Custom color</div>
         <Tabs
           selected={selected4}
           setSelected={setSelected4}
