@@ -2,6 +2,7 @@ import React, { ReactElement, useState } from "react";
 import { ProductHuntBadgeDemo } from "@/components/demo/product-hunt-badge-demo";
 import { SnippetDemo } from "@/components/demo/snippet-demo";
 import { TabsDemo } from "@/components/demo/tabs-demo";
+import { ThemeSwitcherDemo } from "@/components/demo/theme-switcher-demo";
 
 interface Component {
   title: string;
@@ -20,6 +21,10 @@ const components: Component[] = [
   {
     title: "Tabs",
     component: <TabsDemo />,
+  },
+  {
+    title: "Theme Switcher",
+    component: <ThemeSwitcherDemo />,
   }
 ];
 
@@ -27,7 +32,7 @@ export default function Home() {
   const [currentComponent, setCurrentComponent] = useState<Component>(components[0]);
 
   return (
-    <>
+    <div className="bg-white dark:bg-black">
       {currentComponent.component}
       <div className="absolute top-[16px] left-[16px]">
         {components.map((item) => (
@@ -44,6 +49,6 @@ export default function Home() {
           </div>
         ))}
       </div>
-    </>
+    </div>
   );
 }
