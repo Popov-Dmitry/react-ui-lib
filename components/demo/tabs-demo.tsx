@@ -29,6 +29,7 @@ const disabledTabs: ITab[] = [
     title: "Disabled",
     value: "disabled",
     disabled: true,
+    tooltip: "Disabled tooltip",
   }
 ];
 
@@ -74,8 +75,6 @@ export const TabsDemo = () => {
           selected={selected4}
           setSelected={setSelected4}
           tabs={defaultTabs}
-          textColor="#ef4b4b"
-          inactiveTextColor="#ED8181FF"
         />
       </div>
     </div>
