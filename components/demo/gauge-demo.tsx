@@ -83,6 +83,15 @@ export const GaugeDemo = () => {
           />
         </div>
       </div>
+      <div>
+        <div className="font-bold text-20px dark:text-white">Indeterminate</div>
+        <div className="flex gap-32px items-center justify-center">
+          <Gauge indeterminate value={25} size="tiny" />
+          <Gauge indeterminate value={25} size="small" />
+          <Gauge indeterminate value={25} size="medium" />
+          <Gauge indeterminate value={25} size="large" />
+        </div>
+      </div>
     </div>
   );
 };
