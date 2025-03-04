@@ -26,10 +26,34 @@ const gapPercent = {
 };
 
 const rotate = {
-  tiny: `rotate-[calc(1turn_-_90deg_-_(9*3.6deg))]`,
-  small: `rotate-[calc(1turn_-_90deg_-_(6*3.6deg))]`,
-  medium: `rotate-[calc(1turn_-_90deg_-_(5*3.6deg))]`,
-  large: `rotate-[calc(1turn_-_90deg_-_(5*3.6deg))]`,
+  primary: {
+    default: {
+      tiny: `-rotate-90`,
+      small: `-rotate-90`,
+      medium: `-rotate-90`,
+      large: `-rotate-90`,
+    },
+    equal: {
+      tiny: `rotate-[calc(-90deg_+_(0.5*9*3.6deg))]`,
+      small: `rotate-[calc(-90deg_+_(0.5*6*3.6deg))]`,
+      medium: `rotate-[calc(-90deg_+_(0.5*5*3.6deg))]`,
+      large: `rotate-[calc(-90deg_+_(0.5*5*3.6deg))]`,
+    }
+  },
+  secondary: {
+    default: {
+      tiny: `rotate-[calc(1turn_-_90deg_-_(9*3.6deg))]`,
+      small: `rotate-[calc(1turn_-_90deg_-_(6*3.6deg))]`,
+      medium: `rotate-[calc(1turn_-_90deg_-_(5*3.6deg))]`,
+      large: `rotate-[calc(1turn_-_90deg_-_(5*3.6deg))]`,
+    },
+    equal: {
+      tiny: `rotate-[calc(1turn_-_90deg_-_(0.5*9*3.6deg))]`,
+      small: `rotate-[calc(1turn_-_90deg_-_(0.5*6*3.6deg))]`,
+      medium: `rotate-[calc(1turn_-_90deg_-_(0.5*5*3.6deg))]`,
+      large: `rotate-[calc(1turn_-_90deg_-_(0.5*5*3.6deg))]`,
+    }
+  }
 };
 
 const defaultColors = {
@@ -38,7 +62,7 @@ const defaultColors = {
   "68": "#00ac3a"
 };
 
-export const Gauge = ({ size = "medium", value, colors = defaultColors, showValue = false }: GaugeProps) => {
+export const Gauge = ({ size = "medium", value, colors = defaultColors, showValue = false, arcPriority = "default", indeterminate = false }: GaugeProps) => {
   const r = size === "tiny" ? 42.5 : 45;
   const circumference = 2 * r * Math.PI;
   const primary = colors?.primary
@@ -63,11 +87,11 @@ export const Gauge = ({ size = "medium", value, colors = defaultColors, showValu
           strokeDashoffset="0"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`${rotate[size]} scale-y-[-1] origin-center`}
+          className={`${rotate.secondary[arcPriority][size]} scale-y-[-1] origin-center`}
           stroke={secondary}
-          strokeDasharray={`${circumference * (100 - (value === 0 ? 0 : (2 * gapPercent[size])) - value) / 100} ${circumference}`}
+          strokeDasharray={`${arcPriority === "default" ? (circumference * (100 - (value === 0 ? 0 : (2 * gapPercent[size])) - value) / 100) : ((circumference * (100 - 2 * gapPercent[size]) / 100) / 2)} ${circumference}`}
         />
-        {value > 0 && (
+        {(value > 0 || arcPriority === "equal") && (
           <circle
             cx="50"
             cy="50"
@@ -76,9 +100,9 @@ export const Gauge = ({ size = "medium", value, colors = defaultColors, showValu
             strokeDashoffset="0"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="rotate-[-90deg] origin-center"
+            className={`${rotate.primary[arcPriority][size]} origin-center`}
             stroke={primary}
-            strokeDasharray={`${circumference * value / 100} ${circumference}`}
+            strokeDasharray={`${arcPriority === "default" ? (circumference * value / 100) : ((circumference * (100 - 2 * gapPercent[size]) / 100) / 2)} ${circumference}`}
           />
         )}
       </svg>

@@ -69,6 +69,20 @@ export const GaugeDemo = () => {
           />
         </div>
       </div>
+      <div>
+        <div className="font-bold text-20px dark:text-white">Arc priority</div>
+        <div className="flex gap-32px items-center justify-center mt-8px">
+          <Gauge
+            arcPriority="equal"
+            value={80}
+            showValue
+            colors={{
+              primary: '#006efe',
+              secondary: '#f13242',
+            }}
+          />
+        </div>
+      </div>
     </div>
   );
 };
