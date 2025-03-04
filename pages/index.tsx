@@ -3,6 +3,7 @@ import { ProductHuntBadgeDemo } from "@/components/demo/product-hunt-badge-demo"
 import { SnippetDemo } from "@/components/demo/snippet-demo";
 import { TabsDemo } from "@/components/demo/tabs-demo";
 import { ThemeSwitcherDemo } from "@/components/demo/theme-switcher-demo";
+import { GaugeDemo } from "@/components/demo/gauge-demo";
 
 interface Component {
   title: string;
@@ -25,6 +26,10 @@ const components: Component[] = [
   {
     title: "Theme Switcher",
     component: <ThemeSwitcherDemo />,
+  },
+  {
+    title: "Gauge",
+    component: <GaugeDemo />,
   }
 ];
 
