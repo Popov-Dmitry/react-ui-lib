@@ -63,19 +63,18 @@ const defaultColors = {
 };
 
 export const Gauge = ({
-                        size = "medium",
-                        value,
-                        colors = defaultColors,
-                        showValue = false,
-                        arcPriority = "default",
-                        indeterminate = false
-                      }: GaugeProps) => {
+  size = "medium",
+  value,
+  colors = defaultColors,
+  showValue = false,
+  arcPriority = "default",
+  indeterminate = false
+}: GaugeProps) => {
   const r = size === "tiny" ? 42.5 : 45;
   const circumference = 2 * r * Math.PI;
   const primary = colors?.primary
     ? colors?.primary
     : colors[Math.max(...Object.keys(colors).map(Number).filter(key => key <= value)).toString()];
-  const secondary = colors?.secondary ? colors?.secondary : "#ffffff24";
 
   return (
     <div
@@ -101,8 +100,8 @@ export const Gauge = ({
           strokeDashoffset="0"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`${rotate.secondary[arcPriority][size]} scale-y-[-1] origin-center`}
-          stroke={secondary}
+          className={`${rotate.secondary[arcPriority][size]} scale-y-[-1] origin-center${!colors?.secondary ? " stroke-[#00000014] dark:stroke-[#ffffff24]" : ""}`}
+          stroke={colors.secondary}
           strokeDasharray={`${indeterminate ? circumference : arcPriority === "default" ? (circumference * (100 - (value === 0 ? 0 : (2 * gapPercent[size])) - value) / 100) : ((circumference * (100 - 2 * gapPercent[size]) / 100) / 2)} ${circumference}`}
         />
         {(value > 0 || arcPriority === "equal") && !indeterminate && (

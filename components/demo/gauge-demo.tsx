@@ -39,6 +39,7 @@ export const GaugeDemo = () => {
         <div className="flex gap-32px items-center justify-center mt-8px">
           {[...Array(11).keys()].map((value) => (
             <Gauge
+              key={value}
               value={value * 10}
               size="small"
               colors={{
