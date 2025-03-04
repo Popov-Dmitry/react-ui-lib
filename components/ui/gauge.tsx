@@ -46,7 +46,7 @@ export const Gauge = ({ size = "medium", value, colors, showValue = false }: Gau
       aria-valuemax={100}
       aria-valuemin={0}
       aria-valuenow={value}
-      className="gauge_circle__N47Fa gauge_animate__yiaIw"
+      className="relative"
       role="progressbar"
     >
       <svg aria-hidden="true" fill="none" height={sizes[size]} width={sizes[size]} strokeWidth="2" viewBox="0 0 100 100">
@@ -75,6 +75,16 @@ export const Gauge = ({ size = "medium", value, colors, showValue = false }: Gau
           strokeDasharray={`${circumference * value / 100} ${circumference}`}
         />
       </svg>
+      {showValue && size !== "tiny" && (
+        <div aria-hidden="true" className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+          <p
+            className={`text-[#171717] dark:text-[#ededed] ${{ small: "text-11px", medium: "text-18px", large: "text-32px" }[size]}`}
+            // style="--text-color:inherit;--text-size:2rem;--text-line-height:2.5rem;--text-letter-spacing:-0.049375rem;--text-weight:600"
+          >
+            {value}
+          </p>
+        </div>
+      )}
     </div>
   );
 };
