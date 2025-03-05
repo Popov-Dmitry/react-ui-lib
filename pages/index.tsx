@@ -5,6 +5,7 @@ import { TabsDemo } from "@/components/demo/tabs-demo";
 import { ThemeSwitcherDemo } from "@/components/demo/theme-switcher-demo";
 import { GaugeDemo } from "@/components/demo/gauge-demo";
 import { ShowMoreDemo } from "@/components/demo/show-more-demo";
+import { TableDemo } from "@/components/demo/table-demo";
 
 interface Component {
   title: string;
@@ -35,6 +36,10 @@ const components: Component[] = [
   {
     title: "Show More",
     component: <ShowMoreDemo />,
+  },
+  {
+    title: "Table",
+    component: <TableDemo />,
   }
 ];
 
