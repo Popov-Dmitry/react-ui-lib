@@ -179,10 +179,10 @@ export const TableDemo = () => {
             </Table.Body>
             <Table.Footer>
               <Table.Row>
-                <Table.Cell className="text-[#171717] font-medium" colSpan={3}>
+                <Table.Cell className="text-[#171717] dark:text-[#ededed] font-medium" colSpan={3}>
                   Subtotal
                 </Table.Cell>
-                <Table.Cell className="text-[#171717] font-medium">
+                <Table.Cell className="text-[#171717] dark:text-[#ededed] font-medium">
                   {formatCurrency(items.reduce((sum, val) => sum + val.charge, 0))}
                 </Table.Cell>
               </Table.Row>
@@ -218,7 +218,7 @@ export const TableDemo = () => {
             </Table.Body>
           </Table>
           {expanded ? null : (
-            <div className="pointer-events-none absolute bottom-0 left-0 h-[30%] w-full rounded bg-gradient-to-t from-white to-transparent opacity-80" />
+            <div className="pointer-events-none absolute bottom-0 left-0 h-[30%] w-full rounded bg-gradient-to-t from-white dark:from-[#0a0a0a] to-transparent opacity-80" />
           )}
           <div className={expanded ? 'h-16' : 'h-4'} />
           <div className="pointer-events-none absolute bottom-0 left-0 flex h-[calc(100%-160px)] w-full flex-col justify-end">
