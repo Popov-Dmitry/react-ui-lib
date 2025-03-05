@@ -11,14 +11,18 @@ export const Table = ({ children }: { children: React.ReactNode }) => {
 };
 
 Table.Header = ({ children }: { children: React.ReactNode }) => {
-  return <thead className="border-b border-[#00000014]" >{children}</thead>;
+  return <thead className="border-b border-[#00000014]">{children}</thead>;
 };
 
-Table.Body = ({ children, striped }: { children: React.ReactNode, striped?: boolean }) => {
+Table.Body = ({ children, striped, interactive }: {
+  children: React.ReactNode,
+  striped?: boolean,
+  interactive?: boolean
+}) => {
   return (
     <>
       <tbody className="table-row h-3" />
-      <tbody className={striped ? " [&_tr:where(:nth-child(odd))]:bg-[#fafafa]" : undefined}>
+      <tbody className={`${striped ? "[&_tr:where(:nth-child(odd))]:bg-[#fafafa]" : ""}${interactive ? " [&_tr:hover]:bg-[#f2f2f2]" : ""}`}>
         {children}
       </tbody>
     </>
@@ -26,7 +30,7 @@ Table.Body = ({ children, striped }: { children: React.ReactNode, striped?: bool
 };
 
 Table.Row = ({ children }: { children: React.ReactNode }) => {
-  return <tr className="[&_td:first-child]:rounded-l-[4px] [&_td:last-child]:rounded-r-[4px]">{children}</tr>;
+  return <tr className="[&_td:first-child]:rounded-l-[4px] [&_td:last-child]:rounded-r-[4px] transition-colors">{children}</tr>;
 };
 
 Table.Head = ({ children }: { children: React.ReactNode }) => {
