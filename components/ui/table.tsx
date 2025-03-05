@@ -14,12 +14,19 @@ Table.Header = ({ children }: { children: React.ReactNode }) => {
   return <thead className="border-b border-[#00000014]" >{children}</thead>;
 };
 
-Table.Body = ({ children }: { children: React.ReactNode }) => {
-  return <tbody>{children}</tbody>;
+Table.Body = ({ children, striped }: { children: React.ReactNode, striped?: boolean }) => {
+  return (
+    <>
+      <tbody className="table-row h-3" />
+      <tbody className={striped ? " [&_tr:where(:nth-child(odd))]:bg-[#fafafa]" : undefined}>
+        {children}
+      </tbody>
+    </>
+  );
 };
 
 Table.Row = ({ children }: { children: React.ReactNode }) => {
-  return <tr>{children}</tr>;
+  return <tr className="[&_td:first-child]:rounded-l-[4px] [&_td:last-child]:rounded-r-[4px]">{children}</tr>;
 };
 
 Table.Head = ({ children }: { children: React.ReactNode }) => {
