@@ -3,12 +3,14 @@ import React from "react";
 interface ShowMoreProps {
   expanded: boolean;
   onClick: React.Dispatch<React.SetStateAction<boolean>>;
+  noBorder?: boolean;
+  className?: string;
 }
 
-export const ShowMore = ({ expanded = false, onClick }: ShowMoreProps) => {
+export const ShowMore = ({ expanded = false, onClick, noBorder = false, className = "" }: ShowMoreProps) => {
   return (
-    <div className="w-[calc(100%_-_40px)] flex items-center min-h-[30px]">
-      <div className="h-[1px] -translate-x-[1px] flex-grow bg-[#00000014]" />
+    <div className={`w-[calc(100%_-_40px)] flex items-center justify-center min-h-[30px] ${className}`}>
+      {!noBorder && <div className="h-[1px] -translate-x-[1px] flex-grow bg-[#00000014]" />}
       <div className="rounded-[99px] bg-[#fff] dark:bg-[#000]">
         <button
           type="submit"
@@ -38,7 +40,7 @@ export const ShowMore = ({ expanded = false, onClick }: ShowMoreProps) => {
           </span>
         </button>
       </div>
-      <div className="h-[1px] translate-x-[1px] flex-grow bg-[#00000014]" />
+      {!noBorder && <div className="h-[1px] translate-x-[1px] flex-grow bg-[#00000014]" />}
     </div>
   );
 };

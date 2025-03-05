@@ -22,10 +22,11 @@ Table.Header = ({ children }: { children: React.ReactNode }) => {
   return <thead className="border-b border-[#00000014]">{children}</thead>;
 };
 
-Table.Body = ({ children, striped, interactive }: {
+Table.Body = ({ children, striped, interactive, virtualize }: {
   children: React.ReactNode,
   striped?: boolean,
-  interactive?: boolean
+  interactive?: boolean,
+  virtualize?: boolean
 }) => {
   return (
     <>

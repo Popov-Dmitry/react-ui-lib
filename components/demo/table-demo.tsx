@@ -1,5 +1,6 @@
-import React from "react";
+import React, { memo, useState } from "react";
 import { Table } from "@/components/ui/table";
+import { ShowMore } from "@/components/ui/show-more";
 
 const formatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -51,6 +52,8 @@ const items = [
 ];
 
 export const TableDemo = () => {
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <div className="min-h-[100vh] pb-16px flex flex-col gap-48px items-center justify-center">
       <div className="w-full flex flex-col items-center justify-center">
@@ -187,6 +190,58 @@ export const TableDemo = () => {
           </Table>
         </div>
       </div>
+      <div className="w-full flex flex-col items-center justify-center">
+        <div className="font-bold text-20px dark:text-white">Virtualized table</div>
+        <div className="w-50% mt-[8px] relative">
+          <Table>
+            <Table.Colgroup>
+              <Table.Col className="w-[44%]" />
+              <Table.Col className="w-[22%]" />
+              <Table.Col className="w-[22%]" />
+              <Table.Col className="w-[11%]" />
+            </Table.Colgroup>
+            <Table.Header>
+              <Table.Row>
+                <Table.Head>Product</Table.Head>
+                <Table.Head>Usage</Table.Head>
+                <Table.Head>Price</Table.Head>
+                <Table.Head>Charge</Table.Head>
+              </Table.Row>
+            </Table.Header>
+            <Table.Body interactive striped virtualize>
+              {new Array(5_000).fill(null).map((_, index) => {
+                if (!expanded && index >= 9) return null;
+                const item = items[index % items.length];
+                if (!item) return null;
+                return <Row item={item} key={`${item.product}${index}`} />;
+              })}
+            </Table.Body>
+          </Table>
+          {expanded ? null : (
+            <div className="pointer-events-none absolute bottom-0 left-0 h-[30%] w-full rounded bg-gradient-to-t from-white to-transparent opacity-80" />
+          )}
+          <div className={expanded ? 'h-16' : 'h-4'} />
+          <div className="pointer-events-none absolute bottom-0 left-0 flex h-[calc(100%-160px)] w-full flex-col justify-end">
+            <ShowMore
+              className="pointer-events-auto sticky bottom-4 mb-4"
+              expanded={expanded}
+              noBorder
+              onClick={() => setExpanded((x) => !x)}
+            />
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
+
+const Row = memo(function Row({ item, }: { item: (typeof items)[number] }) {
+  return (
+    <Table.Row>
+      <Table.Cell>{item.product}</Table.Cell>
+      <Table.Cell>{item.usage}</Table.Cell>
+      <Table.Cell>{item.price}</Table.Cell>
+      <Table.Cell>{formatCurrency(item.charge)}</Table.Cell>
+    </Table.Row>
+  );
+});
