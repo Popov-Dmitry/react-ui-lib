@@ -10,6 +10,14 @@ export const Table = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
+Table.Colgroup = ({ children }: { children: React.ReactNode }) => {
+  return <colgroup>{children}</colgroup>;
+};
+
+Table.Col = ({ className }: { className?: string }) => {
+  return <col className={className} />;
+};
+
 Table.Header = ({ children }: { children: React.ReactNode }) => {
   return <thead className="border-b border-[#00000014]">{children}</thead>;
 };
@@ -37,6 +45,10 @@ Table.Head = ({ children }: { children: React.ReactNode }) => {
   return <th className="h-10 px-2 align-middle font-medium text-left last:text-right">{children}</th>;
 };
 
-Table.Cell = ({ children }: { children: React.ReactNode }) => {
-  return <td className="px-2 py-2.5 align-middle last:text-right">{children}</td>;
+Table.Cell = ({ children, className, colSpan }: { children: React.ReactNode, className?: string, colSpan?: number }) => {
+  return <td className={`px-2 py-2.5 align-middle last:text-right ${className || ""}`} colSpan={colSpan}>{children}</td>;
+};
+
+Table.Footer = ({ children }: { children: React.ReactNode }) => {
+  return <tfoot className="border-t border-[#00000014]">{children}</tfoot>;
 };

@@ -1,6 +1,55 @@
 import React from "react";
 import { Table } from "@/components/ui/table";
 
+const formatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  maximumFractionDigits: 2,
+  currency: 'usd',
+});
+
+const formatCurrency = (amount: number): string => {
+  return formatter.format(amount);
+}
+
+const items = [
+  {
+    product: 'Brake Pads Set',
+    usage: '100 sets',
+    price: '$50 per set',
+    charge: 5000,
+  },
+  {
+    product: 'Oil Filters',
+    usage: '200 filters',
+    price: '$10 per filter',
+    charge: 2000,
+  },
+  {
+    product: 'Car Batteries',
+    usage: '50 batteries',
+    price: '$100 per battery',
+    charge: 5000,
+  },
+  {
+    product: 'Headlight Bulbs',
+    usage: '300 bulbs',
+    price: '$15 per bulb',
+    charge: 4500,
+  },
+  {
+    product: 'Windshield Wipers',
+    usage: '250 pairs',
+    price: '$20 per pair',
+    charge: 5000,
+  },
+  {
+    product: 'Spark Plugs',
+    usage: '500 sets',
+    price: '$5 per set',
+    charge: 2500,
+  },
+];
+
 export const TableDemo = () => {
   return (
     <div className="min-h-[100vh] pb-16px flex flex-col gap-48px items-center justify-center">
@@ -94,6 +143,47 @@ export const TableDemo = () => {
                 <Table.Cell>Value 3.3</Table.Cell>
               </Table.Row>
             </Table.Body>
+          </Table>
+        </div>
+      </div>
+      <div className="w-full flex flex-col items-center justify-center">
+        <div className="font-bold text-20px dark:text-white">Full featured table</div>
+        <div className="w-50% mt-[8px]">
+          <Table>
+            <Table.Colgroup>
+              <Table.Col className="w-[44%]" />
+              <Table.Col className="w-[22%]" />
+              <Table.Col className="w-[22%]" />
+              <Table.Col className="w-[11%]" />
+            </Table.Colgroup>
+            <Table.Header>
+              <Table.Row>
+                <Table.Head>Product</Table.Head>
+                <Table.Head>Usage</Table.Head>
+                <Table.Head>Price</Table.Head>
+                <Table.Head>Charge</Table.Head>
+              </Table.Row>
+            </Table.Header>
+            <Table.Body interactive striped>
+              {items.map((item) => (
+                <Table.Row key={item.product}>
+                  <Table.Cell>{item.product}</Table.Cell>
+                  <Table.Cell>{item.usage}</Table.Cell>
+                  <Table.Cell>{item.price}</Table.Cell>
+                  <Table.Cell>{formatCurrency(item.charge)}</Table.Cell>
+                </Table.Row>
+              ))}
+            </Table.Body>
+            <Table.Footer>
+              <Table.Row>
+                <Table.Cell className="text-[#171717] font-medium" colSpan={3}>
+                  Subtotal
+                </Table.Cell>
+                <Table.Cell className="text-[#171717] font-medium">
+                  {formatCurrency(items.reduce((sum, val) => sum + val.charge, 0))}
+                </Table.Cell>
+              </Table.Row>
+            </Table.Footer>
           </Table>
         </div>
       </div>
