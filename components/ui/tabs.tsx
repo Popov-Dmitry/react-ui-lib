@@ -21,6 +21,7 @@ interface TabsProps {
 interface TabProps extends ITab {
   selected: string;
   setSelected: React.Dispatch<React.SetStateAction<string>>;
+  variant: TTabVariant;
 }
 
 const Tab = ({
@@ -30,7 +31,8 @@ const Tab = ({
   value,
   disabled = false,
   icon,
-  tooltip
+  tooltip,
+  variant,
 }: TabProps) => {
   const isSelected = selected === value;
   const [color, setColor] = useState<string>(isSelected ? "text-[#171717] dark:text-[#ededed]" : "text-[#666666] dark:text-[#a1a1a1]");
@@ -47,9 +49,31 @@ const Tab = ({
     return;
   }
 
+  let classes = `relative overflow-visible group box-border font-sans flex gap-2px ${color} ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`;
+  if (isSelected) {
+    if (variant === "primary") {
+      classes += " border-b-2 border-[#171717] dark:border-[#ededed] mb-[-2px]";
+    } else if (variant === "secondary") {
+      classes += " bg-[#171717] dark:bg-[#ededed] text-white dark:text-[#0a0a0a]";
+    }
+  } else {
+    if (variant === "secondary") {
+      if (disabled) {
+        classes += " bg-[#ebebeb] dark:bg-[#1f1f1f] text-[#666666] dark:text-[#a1a1a1]";
+      } else {
+        classes += " bg-[#00000014] dark:bg-[#ffffff17] text-[#171717] dark:text-[#ededed]";
+      }
+    }
+  }
+  if (variant === "primary") {
+    classes += " pb-5px";
+  } else if (variant === "secondary") {
+    classes += " h-[24px] rounded-[6px] text-[13px] px-[6px] items-center";
+  }
+
   return (
     <div
-      className={`relative overflow-visible group box-border pb-5px flex gap-2px ${color} ${disabled ? "cursor-not-allowed" : "cursor-pointer"}${isSelected ? " border-b-2 border-[#171717] dark:border-[#ededed] mb-[-2px]" : ""}`}
+      className={classes}
       onClick={() => {
         if (!disabled) {
           setSelected(value);
@@ -84,13 +108,14 @@ export const Tabs = ({
   variant = "primary",
 }: TabsProps) => {
   return (
-    <div className={`flex gap-24px pb-1px border-b border-[#ededed] dark:border-[#171717]`}>
+    <div className={`flex${disabled ? " cursor-not-allowed": ""} ${variant === "primary" ? "gap-24px pb-1px border-b border-[#ededed] dark:border-[#171717]" : "gap-8px"}`}>
       {tabs.map((tab) => (
         <Tab
           key={tab.value}
           selected={selected}
           setSelected={setSelected}
           disabled={disabled || tab.disabled}
+          variant={variant}
           {...tab}
         />
       ))}

@@ -54,6 +54,7 @@ export const TabsDemo = () => {
   const [selected2, setSelected2] = useState<string>("apple");
   const [selected3, setSelected3] = useState<string>("apple");
   const [selected4, setSelected4] = useState<string>("apple");
+  const [selected5, setSelected5] = useState<string>("apple");
 
   return (
     <div className="h-[100vh] flex flex-col gap-48px items-center justify-center">
@@ -62,19 +63,24 @@ export const TabsDemo = () => {
         <Tabs selected={selected1} setSelected={setSelected1} tabs={defaultTabs} />
       </div>
       <div className="flex flex-col">
-        <div className="font-bold text-20px dark:text-white">Disabled tab</div>
-        <Tabs selected={selected2} setSelected={setSelected2} tabs={disabledTabs} />
+        <div className="font-bold text-20px dark:text-white">Disabled</div>
+        <Tabs selected={selected2} setSelected={setSelected2} tabs={defaultTabs} disabled />
+      </div>
+      <div className="flex flex-col">
+        <div className="font-bold text-20px dark:text-white">Disable specific tabs</div>
+        <Tabs selected={selected3} setSelected={setSelected3} tabs={disabledTabs} />
       </div>
       <div className="flex flex-col">
         <div className="font-bold text-20px dark:text-white">With icons</div>
-        <Tabs selected={selected3} setSelected={setSelected3} tabs={iconsTabs} />
+        <Tabs selected={selected4} setSelected={setSelected4} tabs={iconsTabs} />
       </div>
       <div className="flex flex-col">
-        <div className="font-bold text-20px dark:text-white">Custom color</div>
+        <div className="font-bold text-20px dark:text-white">Secondary</div>
         <Tabs
-          selected={selected4}
-          setSelected={setSelected4}
-          tabs={defaultTabs}
+          selected={selected5}
+          setSelected={setSelected5}
+          tabs={disabledTabs}
+          variant="secondary"
         />
       </div>
     </div>
