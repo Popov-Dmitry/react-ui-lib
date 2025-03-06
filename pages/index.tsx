@@ -6,6 +6,7 @@ import { ThemeSwitcherDemo } from "@/components/demo/theme-switcher-demo";
 import { GaugeDemo } from "@/components/demo/gauge-demo";
 import { ShowMoreDemo } from "@/components/demo/show-more-demo";
 import { TableDemo } from "@/components/demo/table-demo";
+import { ScrollerDemo } from "@/components/demo/scroller-demo";
 
 interface Component {
   title: string;
@@ -40,6 +41,10 @@ const components: Component[] = [
   {
     title: "Table",
     component: <TableDemo />,
+  },
+  {
+    title: "Scroller",
+    component: <ScrollerDemo />,
   }
 ];
 
