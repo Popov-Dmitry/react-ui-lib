@@ -7,6 +7,7 @@ import { GaugeDemo } from "@/components/demo/gauge-demo";
 import { ShowMoreDemo } from "@/components/demo/show-more-demo";
 import { TableDemo } from "@/components/demo/table-demo";
 import { ScrollerDemo } from "@/components/demo/scroller-demo";
+import { SliderDemo } from "@/components/demo/slider-demo";
 
 interface Component {
   title: string;
@@ -20,32 +21,36 @@ const components: Component[] = [
   },
   {
     title: "Snippet",
-    component: <SnippetDemo />,
+    component: <SnippetDemo />
   },
   {
     title: "Tabs",
-    component: <TabsDemo />,
+    component: <TabsDemo />
   },
   {
     title: "Theme Switcher",
-    component: <ThemeSwitcherDemo />,
+    component: <ThemeSwitcherDemo />
   },
   {
     title: "Gauge",
-    component: <GaugeDemo />,
+    component: <GaugeDemo />
   },
   {
     title: "Show More",
-    component: <ShowMoreDemo />,
+    component: <ShowMoreDemo />
   },
   {
     title: "Table",
-    component: <TableDemo />,
+    component: <TableDemo />
   },
   {
     title: "Scroller",
-    component: <ScrollerDemo />,
-  }
+    component: <ScrollerDemo />
+  },
+  {
+   title: "Slider",
+   component: <SliderDemo />
+  },
 ];
 
 export default function Home() {
