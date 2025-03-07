@@ -10,6 +10,7 @@ import { ScrollerDemo } from "@/components/demo/scroller-demo";
 import { SliderDemo } from "@/components/demo/slider-demo";
 import { BadgeDemo } from "@/components/demo/badge-demo";
 import { ChoiceboxGroupDemo } from "@/components/demo/choicebox-group-demo";
+import { SpinnerDemo } from "@/components/demo/spinner-demo";
 
 interface Component {
   title: string;
@@ -60,6 +61,10 @@ const components: Component[] = [
   {
     title: "Choicebox",
     component: <ChoiceboxGroupDemo />
+  },
+  {
+    title: "Spinner",
+    component: <SpinnerDemo />
   }
 ];
 
