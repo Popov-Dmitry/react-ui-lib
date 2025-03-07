@@ -7,7 +7,10 @@ import { GaugeDemo } from "@/components/demo/gauge-demo";
 import { ShowMoreDemo } from "@/components/demo/show-more-demo";
 import { TableDemo } from "@/components/demo/table-demo";
 import { ScrollerDemo } from "@/components/demo/scroller-demo";
+import { RelativeTimeCardDemo } from "@/components/demo/relative-time-card-demo";
+import { TooltipDemo } from "@/components/demo/tooltip-demo";
 import { SliderDemo } from "@/components/demo/slider-demo";
+import { BadgeDemo } from "@/components/demo/badge-demo";
 
 interface Component {
   title: string;
@@ -51,6 +54,10 @@ const components: Component[] = [
    title: "Slider",
    component: <SliderDemo />
   },
+  {
+    title: "Badge",
+    component: <BadgeDemo />
+  }
 ];
 
 export default function Home() {
