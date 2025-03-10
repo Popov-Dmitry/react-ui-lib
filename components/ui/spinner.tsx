@@ -63,7 +63,7 @@ export const Spinner = ({ size = 20, color = "#8f8f8f" }: SpinnerProps) => {
         {`
           @keyframes spin {
               0% {
-                  opacity: 0;
+                  opacity: 0.15;
               }
               100% {
                   opacity: 1;
@@ -75,7 +75,7 @@ export const Spinner = ({ size = 20, color = "#8f8f8f" }: SpinnerProps) => {
         {bars.map((item) => (
           <div
             key={item.transform}
-            className="absolute h-[8%] w-[24%] -left-[10%] -top-[3.9%]"
+            className="absolute h-[8%] w-[24%] -left-[10%] -top-[3.9%] rounded-[5px]"
             style={{ backgroundColor: color, animation: "spin 1.2s linear infinite", ...item }}
           />
         ))}
