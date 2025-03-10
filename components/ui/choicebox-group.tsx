@@ -12,15 +12,15 @@ interface ChoiceboxGroupProps {
 }
 
 export const ChoiceboxGroup = ({
-                                 direction,
-                                 label,
-                                 showLabel,
-                                 onChange,
-                                 type,
-                                 value,
-                                 children,
-                                 disabled
-                               }: ChoiceboxGroupProps) => {
+  direction,
+  label,
+  showLabel,
+  onChange,
+  type,
+  value,
+  children,
+  disabled
+}: ChoiceboxGroupProps) => {
   return (
     <div className="flex flex-col gap-2">
       {showLabel && label && (
@@ -56,15 +56,15 @@ interface ChoiceboxItemProps {
 }
 
 ChoiceboxGroup.Item = ({
-                         title,
-                         description,
-                         value,
-                         type,
-                         valueSelected,
-                         onChange,
-                         disabled,
-                         children
-                       }: ChoiceboxItemProps) => {
+  title,
+  description,
+  value,
+  type,
+  valueSelected,
+  onChange,
+  disabled,
+  children
+}: ChoiceboxItemProps) => {
   const isSelected = typeof valueSelected === "string" ? value === valueSelected : valueSelected?.includes(value);
 
   const onClick = () => {
@@ -93,9 +93,9 @@ ChoiceboxGroup.Item = ({
       <div className="flex items-center gap-4 p-3">
         <div className="flex flex-col gap-1 font-sans text-sm">
           <span
-            className={`font-medium${disabled ? " text-[#c9c9c9]" : isSelected ? " text-[#005ff2] dark:text-[#47a8ff]" : ""}`}>{title}</span>
+            className={`font-medium${disabled ? " text-[#c9c9c9] dark:text-[#454545]" : isSelected ? " text-[#005ff2] dark:text-[#47a8ff]" : "text-[#171717] dark:text-[#ededed]"}`}>{title}</span>
           <span
-            className={disabled ? " text-[#c9c9c9] dark:text-[#454545]" : isSelected ? "text-[#005ff2] dark:text-[#47a8ff]" : "text-[#666666]"}>{description}</span>
+            className={disabled ? " text-[#c9c9c9] dark:text-[#454545]" : isSelected ? "text-[#005ff2] dark:text-[#47a8ff]" : "text-[#666666] dark:text-[#a1a1a1]"}>{description}</span>
         </div>
         <input
           disabled={disabled}
