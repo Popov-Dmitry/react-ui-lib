@@ -12,6 +12,7 @@ import { BadgeDemo } from "@/components/demo/badge-demo";
 import { ChoiceboxGroupDemo } from "@/components/demo/choicebox-group-demo";
 import { SpinnerDemo } from "@/components/demo/spinner-demo";
 import { ButtonDemo } from "@/components/demo/button-demo";
+import { ModalDemo } from "@/components/demo/modal-demo";
 
 interface Component {
   title: string;
@@ -70,6 +71,10 @@ const components: Component[] = [
   {
     title: "Button",
     component: <ButtonDemo />
+  },
+  {
+    title: "Modal",
+    component: <ModalDemo />
   }
 ];
 

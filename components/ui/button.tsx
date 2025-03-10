@@ -56,7 +56,9 @@ export interface ButtonProps {
   shadow?: boolean;
   loading?: boolean;
   disabled?: boolean;
+  fullWidth?: boolean;
   onClick?: () => void;
+  ref?: React.Ref<HTMLButtonElement>;
 }
 
 export const Button = ({
@@ -70,15 +72,19 @@ export const Button = ({
   shadow = false,
   loading = false,
   disabled = false,
+  fullWidth = false,
   onClick,
+  ref,
   ...rest
 }: ButtonProps) => {
   return (
     <button
+      ref={ref}
       type="submit"
       disabled={disabled}
       onClick={onClick}
-      className={`flex justify-center items-center gap-0.5 duration-150 ${sizes[+svgOnly][size]} ${(disabled || loading) ? "bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#8f8f8f] fill-[#8f8f8f] border border-[#ebebeb] dark:border-[#2e2e2e] cursor-not-allowed" : types[type]} ${shapes[shape][size]}${shadow ? " shadow-[0_0_0_1px_#00000014,_0px_2px_2px_#0000000a] border-none" : ""}`}
+      tabIndex={0}
+      className={`flex justify-center items-center gap-0.5 duration-150 ${sizes[+svgOnly][size]} ${(disabled || loading) ? "bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#8f8f8f] fill-[#8f8f8f] border border-[#ebebeb] dark:border-[#2e2e2e] cursor-not-allowed" : types[type]} ${shapes[shape][size]}${shadow ? " shadow-[0_0_0_1px_#00000014,_0px_2px_2px_#0000000a] border-none" : ""}${fullWidth ? " w-100%" : ""} focus:shadow-[0_0_0_2px_hsla(0,0%,100%,1),0_0_0_4px_oklch(57.61% 0.2508 258.23)]`}
       {...rest}
     >
       {loading ? (
