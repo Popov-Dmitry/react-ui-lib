@@ -35,15 +35,19 @@ const Tab = ({
   variant,
 }: TabProps) => {
   const isSelected = selected === value;
-  const [color, setColor] = useState<string>(isSelected ? "text-[#171717] dark:text-[#ededed]" : "text-[#666666] dark:text-[#a1a1a1]");
+  const [color, setColor] = useState<string>();
 
   useEffect(() => {
     if (disabled) {
       setColor("text-[#666666] dark:text-[#a1a1a1]");
     } else {
-      setColor(isSelected ? "text-[#171717] dark:text-[#ededed]" : "text-[#666666] dark:text-[#a1a1a1]");
+      if (variant === "primary") {
+        setColor(isSelected ? "text-[#171717] dark:text-[#ededed]" : "text-[#666666] dark:text-[#a1a1a1]");
+      } else {
+        setColor(isSelected ? "text-white dark:text-[#0a0a0a]" : "text-[#171717] dark:text-[#ededed]");
+      }
     }
-  }, [selected, disabled]);
+  }, [selected, disabled, variant]);
 
   if (!title && !icon) {
     return;
@@ -54,14 +58,14 @@ const Tab = ({
     if (variant === "primary") {
       classes += " border-b-2 border-[#171717] dark:border-[#ededed] mb-[-2px]";
     } else if (variant === "secondary") {
-      classes += " bg-[#171717] dark:bg-[#ededed] text-white dark:text-[#0a0a0a]";
+      classes += " bg-[#171717] dark:bg-[#ededed]";
     }
   } else {
     if (variant === "secondary") {
       if (disabled) {
-        classes += " bg-[#ebebeb] dark:bg-[#1f1f1f] text-[#666666] dark:text-[#a1a1a1]";
+        classes += " bg-[#ebebeb] dark:bg-[#1f1f1f]";
       } else {
-        classes += " bg-[#00000014] dark:bg-[#ffffff17] text-[#171717] dark:text-[#ededed]";
+        classes += " bg-[#00000014] dark:bg-[#ffffff17]";
       }
     }
   }
@@ -80,11 +84,15 @@ const Tab = ({
         }
       }}
       onMouseEnter={() => {
-        if (!disabled) {
+        if (!disabled && variant !== "secondary") {
           setColor("text-[#171717] dark:text-[#ededed]");
         }
       }}
-      onMouseLeave={() => setColor(isSelected ? "text-[#171717] dark:text-[#ededed]" : "text-[#666666] dark:text-[#a1a1a1]")}
+      onMouseLeave={() => {
+        if (variant !== "secondary") {
+          setColor(isSelected ? "text-[#171717] dark:text-[#ededed]" : "text-[#666666] dark:text-[#a1a1a1]");
+        }
+      }}
     >
       {icon && <img src={icon} alt={title} width={16} height={16} />}
       <div>{title}</div>
@@ -93,7 +101,7 @@ const Tab = ({
           <span className="px-12px py-8px text-13px dark:text-[#171717] text-[#ededed] dark:bg-[#ffffff] bg-[#0a0a0a] rounded-[6px]">
             {tooltip}
           </span>
-          <div className="w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-black" />
+          <div className="w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-[#0a0a0a] dark:border-t-white" />
         </div>
       )}
     </div>
