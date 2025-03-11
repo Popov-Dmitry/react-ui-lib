@@ -13,6 +13,7 @@ import { ChoiceboxGroupDemo } from "@/components/demo/choicebox-group-demo";
 import { SpinnerDemo } from "@/components/demo/spinner-demo";
 import { ButtonDemo } from "@/components/demo/button-demo";
 import { ModalDemo } from "@/components/demo/modal-demo";
+import { SelectDemo } from "@/components/demo/select-demo";
 
 interface Component {
   title: string;
@@ -75,6 +76,10 @@ const components: Component[] = [
   {
     title: "Modal",
     component: <ModalDemo />
+  },
+  {
+    title: "Select",
+    component: <SelectDemo />
   }
 ];
 
