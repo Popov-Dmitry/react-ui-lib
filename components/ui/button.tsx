@@ -90,7 +90,7 @@ export const Button = ({
       {loading ? (
         <Spinner size={size === "large" ? 24 : 16} />
       ) : prefix}
-      <span className={`overflow-hidden whitespace-nowrap overflow-ellipsis font-sans${size === "tiny" ? "" : " px-1.5"}`}>
+      <span className={`relative overflow-hidden whitespace-nowrap overflow-ellipsis font-sans${size === "tiny" ? "" : " px-1.5"}`}>
         {children}
       </span>
       {!loading && suffix}
