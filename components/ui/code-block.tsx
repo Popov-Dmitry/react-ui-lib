@@ -120,6 +120,40 @@ export const CodeBlock = ({
 
   return (
     <div className="rounded-md overflow-hidden border border-[#ebebeb] dark:border-[#2e2e2e]">
+      <style>
+        {`
+          :root {
+            --background: #ffffff;
+            --foreground: #171717;
+            --shiki-color-text: hsla(0,0%,9%,1);
+            --shiki-color-background: transparent;
+            --shiki-token-constant: oklch(53.18% 0.2399 256.9900584162342);
+            --shiki-token-string: oklch(51.75% 0.1453 147.65);
+            --shiki-token-comment: hsla(0,0%,66%,1);
+            --shiki-token-keyword: oklch(53.5% 0.2058 2.84);
+            --shiki-token-parameter: oklch(52.79% 0.1496 54.65);
+            --shiki-token-function: oklch(47.18% 0.2579 304);
+            --shiki-token-string-expression: oklch(51.75% 0.1453 147.65);
+            --shiki-token-punctuation: hsla(0,0%,9%,1);
+            --shiki-token-link: oklch(51.75% 0.1453 147.65);
+            --shiki-token-highlighted: oklch(94.58% 0.0293 249.84870859673202);
+          }
+          .dark {
+            --shiki-color-text: hsla(0,0%,93%,1);
+            --shiki-color-background: transparent;
+            --shiki-token-constant: oklch(71.7% 0.1648 250.79360374054167);
+            --shiki-token-string: oklch(73.1% 0.2158 148.29);
+            --shiki-token-comment: hsla(0,0%,53%,1);
+            --shiki-token-keyword: oklch(69.36% 0.2223 3.91);
+            --shiki-token-parameter: oklch(77.21% 0.1991 64.28);
+            --shiki-token-function: oklch(69.87% 0.2037 309.51);
+            --shiki-token-string-expression: oklch(73.1% 0.2158 148.29);
+            --shiki-token-punctuation: hsla(0,0%,93%,1);
+            --shiki-token-link: oklch(73.1% 0.2158 148.29);
+            --shiki-token-highlighted: oklch(30.86% 0.1022 255.21);
+          }
+        `}
+      </style>
       {filename && (
         <div className="pl-4 pr-3 rounded-t-md border-b border-b-[#ebebeb] dark:border-b-[#2e2e2e] h-12 flex items-center bg-[#fafafa] dark:bg-black fill-[#666666] dark:fill-[#a1a1a1]">
           <div className="flex items-center gap-2 text-[13px] mr-auto text-[#666666] dark:text-[#a1a1a1]">
