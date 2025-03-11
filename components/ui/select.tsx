@@ -104,7 +104,7 @@ export const Select = ({
           disabled={disabled}
           value={value}
           onChange={onChange}
-          className={`font-sans  appearance-none w-100% border rounded-[5px] duration-200 outline-none ${sizes[prefix ? 1 : 0][size]} ${disabled ? "cursor-not-allowed bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#8f8f8f]" : "text-[#171717] dark:text-[#ededed] bg-white dark:bg-[#0a0a0a] cursor-pointer"} ${error ? "border-[#ee0000] dark:border-[#ff0000] ring-[#cb2a2f29] dark:ring-[#ff616629] ring-opacity-100 ring-[3px]" : "border-[#00000014] dark:border-[#ffffff24] ring-[#d7d7d7] dark:ring-[#555555] ring-opacity-100 focus:ring-[3px]"}`}
+          className={`font-sans  appearance-none w-full border rounded-[5px] duration-200 outline-none ${sizes[prefix ? 1 : 0][size]} ${disabled ? "cursor-not-allowed bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#8f8f8f]" : "text-[#171717] dark:text-[#ededed] bg-white dark:bg-[#0a0a0a] cursor-pointer"} ${error ? "border-[#ee0000] dark:border-[#ff0000] ring-[#cb2a2f29] dark:ring-[#ff616629] ring-opacity-100 ring-[3px]" : "border-[#00000014] dark:border-[#ffffff24] ring-[#d7d7d7] dark:ring-[#555555] ring-opacity-100 focus:ring-[3px]"}`}
         >
           {placeholder && <option value="" disabled selected>{placeholder}</option>}
           {options && options.map((option) => (

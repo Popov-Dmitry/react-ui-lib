@@ -53,7 +53,7 @@ const Tab = ({
     return;
   }
 
-  let classes = `relative overflow-visible group box-border font-sans flex gap-2px ${color} ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`;
+  let classes = `relative overflow-visible group box-border font-sans flex gap-[2px] ${color} ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`;
   if (isSelected) {
     if (variant === "primary") {
       classes += " border-b-2 border-[#171717] dark:border-[#ededed] mb-[-2px]";
@@ -70,7 +70,7 @@ const Tab = ({
     }
   }
   if (variant === "primary") {
-    classes += " pb-5px";
+    classes += " pb-[5px]";
   } else if (variant === "secondary") {
     classes += " h-[24px] rounded-[6px] text-[13px] px-[6px] items-center";
   }
@@ -97,8 +97,8 @@ const Tab = ({
       {icon && <img src={icon} alt={title} width={16} height={16} />}
       <div>{title}</div>
       {tooltip && (
-        <div className="absolute bottom-full mb-8px text-nowrap w-40px flex flex-col items-center opacity-0 transition-opacity group-hover:opacity-100">
-          <span className="px-12px py-8px text-13px dark:text-[#171717] text-[#ededed] dark:bg-[#ffffff] bg-[#0a0a0a] rounded-[6px]">
+        <div className="absolute bottom-full mb-2 text-nowrap w-10 flex flex-col items-center opacity-0 transition-opacity group-hover:opacity-100">
+          <span className="px-3 py-2 text-[13px] dark:text-[#171717] text-[#ededed] dark:bg-[#ffffff] bg-[#0a0a0a] rounded-md">
             {tooltip}
           </span>
           <div className="w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-[#0a0a0a] dark:border-t-white" />
@@ -116,7 +116,7 @@ export const Tabs = ({
   variant = "primary",
 }: TabsProps) => {
   return (
-    <div className={`flex${disabled ? " cursor-not-allowed": ""} ${variant === "primary" ? "gap-24px pb-1px border-b border-[#ededed] dark:border-[#171717]" : "gap-8px"}`}>
+    <div className={`flex${disabled ? " cursor-not-allowed": ""} ${variant === "primary" ? "gap-6 pb-[1px] border-b border-[#ededed] dark:border-[#171717]" : "gap-2"}`}>
       {tabs.map((tab) => (
         <Tab
           key={tab.value}

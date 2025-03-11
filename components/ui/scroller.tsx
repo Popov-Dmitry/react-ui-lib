@@ -12,13 +12,13 @@ interface ScrollerProps {
 }
 
 export const Scroller = ({
-                           children,
-                           overflow,
-                           height = "100%",
-                           width = "100%",
-                           withButtons,
-                           childrenContainerClassName
-                         }: ScrollerProps) => {
+  children,
+  overflow,
+  height = "100%",
+  width = "100%",
+  withButtons,
+  childrenContainerClassName
+}: ScrollerProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [showTopOverlay, setShowTopOverlay] = useState(false);
   const [showBottomOverlay, setShowBottomOverlay] = useState(false);

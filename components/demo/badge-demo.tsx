@@ -20,7 +20,7 @@ export const BadgeDemo = () => {
   return (
     <div className="min-h-[100vh] flex flex-col gap-10 items-center justify-center pb-4">
       <div className="flex flex-col gap-2">
-        <div className="font-bold text-20px dark:text-white">Variants</div>
+        <div className="font-bold text-xl dark:text-white">Variants</div>
         <div className="flex flex-col gap-2">
           <div className="flex gap-1">
             <Badge variant="gray">gray</Badge>
@@ -66,7 +66,7 @@ export const BadgeDemo = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <div className="font-bold text-20px dark:text-white">Sizes</div>
+        <div className="font-bold text-xl dark:text-white">Sizes</div>
         <div className="flex flex-col items-start gap-2">
           <Badge size="sm">small</Badge>
           <Badge size="md">medium</Badge>
@@ -74,7 +74,7 @@ export const BadgeDemo = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <div className="font-bold text-20px dark:text-white">With icons</div>
+        <div className="font-bold text-xl dark:text-white">With icons</div>
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-1">
             <Badge icon={<Shield />} variant="gray" size="lg">gray</Badge>

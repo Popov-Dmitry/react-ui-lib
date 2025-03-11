@@ -3,10 +3,10 @@ import { Gauge } from "@/components/ui/gauge";
 
 export const GaugeDemo = () => {
   return (
-    <div className="min-h-[100vh] pb-16px flex flex-col gap-48px items-center justify-center">
+    <div className="min-h-[100vh] pb-4 flex flex-col gap-12 items-center justify-center">
       <div>
-        <div className="font-bold text-20px dark:text-white">Default</div>
-        <div className="flex gap-32px items-center justify-center">
+        <div className="font-bold text-xl dark:text-white">Default</div>
+        <div className="flex gap-8 items-center justify-center">
           <Gauge value={50} size="tiny" />
           <Gauge value={50} size="small" />
           <Gauge value={50} size="medium" />
@@ -14,8 +14,8 @@ export const GaugeDemo = () => {
         </div>
       </div>
       <div>
-        <div className="font-bold text-20px dark:text-white">Label</div>
-        <div className="flex gap-32px items-center justify-center">
+        <div className="font-bold text-xl dark:text-white">Label</div>
+        <div className="flex gap-8 items-center justify-center">
           <Gauge value={80} size="tiny" showValue />
           <Gauge value={100} size="tiny" showValue />
           <Gauge value={80} size="small" showValue />
@@ -27,16 +27,16 @@ export const GaugeDemo = () => {
         </div>
       </div>
       <div>
-        <div className="font-bold text-20px dark:text-white">Default color scale</div>
-        <div className="flex gap-32px items-center justify-center mt-8px">
+        <div className="font-bold text-xl dark:text-white">Default color scale</div>
+        <div className="flex gap-8 items-center justify-center mt-2">
           <Gauge value={14} />
           <Gauge value={34} />
           <Gauge value={68} />
         </div>
       </div>
       <div>
-        <div className="font-bold text-20px dark:text-white">Custom color range</div>
-        <div className="flex gap-32px items-center justify-center mt-8px">
+        <div className="font-bold text-xl dark:text-white">Custom color range</div>
+        <div className="flex gap-8 items-center justify-center mt-2">
           {[...Array(11).keys()].map((value) => (
             <Gauge
               key={value}
@@ -59,8 +59,8 @@ export const GaugeDemo = () => {
         </div>
       </div>
       <div>
-        <div className="font-bold text-20px dark:text-white">Custom secondary color</div>
-        <div className="flex gap-32px items-center justify-center mt-8px">
+        <div className="font-bold text-xl dark:text-white">Custom secondary color</div>
+        <div className="flex gap-8 items-center justify-center mt-2">
           <Gauge
             value={50}
             colors={{
@@ -71,8 +71,8 @@ export const GaugeDemo = () => {
         </div>
       </div>
       <div>
-        <div className="font-bold text-20px dark:text-white">Arc priority</div>
-        <div className="flex gap-32px items-center justify-center mt-8px">
+        <div className="font-bold text-xl dark:text-white">Arc priority</div>
+        <div className="flex gap-8 items-center justify-center mt-2">
           <Gauge
             arcPriority="equal"
             value={80}
@@ -85,8 +85,8 @@ export const GaugeDemo = () => {
         </div>
       </div>
       <div>
-        <div className="font-bold text-20px dark:text-white">Indeterminate</div>
-        <div className="flex gap-32px items-center justify-center">
+        <div className="font-bold text-xl dark:text-white">Indeterminate</div>
+        <div className="flex gap-8 items-center justify-center">
           <Gauge indeterminate value={25} size="tiny" />
           <Gauge indeterminate value={25} size="small" />
           <Gauge indeterminate value={25} size="medium" />

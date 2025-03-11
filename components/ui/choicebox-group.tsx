@@ -87,7 +87,7 @@ ChoiceboxGroup.Item = ({
 
   return (
     <div
-      className={`border ${isSelected ? "border-[#48aeff] dark:border-[#0090ff]" : "border-[#ebebeb] dark:border-[#2e2e2e]"} w-100% rounded-md duration-150 ${disabled ? "cursor-not-allowed" : "cursor-pointer"} ${isSelected ? "bg-[#f0f7ff] dark:bg-[#06193a]" : "bg-transparent"}`}
+      className={`border ${isSelected ? "border-[#48aeff] dark:border-[#0090ff]" : "border-[#ebebeb] dark:border-[#2e2e2e]"} w-full rounded-md duration-150 ${disabled ? "cursor-not-allowed" : "cursor-pointer"} ${isSelected ? "bg-[#f0f7ff] dark:bg-[#06193a]" : "bg-transparent"}`}
       onClick={onClick}
     >
       <div className="flex items-center gap-4 p-3">

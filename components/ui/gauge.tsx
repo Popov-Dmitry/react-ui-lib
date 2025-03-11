@@ -121,10 +121,10 @@ export const Gauge = ({
       </svg>
       {showValue && size !== "tiny" && !indeterminate && (
         <div aria-hidden="true" className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-          <p className={`text-[#171717] dark:text-[#ededed] ${{
-            small: "text-11px",
-            medium: "text-18px",
-            large: "text-32px"
+          <p className={`text-[#171717] dark:text-[#ededed] font-sans ${{
+            small: "text-[11px] font-medium",
+            medium: "text-[18px] font-medium",
+            large: "text-[32px] font-semibold"
           }[size]}`}>
             {value}
           </p>

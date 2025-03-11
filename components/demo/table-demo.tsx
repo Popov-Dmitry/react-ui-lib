@@ -55,10 +55,10 @@ export const TableDemo = () => {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="min-h-[100vh] pb-16px flex flex-col gap-48px items-center justify-center">
+    <div className="min-h-[100vh] pb-4 flex flex-col gap-12 items-center justify-center">
       <div className="w-full flex flex-col items-center justify-center">
-        <div className="font-bold text-20px dark:text-white">Basic table</div>
-        <div className="w-50% mt-[8px]">
+        <div className="font-bold text-xl dark:text-white">Basic table</div>
+        <div className="w-1/2 mt-[8px]">
           <Table>
             <Table.Header>
               <Table.Row>
@@ -88,8 +88,8 @@ export const TableDemo = () => {
         </div>
       </div>
       <div className="w-full flex flex-col items-center justify-center">
-        <div className="font-bold text-20px dark:text-white">Striped table</div>
-        <div className="w-50% mt-[8px]">
+        <div className="font-bold text-xl dark:text-white">Striped table</div>
+        <div className="w-1/2 mt-[8px]">
           <Table>
             <Table.Header>
               <Table.Row>
@@ -119,8 +119,8 @@ export const TableDemo = () => {
         </div>
       </div>
       <div className="w-full flex flex-col items-center justify-center">
-        <div className="font-bold text-20px dark:text-white">Interactive table</div>
-        <div className="w-50% mt-[8px]">
+        <div className="font-bold text-xl dark:text-white">Interactive table</div>
+        <div className="w-1/2 mt-[8px]">
           <Table>
             <Table.Header>
               <Table.Row>
@@ -150,8 +150,8 @@ export const TableDemo = () => {
         </div>
       </div>
       <div className="w-full flex flex-col items-center justify-center">
-        <div className="font-bold text-20px dark:text-white">Full featured table</div>
-        <div className="w-50% mt-[8px]">
+        <div className="font-bold text-xl dark:text-white">Full featured table</div>
+        <div className="w-1/2 mt-[8px]">
           <Table>
             <Table.Colgroup>
               <Table.Col className="w-[44%]" />
@@ -191,8 +191,8 @@ export const TableDemo = () => {
         </div>
       </div>
       <div className="w-full flex flex-col items-center justify-center">
-        <div className="font-bold text-20px dark:text-white">Virtualized table</div>
-        <div className="w-50% mt-[8px] relative">
+        <div className="font-bold text-xl dark:text-white">Virtualized table</div>
+        <div className="w-1/2 mt-[8px] relative">
           <Table>
             <Table.Colgroup>
               <Table.Col className="w-[44%]" />

@@ -26,7 +26,7 @@ export const ThemeSwitcher = () => {
   }, [theme]);
 
   return (
-    <fieldset className="flex h-32px p-0 m-0 rounded-[999999px] border border-[#00000014] dark:border-[#ffffff25]">
+    <fieldset className="flex h-8 p-0 m-0 rounded-[999999px] border border-[#00000014] dark:border-[#ffffff25]">
       <legend className="sr-only">Select a display theme:</legend>
       <div className="mt-[-1px] ml-[-1px]">
         <input
@@ -40,7 +40,7 @@ export const ThemeSwitcher = () => {
         />
         <label
           htmlFor="theme-switch-system"
-          className={`flex items-center justify-center h-32px w-32px cursor-pointer rounded-[999999px]${theme === "system" ? " border-r border-[#00000014] dark:border-[#ffffff25]" : ""}`}
+          className={`flex items-center justify-center h-8 w-8 cursor-pointer rounded-[999999px]${theme === "system" ? " border-r border-[#00000014] dark:border-[#ffffff25]" : ""}`}
         >
           <span className="sr-only">system</span>
           <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">
@@ -65,7 +65,7 @@ export const ThemeSwitcher = () => {
         />
         <label
           htmlFor="theme-switch-light"
-          className={`flex items-center justify-center h-32px w-32px cursor-pointer rounded-[999999px]${theme === "light" ? " border border-[#00000014] dark:border-[#ffffff25]" : ""}`}
+          className={`flex items-center justify-center h-8 w-8 cursor-pointer rounded-[999999px]${theme === "light" ? " border border-[#00000014] dark:border-[#ffffff25]" : ""}`}
         >
           <span className="sr-only">light</span>
           <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">
@@ -89,7 +89,7 @@ export const ThemeSwitcher = () => {
         />
         <label
           htmlFor="theme-switch-dark"
-          className={`flex items-center justify-center h-32px w-32px cursor-pointer rounded-[999999px]${theme === "dark" ? " border-l border-[#00000014] dark:border-[#ffffff25]" : ""}`}
+          className={`flex items-center justify-center h-8 w-8 cursor-pointer rounded-[999999px]${theme === "dark" ? " border-l border-[#00000014] dark:border-[#ffffff25]" : ""}`}
         >
           <span className="sr-only">dark</span>
           <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">

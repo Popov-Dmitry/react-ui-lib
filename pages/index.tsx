@@ -114,9 +114,9 @@ export default function Home() {
   return (
     <div className="bg-white dark:bg-black">
       {currentComponent.component}
-      <div className="absolute top-[16px] left-[16px]">
+      <div className="absolute top-4 left-4">
         {components.map((item) => (
-          <div key={item.title} className="flex gap-4px">
+          <div key={item.title} className="flex gap-1">
             <input
               type="radio"
               name="component"

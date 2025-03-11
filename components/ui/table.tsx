@@ -3,7 +3,7 @@ import React from "react";
 export const Table = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="w-full overflow-auto min-w-[248px] p-6 rounded-lg relative border border-[#00000014] dark:border-[#1f1f1f] bg-white dark:bg-[#0a0a0a]">
-      <table className="w-full border-collapse text-[14px] font-sans text-[#666666] dark:text-[#a1a1a1]">
+      <table className="w-full border-collapse text-sm font-sans text-[#666666] dark:text-[#a1a1a1]">
         {children}
       </table>
     </div>

@@ -49,16 +49,16 @@ const ArrowRight = () => (
 export const ButtonDemo = () => {
   return (
     <div className="min-h-[100vh] flex flex-col items-center justify-center gap-10 pb-4">
-      <div className="flex flex-col gap-2 w-50%">
-        <div className="font-bold text-20px dark:text-white">Sizes</div>
+      <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Sizes</div>
         <div className="flex justify-between items-center gap-2">
           <Button size="small">Upload</Button>
           <Button>Upload</Button>
           <Button size="large">Upload</Button>
         </div>
       </div>
-      <div className="flex flex-col gap-2 w-50%">
-        <div className="font-bold text-20px dark:text-white">Types</div>
+      <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Types</div>
         <div className="flex justify-between items-center gap-2">
           <Button type="secondary">Upload</Button>
           <Button type="tertiary">Upload</Button>
@@ -66,8 +66,8 @@ export const ButtonDemo = () => {
           <Button type="warning">Upload</Button>
         </div>
       </div>
-      <div className="flex flex-col gap-2 w-50%">
-        <div className="font-bold text-20px dark:text-white">Shapes</div>
+      <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Shapes</div>
         <div className="flex justify-between items-center gap-2">
           <Button aria-label="Upload" shape="square" size="tiny" svgOnly>
             <ArrowUp />
@@ -95,8 +95,8 @@ export const ButtonDemo = () => {
           </Button>
         </div>
       </div>
-      <div className="flex flex-col gap-2 w-50%">
-        <div className="font-bold text-20px dark:text-white">Prefix and suffix</div>
+      <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Prefix and suffix</div>
         <div className="flex justify-between items-center gap-2">
           <Button prefix={<ArrowLeft />}>Upload</Button>
           <Button suffix={<ArrowRight />}>Upload</Button>
@@ -105,8 +105,8 @@ export const ButtonDemo = () => {
           </Button>
         </div>
       </div>
-      <div className="flex flex-col gap-2 w-50%">
-        <div className="font-bold text-20px dark:text-white">Rounded</div>
+      <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Rounded</div>
         <div className="flex justify-between items-center gap-2">
           <Button shadow shape="rounded" size="small" type="secondary">
             Upload
@@ -119,8 +119,8 @@ export const ButtonDemo = () => {
           </Button>
         </div>
       </div>
-      <div className="flex flex-col gap-2 w-50%">
-        <div className="font-bold text-20px dark:text-white">Loading</div>
+      <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Loading</div>
         <div className="flex justify-between items-center gap-2">
           <Button loading size="small">
             Upload
@@ -131,8 +131,8 @@ export const ButtonDemo = () => {
           </Button>
         </div>
       </div>
-      <div className="flex flex-col gap-2 w-50%">
-        <div className="font-bold text-20px dark:text-white">Disabled</div>
+      <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Disabled</div>
         <div className="flex justify-between items-center gap-2">
           <Button disabled size="small">
             Upload

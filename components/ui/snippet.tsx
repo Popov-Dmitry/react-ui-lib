@@ -97,7 +97,7 @@ export const Snippet = ({
 
   return (
     <div
-      className={`flex px-12px py-10px rounded-[6px] border ${borderColor} ${colors.background}`}
+      className={`flex px-3 py-2.5 rounded-md border ${borderColor} ${colors.background}`}
       style={{ width: width }}
     >
       <style>
@@ -140,9 +140,9 @@ export const Snippet = ({
         }
       `}
       </style>
-      <div className="mr-12px">
+      <div className="mr-3">
         {_text.map((item) => (
-          <div key={item} className={`font-mono text-13px ${prompt ? "before:content-['$_']" : ""} ${colors.text}`}>
+          <div key={item} className={`font-mono text-[13px] ${prompt ? "before:content-['$_']" : ""} ${colors.text}`}>
             {item}
           </div>
         ))}

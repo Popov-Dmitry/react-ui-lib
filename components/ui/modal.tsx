@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useLayoutEffect } from "react";
 import { Button, ButtonProps } from "@/components/ui/button";
 
 interface ModalProps {
@@ -15,7 +15,7 @@ interface BodyHeaderProps {
 }
 
 export const Modal = ({ active, onClickOutside, children, sticky, initialFocusRef }: ModalProps) => {
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (active && initialFocusRef?.current) {
       setTimeout(() => {
         if (initialFocusRef.current) {

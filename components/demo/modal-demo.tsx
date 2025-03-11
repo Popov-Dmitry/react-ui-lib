@@ -29,7 +29,7 @@ export const ModalDemo = () => {
   return (
     <div className="min-h-[100vh] flex flex-col items-center justify-center gap-10 pb-4">
       <div className="flex flex-col gap-2">
-        <div className="font-bold text-20px dark:text-white">Default</div>
+        <div className="font-bold text-xl dark:text-white">Default</div>
         <div>
           <Button onClick={() => setOpen1(true)} size="small">
             Open Modal
@@ -59,7 +59,7 @@ export const ModalDemo = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <div className="font-bold text-20px dark:text-white">Sticky</div>
+        <div className="font-bold text-xl dark:text-white">Sticky</div>
         <div>
           <Button onClick={() => setOpen2(true)} size="small">
             Open Modal
@@ -144,7 +144,7 @@ export const ModalDemo = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <div className="font-bold text-20px dark:text-white">Single button</div>
+        <div className="font-bold text-xl dark:text-white">Single button</div>
         <div>
           <Button onClick={() => setOpen3(true)} size="small">
             Open Modal
@@ -166,7 +166,7 @@ export const ModalDemo = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <div className="font-bold text-20px dark:text-white">Disabled actions</div>
+        <div className="font-bold text-xl dark:text-white">Disabled actions</div>
         <div>
           <Button onClick={() => setOpen4(true)} size="small">
             Open Modal
@@ -195,7 +195,7 @@ export const ModalDemo = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <div className="font-bold text-20px dark:text-white">Inset</div>
+        <div className="font-bold text-xl dark:text-white">Inset</div>
         <div>
           <Button onClick={() => setOpen5(true)} size="small">
             Open Modal
@@ -228,7 +228,7 @@ export const ModalDemo = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <div className="font-bold text-20px dark:text-white">Control initial focus</div>
+        <div className="font-bold text-xl dark:text-white">Control initial focus</div>
         <div>
           <Button onClick={() => setOpen6(true)} size="small">
             Open Modal

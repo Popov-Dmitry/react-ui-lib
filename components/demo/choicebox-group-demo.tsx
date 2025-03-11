@@ -13,7 +13,7 @@ export const ChoiceboxGroupDemo = () => {
   return (
     <div className="min-h-[100vh] flex flex-col gap-10 items-center justify-center pb-4">
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Single-select</div>
+        <div className="font-bold text-xl dark:text-white">Single-select</div>
         <ChoiceboxGroup
           direction="row"
           label="select a plan"
@@ -34,7 +34,7 @@ export const ChoiceboxGroupDemo = () => {
         </ChoiceboxGroup>
       </div>
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Multi-select</div>
+        <div className="font-bold text-xl dark:text-white">Multi-select</div>
         <ChoiceboxGroup
           direction="row"
           label="select a plan"
@@ -55,7 +55,7 @@ export const ChoiceboxGroupDemo = () => {
         </ChoiceboxGroup>
       </div>
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Disabled</div>
+        <div className="font-bold text-xl dark:text-white">Disabled</div>
         <ChoiceboxGroup
           direction="row"
           disabled
@@ -99,7 +99,7 @@ export const ChoiceboxGroupDemo = () => {
         </ChoiceboxGroup>
       </div>
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Custom content</div>
+        <div className="font-bold text-xl dark:text-white">Custom content</div>
         <ChoiceboxGroup
           direction="row"
           label="select a plan"

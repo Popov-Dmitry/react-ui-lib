@@ -91,19 +91,19 @@ export const CodeBlockDemo = () => {
   return (
     <div className="min-h-[100vh] flex flex-col gap-10 items-center justify-center pb-4">
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Default</div>
+        <div className="font-bold text-xl dark:text-white">Default</div>
         <CodeBlock aria-label="Hello world" filename="Table.jsx" language="jsx">
           {code}
         </CodeBlock>
       </div>
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">No filename</div>
+        <div className="font-bold text-xl dark:text-white">No filename</div>
         <CodeBlock aria-label="Hello world" language="jsx">
           {code}
         </CodeBlock>
       </div>
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Highlighted lines</div>
+        <div className="font-bold text-xl dark:text-white">Highlighted lines</div>
         <CodeBlock
           aria-label="Hello world"
           filename="Table.jsx"
@@ -114,11 +114,11 @@ export const CodeBlockDemo = () => {
         </CodeBlock>
       </div>
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Language switcher</div>
+        <div className="font-bold text-xl dark:text-white">Language switcher</div>
         <LanguageSwitcherDemo />
       </div>
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Hidden line numbers</div>
+        <div className="font-bold text-xl dark:text-white">Hidden line numbers</div>
         <CodeBlock
           aria-label="Hello world"
           filename="Table.jsx"

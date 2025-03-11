@@ -20,8 +20,8 @@ export const SelectDemo = () => {
   return (
     <div className="min-h-[100vh] flex flex-col gap-10 items-center justify-center pb-4">
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Sizes</div>
-        <div className="flex gap-32px items-center justify-center">
+        <div className="font-bold text-xl dark:text-white">Sizes</div>
+        <div className="flex gap-8 items-center justify-center">
           <Select placeholder="XSmall" size="xsmall" />
           <Select placeholder="Small" size="small" />
           <Select placeholder="Default" />
@@ -29,8 +29,8 @@ export const SelectDemo = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Prefix and suffix</div>
-        <div className="flex gap-32px items-center justify-center">
+        <div className="font-bold text-xl dark:text-white">Prefix and suffix</div>
+        <div className="flex gap-8 items-center justify-center">
           <Select
             placeholder="Small"
             prefix={<ArrowCircleUp />}
@@ -51,12 +51,12 @@ export const SelectDemo = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Disabled</div>
+        <div className="font-bold text-xl dark:text-white">Disabled</div>
         <Select disabled placeholder="Disabled with placeholder" />
       </div>
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Error</div>
-        <div className="flex gap-32px items-center justify-center">
+        <div className="font-bold text-xl dark:text-white">Error</div>
+        <div className="flex gap-8 items-center justify-center">
           <Select
             error="Please select a value."
             placeholder="XSmall"
@@ -79,7 +79,7 @@ export const SelectDemo = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2 w-[60%]">
-        <div className="font-bold text-20px dark:text-white">Label</div>
+        <div className="font-bold text-xl dark:text-white">Label</div>
         <Select label="My label" placeholder="With label" />
       </div>
     </div>
