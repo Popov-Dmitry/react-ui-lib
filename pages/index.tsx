@@ -7,6 +7,7 @@ import { GaugeDemo } from "@/components/demo/gauge-demo";
 import { ShowMoreDemo } from "@/components/demo/show-more-demo";
 import { TableDemo } from "@/components/demo/table-demo";
 import { ScrollerDemo } from "@/components/demo/scroller-demo";
+import { TooltipDemo } from "@/components/demo/tooltip-demo";
 import { SliderDemo } from "@/components/demo/slider-demo";
 import { BadgeDemo } from "@/components/demo/badge-demo";
 import { ChoiceboxGroupDemo } from "@/components/demo/choicebox-group-demo";
@@ -85,6 +86,10 @@ const components: Component[] = [
   {
     title: "Code Block",
     component: <CodeBlockDemo />
+  },
+  {
+    title: "Tooltip",
+    component: <TooltipDemo />
   }
 ];
 
