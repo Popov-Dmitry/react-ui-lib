@@ -8,10 +8,10 @@ interface ContextCardTriggerProps {
 }
 
 const ContextCardTrigger = ({
-                              content,
-                              side = "top",
-                              children
-                            }: ContextCardTriggerProps) => {
+  content,
+  side = "top",
+  children
+}: ContextCardTriggerProps) => {
   const id = useMemo(() => {
     const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
     return Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");

@@ -7,6 +7,7 @@ import { GaugeDemo } from "@/components/demo/gauge-demo";
 import { ShowMoreDemo } from "@/components/demo/show-more-demo";
 import { TableDemo } from "@/components/demo/table-demo";
 import { ScrollerDemo } from "@/components/demo/scroller-demo";
+import { RelativeTimeCardDemo } from "@/components/demo/relative-time-card-demo";
 import { TooltipDemo } from "@/components/demo/tooltip-demo";
 import { SliderDemo } from "@/components/demo/slider-demo";
 import { BadgeDemo } from "@/components/demo/badge-demo";
@@ -95,6 +96,10 @@ const components: Component[] = [
   {
     title: "Context Card",
     component: <ContextCardDemo />
+  },
+  {
+    title: "Relative Time Card",
+    component: <RelativeTimeCardDemo />
   }
 ];
 
