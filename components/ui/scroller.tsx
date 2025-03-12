@@ -175,7 +175,7 @@ export const Scroller = ({
         `}
       </style>
       {withButtons && overflow === "y" && (
-        <div className="flex justify-center gap-2 m-[1px]">
+        <div className="flex justify-center gap-2 m-[1px] z-10">
           <Button
             aria-label="scroll top"
             svgOnly
@@ -214,7 +214,7 @@ export const Scroller = ({
         ))}
       </div>
       {withButtons && overflow === "x" && (
-        <div className="flex gap-2 m-[1px]">
+        <div className="flex gap-2 m-[1px] z-10">
           <Button
             aria-label="scroll leftg"
             svgOnly
