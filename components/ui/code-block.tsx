@@ -123,8 +123,6 @@ export const CodeBlock = ({
       <style>
         {`
           :root {
-            --background: #ffffff;
-            --foreground: #171717;
             --shiki-color-text: hsla(0,0%,9%,1);
             --shiki-color-background: transparent;
             --shiki-token-constant: oklch(53.18% 0.2399 256.9900584162342);
