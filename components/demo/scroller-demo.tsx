@@ -34,6 +34,33 @@ export const ScrollerDemo = () => {
           </div>
         </Scroller>
       </div>
+      <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Vertical with buttons</div>
+        <Scroller
+          childrenContainerClassName="gap-4"
+          height={220}
+          overflow="y"
+          withButtons
+        >
+          {...Array.from({ length: 4 }, (_, i) => (
+            <div className="bg-[#171717] dark:bg-[#ededed] dark:text-[#171717] text-[#ededed] h-60 w-96" key={i}>{i}</div>
+          ))}
+        </Scroller>
+      </div>
+      <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Horizontal with buttons</div>
+        <Scroller
+          childrenContainerClassName="gap-4"
+          height="100%"
+          overflow="x"
+          width="100%"
+          withButtons
+        >
+          {...Array.from({ length: 4 }, (_, i) => (
+            <div className="bg-[#171717] dark:bg-[#ededed] dark:text-[#171717] text-[#ededed] h-60 w-96" key={i}>{i}</div>
+          ))}
+        </Scroller>
+      </div>
     </div>
   );
 };
