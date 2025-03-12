@@ -43,7 +43,7 @@ export const ScrollerDemo = () => {
           withButtons
         >
           {...Array.from({ length: 4 }, (_, i) => (
-            <div className="bg-[#171717] dark:bg-[#ededed] dark:text-[#171717] text-[#ededed] h-60 w-96" key={i}>{i}</div>
+            <div className="bg-[#171717] dark:bg-[#ededed] dark:text-[#171717] text-[#ededed] h-60 w-96" key={i} />
           ))}
         </Scroller>
       </div>
@@ -57,7 +57,7 @@ export const ScrollerDemo = () => {
           withButtons
         >
           {...Array.from({ length: 4 }, (_, i) => (
-            <div className="bg-[#171717] dark:bg-[#ededed] dark:text-[#171717] text-[#ededed] h-60 w-96" key={i}>{i}</div>
+            <div className="bg-[#171717] dark:bg-[#ededed] dark:text-[#171717] text-[#ededed] h-60 w-96" key={i} />
           ))}
         </Scroller>
       </div>
