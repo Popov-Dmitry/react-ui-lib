@@ -18,6 +18,7 @@ import { ModalDemo } from "@/components/demo/modal-demo";
 import { SelectDemo } from "@/components/demo/select-demo";
 import { CodeBlockDemo } from "@/components/demo/code-block-demo";
 import { ContextCardDemo } from "@/components/demo/context-card-demo";
+import { CheckboxDemo } from "@/components/demo/checkbox/checkbox-demo";
 
 interface Component {
   title: string;
@@ -100,6 +101,10 @@ const components: Component[] = [
   {
     title: "Relative Time Card",
     component: <RelativeTimeCardDemo />
+  },
+  {
+    title: "Checkbox",
+    component: <CheckboxDemo />
   }
 ];
 
