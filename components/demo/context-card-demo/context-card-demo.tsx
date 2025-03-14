@@ -1,5 +1,5 @@
 import React from "react";
-import { ContextCard } from "../ui/context-card";
+import { ContextCard } from "../../ui/context-card";
 
 export const ContextCardDemo = () => {
   return (

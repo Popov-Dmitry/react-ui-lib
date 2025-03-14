@@ -35,7 +35,7 @@ const ContextCardTrigger = ({
         place={side}
         opacity={1}
         border={"1px solid var(--context-card-border)"}
-        className={`!font-sans !text-center !text-base !rounded-lg !bg-white dark:!bg-[#0a0a0a] !text-[#0a0a0a] dark:!text-white`}
+        className={`!font-sans !text-center !text-base !rounded-lg !bg-background-100 !text-gray-1000`}
       >
         {content}
       </Tooltip>
