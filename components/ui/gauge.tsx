@@ -100,7 +100,7 @@ export const Gauge = ({
           strokeDashoffset="0"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`${rotate.secondary[arcPriority][size]} scale-y-[-1] origin-center${!colors?.secondary ? " stroke-[#00000014] dark:stroke-[#ffffff24]" : ""}`}
+          className={`${rotate.secondary[arcPriority][size]} scale-y-[-1] origin-center${!colors?.secondary ? " stroke-gray-alpha-400" : ""}`}
           stroke={colors.secondary}
           strokeDasharray={`${indeterminate ? circumference : arcPriority === "default" ? (circumference * (100 - (value === 0 ? 0 : (2 * gapPercent[size])) - value) / 100) : ((circumference * (100 - 2 * gapPercent[size]) / 100) / 2)} ${circumference}`}
         />
@@ -121,7 +121,7 @@ export const Gauge = ({
       </svg>
       {showValue && size !== "tiny" && !indeterminate && (
         <div aria-hidden="true" className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-          <p className={`text-[#171717] dark:text-[#ededed] font-sans ${{
+          <p className={`text-gray-1000 font-sans ${{
             small: "text-[11px] font-medium",
             medium: "text-[18px] font-medium",
             large: "text-[32px] font-semibold"
@@ -133,7 +133,6 @@ export const Gauge = ({
       {indeterminate && (
         <div aria-hidden="true" className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
           <svg
-            className="gauge_content__6tLsK"
             height={sizes[size] / 2}
             width={sizes[size] / 2}
             viewBox="0 0 16 16"

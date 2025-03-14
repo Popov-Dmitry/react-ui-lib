@@ -3,7 +3,7 @@ import { ProductHuntBadgeDemo } from "@/components/demo/product-hunt-badge-demo"
 import { SnippetDemo } from "@/components/demo/snippet-demo";
 import { TabsDemo } from "@/components/demo/tabs-demo";
 import { ThemeSwitcherDemo } from "@/components/demo/theme-switcher-demo";
-import { GaugeDemo } from "@/components/demo/gauge-demo";
+import { GaugeDemo } from "@/components/demo/gauge/gauge-demo";
 import { ShowMoreDemo } from "@/components/demo/show-more-demo";
 import { TableDemo } from "@/components/demo/table-demo";
 import { ScrollerDemo } from "@/components/demo/scroller-demo";

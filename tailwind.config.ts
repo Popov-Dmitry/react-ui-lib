@@ -94,6 +94,16 @@ module.exports = {
         "gray-800": "var(--ds-gray-800)",
         "gray-900": "var(--ds-gray-900)",
         "gray-1000": "var(--ds-gray-1000)",
+        "gray-alpha-100": "var(--ds-gray-alpha-100)",
+        "gray-alpha-200": "var(--ds-gray-alpha-200)",
+        "gray-alpha-300": "var(--ds-gray-alpha-300)",
+        "gray-alpha-400": "var(--ds-gray-alpha-400)",
+        "gray-alpha-500": "var(--ds-gray-alpha-500)",
+        "gray-alpha-600": "var(--ds-gray-alpha-600)",
+        "gray-alpha-700": "var(--ds-gray-alpha-700)",
+        "gray-alpha-800": "var(--ds-gray-alpha-800)",
+        "gray-alpha-900": "var(--ds-gray-alpha-900)",
+        "gray-alpha-1000": "var(--ds-gray-alpha-1000)",
         "background-100": "var(--ds-background-100)",
         "background-200": "var(--ds-background-200)"
       }

@@ -85,6 +85,16 @@
   --ds-gray-800: hsla(0, 0%, 49%, 1);
   --ds-gray-900: hsla(0, 0%, 40%, 1);
   --ds-gray-1000: hsla(0, 0%, 9%, 1);
+  --ds-gray-alpha-100: rgba(0, 0, 0, 0.05);
+  --ds-gray-alpha-200: hsla(0, 0%, 0%, 0.08);
+  --ds-gray-alpha-300: hsla(0, 0%, 0%, 0.1);
+  --ds-gray-alpha-400: hsla(0, 0%, 0%, 0.08);
+  --ds-gray-alpha-500: hsla(0, 0%, 0%, 0.21);
+  --ds-gray-alpha-600: hsla(0, 0%, 0%, 0.34);
+  --ds-gray-alpha-700: hsla(0, 0%, 0%, 0.44);
+  --ds-gray-alpha-800: hsla(0, 0%, 0%, 0.51);
+  --ds-gray-alpha-900: hsla(0, 0%, 0%, 0.61);
+  --ds-gray-alpha-1000: hsla(0, 0%, 0%, 0.91);
   --ds-background-100: hsla(0, 0%, 100%, 1);
   --ds-background-200: hsla(0, 0%, 98%, 1);
 }
@@ -180,6 +190,16 @@
   --ds-gray-800: hsla(0, 0%, 49%, 1);
   --ds-gray-900: hsla(0, 0%, 63%, 1);
   --ds-gray-1000: hsla(0, 0%, 93%, 1);
+  --ds-gray-alpha-100: rgba(255, 255, 255, 0.06);
+  --ds-gray-alpha-200: hsla(0, 0%, 100%, 0.09);
+  --ds-gray-alpha-300: hsla(0, 0%, 100%, 0.13);
+  --ds-gray-alpha-400: hsla(0, 0%, 100%, 0.14);
+  --ds-gray-alpha-500: hsla(0, 0%, 100%, 0.24);
+  --ds-gray-alpha-600: hsla(0, 0%, 100%, 0.51);
+  --ds-gray-alpha-700: hsla(0, 0%, 100%, 0.54);
+  --ds-gray-alpha-800: hsla(0, 0%, 100%, 0.47);
+  --ds-gray-alpha-900: hsla(0, 0%, 100%, 0.61);
+  --ds-gray-alpha-1000: hsla(0, 0%, 100%, 0.92);
   --ds-background-100: hsla(0,0%,4%, 1);
   --ds-background-200: hsla(0,0%,0%, 1);
 }
