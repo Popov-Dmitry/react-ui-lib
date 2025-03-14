@@ -106,6 +106,24 @@ module.exports = {
         "gray-alpha-1000": "var(--ds-gray-alpha-1000)",
         "background-100": "var(--ds-background-100)",
         "background-200": "var(--ds-background-200)"
+      },
+      animation: {
+        "fade-in": "fadeIn 1s ease-out forwards",
+        "fade-out": "fadeOut 1s ease-out forwards"
+      },
+      keyframes: {
+        fadeIn: {
+          "0%": { opacity: "0", scale: "0.5" },
+          "20%": { opacity: "1", scale: "1" },
+          "80%": { opacity: "1", scale: "1" },
+          "100%": { opacity: "0", scale: "0.5" }
+        },
+        fadeOut: {
+          "0%": { opacity: "1", scale: "1" },
+          "20%": { opacity: "0", scale: "0.5" },
+          "80%": { opacity: "0", scale: "0.5" },
+          "100%": { opacity: "1", scale: "1" }
+        }
       }
     }
   },
