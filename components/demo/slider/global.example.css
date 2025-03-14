@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --ds-gray-200: hsla(0, 0%, 92%, 1);
+}
+
+.dark {
+    --ds-gray-200: hsla(0, 0%, 12%, 1);
+}
