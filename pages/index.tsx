@@ -7,7 +7,7 @@ import { GaugeDemo } from "@/components/demo/gauge/gauge-demo";
 import { ShowMoreDemo } from "@/components/demo/show-more-demo";
 import { TableDemo } from "@/components/demo/table-demo";
 import { ScrollerDemo } from "@/components/demo/scroller-demo";
-import { RelativeTimeCardDemo } from "@/components/demo/relative-time-card-demo";
+import { RelativeTimeCardDemo } from "@/components/demo/relative-time-card/relative-time-card-demo";
 import { TooltipDemo } from "@/components/demo/tooltip-demo";
 import { SliderDemo } from "@/components/demo/slider/slider-demo";
 import { BadgeDemo } from "@/components/demo/badge-demo";
@@ -17,7 +17,7 @@ import { ButtonDemo } from "@/components/demo/button-demo";
 import { ModalDemo } from "@/components/demo/modal-demo";
 import { SelectDemo } from "@/components/demo/select-demo";
 import { CodeBlockDemo } from "@/components/demo/code-block-demo";
-import { ContextCardDemo } from "@/components/demo/context-card-demo/context-card-demo";
+import { ContextCardDemo } from "@/components/demo/context-card/context-card-demo";
 import { CheckboxDemo } from "@/components/demo/checkbox/checkbox-demo";
 
 interface Component {

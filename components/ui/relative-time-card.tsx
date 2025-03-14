@@ -68,24 +68,24 @@ const Content = ({ date }: { date: number }) => {
 
   return (
     <div className="font-sans text-[13px] w-80">
-      <div className="text-start text-[#666666] dark:text-[#a1a1a1]">{timeAgo}</div>
+      <div className="text-start text-gray-900">{timeAgo}</div>
       <div className="flex justify-between items-center mt-3">
         <div className="flex gap-2">
-          <div className="px-2 rounded bg-[#ebebeb] dark:bg-[#0a0a0a] text-[#666666] dark:text-[#a1a1a1]">
+          <div className="px-2 rounded bg-background-100 text-gray-900">
             UTC
           </div>
           <div>{utcDate}</div>
         </div>
-        <div className="font-mono text-[#666666] dark:text-[#a1a1a1]">{utcTime}</div>
+        <div className="font-mono text-gray-900">{utcTime}</div>
       </div>
       <div className="flex justify-between items-center mt-2">
         <div className="flex gap-2">
-          <div className="px-2 rounded bg-[#ebebeb] dark:bg-[#0a0a0a] text-[#666666] dark:text-[#a1a1a1]">
+          <div className="px-2 rounded bg-background-100 text-gray-900">
             {timezoneOffset}
           </div>
           <div>{localDate}</div>
         </div>
-        <div className="font-mono text-[#666666] dark:text-[#a1a1a1]">{localTime}</div>
+        <div className="font-mono text-gray-900">{localTime}</div>
       </div>
     </div>
   );
