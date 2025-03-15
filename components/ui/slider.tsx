@@ -25,7 +25,7 @@ export const Slider = ({ onValueChange, value }: SliderProps) => {
   }, []);
 
   return (
-    <div className="max-w-sm mx-auto p-4">
+    <div className="max-w-sm w-full">
       <div className="relative flex justify-center items-center mb-4">
         <style jsx>
           {`
