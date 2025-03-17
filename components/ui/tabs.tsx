@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Tooltip } from "@/components/ui/tooltip";
 
 type TTabVariant = "primary" | "secondary";
@@ -25,35 +25,8 @@ interface TabProps extends ITab {
   variant: TTabVariant;
 }
 
-const Tab = ({
-  selected,
-  setSelected,
-  title,
-  value,
-  disabled = false,
-  icon,
-  variant,
-}: TabProps) => {
-  const isSelected = selected === value;
-  const [color, setColor] = useState<string>();
-
-  useEffect(() => {
-    if (disabled) {
-      setColor("text-gray-900");
-    } else {
-      if (variant === "primary") {
-        setColor(isSelected ? "text-gray-1000" : "text-gray-900");
-      } else {
-        setColor(isSelected ? "text-background-100" : "text-gray-1000");
-      }
-    }
-  }, [selected, disabled, variant]);
-
-  if (!title && !icon) {
-    return;
-  }
-
-  let classes = `relative overflow-visible box-border font-sans flex gap-0.5 ${color} ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`;
+const getClasses = (isSelected: boolean, disabled: boolean, variant: TTabVariant) => {
+  let classes = `relative overflow-visible box-border font-sans flex gap-0.5 duration-100 ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`;
   if (isSelected) {
     if (variant === "primary") {
       classes += " border-b-2 border-gray-1000 -mb-0.5";
@@ -70,27 +43,42 @@ const Tab = ({
     }
   }
   if (variant === "primary") {
-    classes += " pb-[5px]";
+    classes += " pb-[5px] hover:text-gray-1000";
   } else if (variant === "secondary") {
     classes += " h-6 rounded-md text-[13px] px-1.5 items-center";
+  }
+  if (disabled) {
+    classes += isSelected ? " text-gray-1000" : " text-gray-900";
+  } else {
+    if (variant === "primary") {
+      classes += isSelected ? " text-gray-1000" : " text-gray-900";
+    } else {
+      classes += isSelected ? " text-background-100" : " text-gray-1000";
+    }
+  }
+
+  return classes;
+};
+
+const Tab = ({
+  selected,
+  setSelected,
+  title,
+  value,
+  disabled = false,
+  icon,
+  variant
+}: TabProps) => {
+  if (!title && !icon) {
+    return;
   }
 
   return (
     <div
-      className={classes}
+      className={getClasses(selected === value, disabled, variant)}
       onClick={() => {
         if (!disabled) {
           setSelected(value);
-        }
-      }}
-      onMouseEnter={() => {
-        if (!disabled && variant !== "secondary") {
-          setColor("text-gray-1000");
-        }
-      }}
-      onMouseLeave={() => {
-        if (variant !== "secondary") {
-          setColor(isSelected ? "text-gray-1000" : "text-gray-900");
         }
       }}
     >
@@ -105,10 +93,11 @@ export const Tabs = ({
   setSelected,
   tabs,
   disabled = false,
-  variant = "primary",
+  variant = "primary"
 }: TabsProps) => {
   return (
-    <div className={`flex${disabled ? " cursor-not-allowed": ""} ${variant === "primary" ? "gap-6 pb-[1px] border-b border-accents-2" : "gap-2"}`}>
+    <div
+      className={`flex${disabled ? " cursor-not-allowed" : ""} ${variant === "primary" ? "gap-6 pb-[1px] border-b border-accents-2" : "gap-2"}`}>
       {tabs.map((tab) => tab.tooltip ? (
         <Tooltip text={tab.tooltip}>
           <Tab
