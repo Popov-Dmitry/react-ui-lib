@@ -12,7 +12,7 @@ module.exports = {
       colors: {
         "gray-700": "var(--ds-gray-700)",
         "gray-1000": "var(--ds-gray-1000)",
-        "shadow-border": "var(--ds-shadow-border)",
+        "shadow": "var(--ds-shadow)",
       }
     }
   },

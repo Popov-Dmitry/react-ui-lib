@@ -17,11 +17,11 @@ const sizes = [
 ];
 
 const types = {
-  primary: "bg-[#171717] dark:bg-[#ededed] hover:bg-[#383838] dark:hover:bg-[#cccccc] text-white dark:text-[#0a0a0a] fill-white dark:fill-[#0a0a0a]",
-  secondary: "bg-white dark:bg-[#171717] hover:bg-[#00000014] dark:hover:bg-[#ffffff17] text-[#171717] dark:text-[#ededed] fill-[#171717] dark:fill-[#ededed] border border-[#00000014] dark:border-[#ffffff24]",
-  tertiary: "bg-white dark:bg-[#171717] hover:bg-[#00000014] dark:hover:bg-[#ffffff17] text-[#171717] dark:text-[#ededed] fill-[#171717] dark:fill-[#ededed]",
-  error: "bg-[#ea001d] dark:bg-[#e2162a] hover:bg-[#ae292f] dark:hover:bg-[#ff565f] text-[#f5f5f5] dark:text-white fill-[#f5f5f5] dark:fill-white",
-  warning: "bg-[#ff9300] hover:bg-[#d27504] text-[#0a0a0a] fill-[#0a0a0a]"
+  primary: "bg-gray-1000 hover:bg-gray-1000-h text-background-100 fill-background-100",
+  secondary: "bg-background-100 hover:bg-gray-alpha-200 text-gray-1000 fill-gray-1000 border border-gray-alpha-400",
+  tertiary: "bg-none hover:bg-gray-alpha-200 text-gray-1000 fill-gray-1000",
+  error: "bg-red-800 hover:bg-red-900 text-white fill-white",
+  warning: "bg-amber-800 hover:bg-amber-850 text-black fill-black"
 };
 
 const shapes = {
@@ -84,7 +84,7 @@ export const Button = ({
       disabled={disabled}
       onClick={onClick}
       tabIndex={0}
-      className={`flex justify-center items-center gap-0.5 duration-150 ${sizes[+svgOnly][size]} ${(disabled || loading) ? "bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#8f8f8f] fill-[#8f8f8f] border border-[#ebebeb] dark:border-[#2e2e2e] cursor-not-allowed" : types[type]} ${shapes[shape][size]}${shadow ? " shadow-[0_0_0_1px_#00000014,_0px_2px_2px_#0000000a] border-none" : ""}${fullWidth ? " w-full" : ""} focus:shadow-[0_0_0_2px_hsla(0,0%,100%,1),0_0_0_4px_oklch(57.61% 0.2508 258.23)]`}
+      className={`flex justify-center items-center gap-0.5 duration-150 ${sizes[+svgOnly][size]} ${(disabled || loading) ? "bg-gray-100 text-gray-700 border border-gray-400 cursor-not-allowed" : types[type]} ${shapes[shape][size]}${shadow ? " shadow-border-small border-none" : ""}${fullWidth ? " w-full" : ""} focus:ring-focus-ring`}
       {...rest}
     >
       {loading ? (

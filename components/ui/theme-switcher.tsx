@@ -26,7 +26,7 @@ export const ThemeSwitcher = () => {
   }, [theme]);
 
   return (
-    <fieldset className="flex h-8 p-0 m-0 rounded-[999999px] border border-shadow-border">
+    <fieldset className="flex h-8 p-0 m-0 rounded-[999999px] border border-shadow">
       <legend className="sr-only">Select a display theme:</legend>
       <div className="mt-[-1px] ml-[-1px]">
         <input
@@ -40,7 +40,7 @@ export const ThemeSwitcher = () => {
         />
         <label
           htmlFor="theme-switch-system"
-          className={`flex items-center justify-center h-8 w-8 cursor-pointer rounded-[999999px] group${theme === "system" ? " border-r border-shadow-border" : ""}`}
+          className={`flex items-center justify-center h-8 w-8 cursor-pointer rounded-[999999px] group${theme === "system" ? " border-r border-shadow" : ""}`}
         >
           <span className="sr-only">system</span>
           <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">
@@ -65,7 +65,7 @@ export const ThemeSwitcher = () => {
         />
         <label
           htmlFor="theme-switch-light"
-          className={`flex items-center justify-center h-8 w-8 cursor-pointer rounded-[999999px] group${theme === "light" ? " border border-shadow-border" : ""}`}
+          className={`flex items-center justify-center h-8 w-8 cursor-pointer rounded-[999999px] group${theme === "light" ? " border border-shadow" : ""}`}
         >
           <span className="sr-only">light</span>
           <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">
@@ -89,7 +89,7 @@ export const ThemeSwitcher = () => {
         />
         <label
           htmlFor="theme-switch-dark"
-          className={`flex items-center justify-center h-8 w-8 cursor-pointer rounded-[999999px] group${theme === "dark" ? " border-l border-shadow-border" : ""}`}
+          className={`flex items-center justify-center h-8 w-8 cursor-pointer rounded-[999999px] group${theme === "dark" ? " border-l border-shadow" : ""}`}
         >
           <span className="sr-only">dark</span>
           <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">

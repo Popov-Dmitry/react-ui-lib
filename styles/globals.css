@@ -34,6 +34,7 @@
     --ds-amber-600: oklch(80.25% 0.1953 73.59);
     --ds-amber-700: oklch(81.87% 0.1969 76.46);
     --ds-amber-800: oklch(77.21% 0.1991 64.28);
+    --ds-amber-850: hsl(33, 96%, 42%);
     --ds-amber-900: oklch(52.79% 0.1496 54.65);
     --ds-amber-1000: oklch(30.83% 0.099 45.48);
     --ds-green-100: oklch(97.59% 0.0289 145.42);
@@ -86,6 +87,7 @@
     --ds-gray-800: hsla(0, 0%, 49%, 1);
     --ds-gray-900: hsla(0, 0%, 40%, 1);
     --ds-gray-1000: hsla(0, 0%, 9%, 1);
+    --ds-gray-1000-h: hsl(0, 0%, 22%);
     --ds-gray-alpha-100: rgba(0, 0, 0, 0.05);
     --ds-gray-alpha-200: hsla(0, 0%, 0%, 0.08);
     --ds-gray-alpha-300: hsla(0, 0%, 0%, 0.1);
@@ -98,7 +100,7 @@
     --ds-gray-alpha-1000: hsla(0, 0%, 0%, 0.91);
     --ds-background-100: hsla(0, 0%, 100%, 1);
     --ds-background-200: hsla(0, 0%, 98%, 1);
-    --ds-shadow-border: rgba(0, 0, 0, 0.08);
+    --ds-shadow: rgba(0, 0, 0, 0.08);
     --geist-success-lighter: #d3e5ff;
     --geist-success-light: #3291ff;
     --geist-success: #0070f3;
@@ -153,6 +155,16 @@
     --geist-secondary-light: var(--accents-3);
     --geist-secondary: var(--accents-5);
     --geist-secondary-dark: var(--accents-7);
+
+    --ds-focus-color: var(--ds-blue-700);
+    --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
+    --ds-shadow-border: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    --ds-shadow-small: 0px 2px 2px rgba(0, 0, 0, 0.04);
+    --ds-shadow-border-small: var(--ds-shadow-border), var(--ds-shadow-small);
+    --ds-shadow-medium: 0px 2px 2px rgba(0, 0, 0, 0.04), 0px 8px 8px -8px rgba(0, 0, 0, 0.04);
+    --ds-shadow-border-medium: var(--ds-shadow-border), var(--ds-shadow-medium);
+    --ds-shadow-large: 0px 2px 2px rgba(0, 0, 0, 0.04), 0px 8px 16px -4px rgba(0, 0, 0, 0.04);
+    --ds-shadow-border-large: var(--ds-shadow-border), var(--ds-shadow-large);
 
     --shiki-color-text: hsla(0, 0%, 9%, 1);
     --shiki-color-background: transparent;
@@ -256,6 +268,7 @@ body {
     --ds-gray-800: hsla(0, 0%, 49%, 1);
     --ds-gray-900: hsla(0, 0%, 63%, 1);
     --ds-gray-1000: hsla(0, 0%, 93%, 1);
+    --ds-gray-1000-h: hsl(0, 0%, 80%);
     --ds-gray-alpha-100: rgba(255, 255, 255, 0.06);
     --ds-gray-alpha-200: hsla(0, 0%, 100%, 0.09);
     --ds-gray-alpha-300: hsla(0, 0%, 100%, 0.13);
