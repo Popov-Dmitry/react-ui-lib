@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --ds-blue-100: oklch(97.32% 0.0141 251.56);
+    --ds-blue-600: oklch(73.08% 0.1583 248.133320980386);
+    --ds-blue-900: oklch(53.18% 0.2399 256.9900584162342);
+    --ds-gray-400: hsla(0, 0%, 92%, 1);
+    --ds-gray-500: hsla(0, 0%, 79%, 1);
+    --ds-gray-900: hsla(0, 0%, 40%, 1);
+    --ds-gray-1000: hsla(0, 0%, 9%, 1);
+    --ds-background-100: hsla(0, 0%, 100%, 1);
+}
+
+.dark {
+    --ds-blue-100: oklch(22.17% 0.069 259.89);
+    --ds-blue-600: oklch(64.94% 0.1982 251.8131841760864);
+    --ds-blue-900: oklch(71.7% 0.1648 250.79360374054167);
+    --ds-gray-400: hsla(0, 0%, 18%, 1);
+    --ds-gray-500: hsla(0, 0%, 27%, 1);
+    --ds-gray-900: hsla(0, 0%, 63%, 1);
+    --ds-gray-1000: hsla(0, 0%, 93%, 1);
+    --ds-background-100: hsla(0,0%,4%, 1);
+}
