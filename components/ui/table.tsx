@@ -2,8 +2,8 @@ import React from "react";
 
 export const Table = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="w-full overflow-auto min-w-[248px] p-6 rounded-lg relative border border-[#00000014] dark:border-[#1f1f1f] bg-white dark:bg-[#0a0a0a]">
-      <table className="w-full border-collapse text-sm font-sans text-[#666666] dark:text-[#a1a1a1]">
+    <div className="w-full overflow-auto min-w-[248px] p-6 rounded-lg relative border border-gray-alpha-400 bg-background-100">
+      <table className="w-full border-collapse text-sm font-sans text-gray-900">
         {children}
       </table>
     </div>
@@ -19,7 +19,7 @@ Table.Col = ({ className }: { className?: string }) => {
 };
 
 Table.Header = ({ children }: { children: React.ReactNode }) => {
-  return <thead className="border-b border-[#00000014] dark:border-[#1f1f1f]">{children}</thead>;
+  return <thead className="border-b border-gray-alpha-400">{children}</thead>;
 };
 
 Table.Body = ({ children, striped, interactive, virtualize }: {
@@ -31,7 +31,7 @@ Table.Body = ({ children, striped, interactive, virtualize }: {
   return (
     <>
       <tbody className="table-row h-3" />
-      <tbody className={`${striped ? "[&_tr:where(:nth-child(odd))]:bg-[#fafafa] dark:[&_tr:where(:nth-child(odd))]:bg-black" : ""}${interactive ? " [&_tr:hover]:bg-[#f2f2f2] dark:[&_tr:hover]:bg-[#1a1a1a]" : ""}`}>
+      <tbody className={`${striped ? "[&_tr:where(:nth-child(odd))]:bg-background-200" : ""}${interactive ? " [&_tr:hover]:bg-gray-100" : ""}`}>
         {children}
       </tbody>
     </>
@@ -51,5 +51,5 @@ Table.Cell = ({ children, className, colSpan }: { children: React.ReactNode, cla
 };
 
 Table.Footer = ({ children }: { children: React.ReactNode }) => {
-  return <tfoot className="border-t border-[#00000014] dark:border-[#1f1f1f]">{children}</tfoot>;
+  return <tfoot className="border-t border-gray-alpha-400">{children}</tfoot>;
 };
