@@ -162,18 +162,6 @@ export const Scroller = ({
       className={`relative overflow-hidden flex flex-col gap-2`}
       style={{ width, height }}
     >
-      <style>
-        ${`
-          .hideScrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-          }
-          
-          .hideScrollbar::-webkit-scrollbar {
-            display: none;
-          }
-        `}
-      </style>
       {withButtons && overflow === "y" && (
         <div className="flex justify-center gap-2 m-[1px] z-10">
           <Button
@@ -199,7 +187,7 @@ export const Scroller = ({
         </div>
       )}
       <div
-        className={`flex ${overflow === "x" ? "flex-row" : "flex-col"} relative hideScrollbar overflow-auto ${childrenContainerClassName || ""}`}
+        className={`flex ${overflow === "x" ? "flex-row" : "flex-col"} relative hide-scrollbar overflow-auto ${childrenContainerClassName || ""}`}
         ref={containerRef}
         onWheel={() => setLastScrollByWheel(true)}
       >
