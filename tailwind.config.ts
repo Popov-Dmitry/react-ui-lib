@@ -105,7 +105,8 @@ module.exports = {
         "gray-alpha-900": "var(--ds-gray-alpha-900)",
         "gray-alpha-1000": "var(--ds-gray-alpha-1000)",
         "background-100": "var(--ds-background-100)",
-        "background-200": "var(--ds-background-200)"
+        "background-200": "var(--ds-background-200)",
+        "shadow-border": "var(--ds-shadow-border)",
       },
       animation: {
         "fade-in": "fadeIn 1s ease-out forwards",

@@ -97,6 +97,7 @@
     --ds-gray-alpha-1000: hsla(0, 0%, 0%, 0.91);
     --ds-background-100: hsla(0, 0%, 100%, 1);
     --ds-background-200: hsla(0, 0%, 98%, 1);
+    --ds-shadow-border: rgba(0, 0, 0, 0.08);
 
     --shiki-color-text: hsla(0, 0%, 9%, 1);
     --shiki-color-background: transparent;
@@ -205,6 +206,7 @@
     --ds-gray-alpha-1000: hsla(0, 0%, 100%, 0.92);
     --ds-background-100: hsla(0, 0%, 4%, 1);
     --ds-background-200: hsla(0, 0%, 0%, 1);
+    --ds-shadow-border: rgba(255, 255, 255, 0.145);
 
     --shiki-color-text: hsla(0, 0%, 93%, 1);
     --shiki-color-background: transparent;
