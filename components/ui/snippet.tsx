@@ -100,7 +100,7 @@ export const Snippet = ({
           strokeLinejoin="round"
           viewBox="0 0 16 16"
           width="16"
-          className={`absolute top-0 right-0 z-10 ${colors.fill}${animation ? " animate-fade-out" : ""}`}
+          className={`absolute ${_text.length > 1 ? "top-0" : "top-1/2 -translate-y-1/2"} right-0 z-10 ${colors.fill}${animation ? " animate-fade-out" : ""}`}
           onClick={onClick}
         >
           <path
