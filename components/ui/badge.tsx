@@ -1,25 +1,25 @@
 import React from "react";
 
 const variants = {
-  gray: "bg-[#8f8f8f] text-white fill-white",
-  "gray-subtle": "bg-[#ebebeb] dark:bg-[#1f1f1f] text-[#171717] dark:text-[#ededed] fill-[#171717] dark:fill-[#ededed]",
-  blue: "bg-[#006bff] text-white fill-white",
-  "blue-subtle": "bg-[#e9f4ff] dark:bg-[#022248] text-[#005ff2] dark:text-[#47a8ff] fill-[#005ff2] dark:fill-[#47a8ff]",
-  purple: "bg-[#a000f8] text-white fill-white",
-  "purple-subtle": "bg-[#f9f0ff] dark:bg-[#341142] text-[#7d00cc] dark:text-[#c472fb] fill-[#7d00cc] dark:fill-[#c472fb]",
-  amber: "bg-[#ffae00] text-black fill-black",
-  "amber-subtle": "bg-[#fff4cf] dark:bg-[#361900] text-[#aa4d00] dark:text-[#ff9300] fill-[#aa4d00] dark:fill-[#ff9300]",
-  red: "bg-[#fc0035] text-white fill-white",
-  "red-subtle": "bg-[#ffe8ea] dark:bg-[#440d13] text-[#d8001b] dark:text-[#ff565f] fill-[#d8001b] dark:fill-[#ff565f]",
-  pink: "bg-[#f22782] text-white fill-white",
-  "pink-subtle": "bg-[#ffdfeb] dark:bg-[#571032] text-[#c41562] dark:text-[#ff4d8d] fill-[#c41562] dark:fill-[#ff4d8d]",
-  green: "bg-[#28a948] text-white fill-white",
-  "green-subtle": "bg-[#e5fce7] dark:bg-[#00320b] text-[#107d32] dark:text-[#00ca50] fill-[#107d32] dark:fill-[#00ca50]",
-  teal: "bg-[#00ac96] text-white fill-white",
-  "teal-subtle": "bg-[#ccf9f1] dark:bg-[#003d34] text-[#007f70] dark:text-[#00cfb7] fill-[#007f70] dark:fill-[#00cfb7]",
-  inverted: "bg-[#171717] dark:bg-[#ededed] text-[#f2f2f2] dark:text-[#1a1a1a] fill-[#f2f2f2] dark:fill-[#1a1a1a]",
-  trial: "bg-gradient-to-br from-[#0070F3] to-[#F81CE5] text-white fill-white",
-  turbo: "bg-gradient-to-br from-[#ff1e56] to-[#0096ff] text-white fill-white"
+  gray: "bg-gray-700 text-white fill-white",
+  "gray-subtle": "bg-gray-200 text-gray-1000 fill-gray-1000",
+  blue: "bg-blue-700 text-white fill-white",
+  "blue-subtle": "bg-blue-200 text-blue-900 fill-blue-900",
+  purple: "bg-purple-700 text-white fill-white",
+  "purple-subtle": "bg-purple-200 text-purple-900 fill-purple-900",
+  amber: "bg-amber-700 text-black fill-black",
+  "amber-subtle": "bg-amber-200 text-amber-900 fill-amber-900",
+  red: "bg-red-700 text-white fill-white",
+  "red-subtle": "bg-red-200 text-red-900 fill-red-900",
+  pink: "bg-pink-700 text-white fill-white",
+  "pink-subtle": "bg-pink-300 text-pink-900 fill-pink-900",
+  green: "bg-green-700 text-white fill-white",
+  "green-subtle": "bg-green-200 text-green-900 fill-green-900",
+  teal: "bg-teal-700 text-white fill-white",
+  "teal-subtle": "bg-teal-300 text-teal-900 fill-teal-900",
+  inverted: "bg-gray-1000 text-gray-100 fill-gray-100",
+  trial: "bg-gradient-to-br from-trial-start to-trial-end text-white fill-white",
+  turbo: "bg-gradient-to-br from-turbo-start to-turbo-end text-white fill-white"
 };
 
 const sizes = {
@@ -55,7 +55,7 @@ export const Badge = ({ children, variant = "gray", size = "md", capitalize = tr
           }
         `}
       </style>
-      {icon && <span className={`${size}IconContainer`}>{icon}</span> }
+      {icon && <span className={`${size}IconContainer`}>{icon}</span>}
       {children}
     </div>
   );

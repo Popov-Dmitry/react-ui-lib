@@ -161,7 +161,11 @@ module.exports = {
         "secondary-lighter": "var(--geist-secondary-lighter)",
         "secondary-light": "var(--geist-secondary-light)",
         "secondary": "var(--geist-secondary)",
-        "secondary-dark": "var(--geist-secondary-dark)"
+        "secondary-dark": "var(--geist-secondary-dark)",
+        "trial-start": "var(--ds-trial-start)",
+        "trial-end": "var(--ds-trial-end)",
+        "turbo-start": "var(--ds-turbo-start)",
+        "turbo-end": "var(--ds-turbo-end)",
       },
       boxShadow: {
         "focus-ring": "var(--ds-focus-ring)",

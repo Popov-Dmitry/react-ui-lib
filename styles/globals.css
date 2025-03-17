@@ -155,6 +155,10 @@
     --geist-secondary-light: var(--accents-3);
     --geist-secondary: var(--accents-5);
     --geist-secondary-dark: var(--accents-7);
+    --ds-trial-start: rgb(0, 112, 243);
+    --ds-trial-end: rgb(248, 28, 229);
+    --ds-turbo-start: #ff1e56;
+    --ds-turbo-end: #0096ff;
 
     --ds-focus-color: var(--ds-blue-700);
     --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);

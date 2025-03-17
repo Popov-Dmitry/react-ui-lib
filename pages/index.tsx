@@ -10,7 +10,7 @@ import { ScrollerDemo } from "@/components/demo/scroller/scroller-demo";
 import { RelativeTimeCardDemo } from "@/components/demo/relative-time-card/relative-time-card-demo";
 import { TooltipDemo } from "@/components/demo/tooltip/tooltip-demo";
 import { SliderDemo } from "@/components/demo/slider/slider-demo";
-import { BadgeDemo } from "@/components/demo/badge-demo";
+import { BadgeDemo } from "@/components/demo/badge/badge-demo";
 import { ChoiceboxGroupDemo } from "@/components/demo/choicebox-group/choicebox-group-demo";
 import { SpinnerDemo } from "@/components/demo/spinner/spinner-demo";
 import { ButtonDemo } from "@/components/demo/button/button-demo";
