@@ -1,6 +1,6 @@
 import React, { ReactElement, useEffect, useState } from "react";
 import { ProductHuntBadgeDemo } from "@/components/demo/product-hunt-badge/product-hunt-badge-demo";
-import { SnippetDemo } from "@/components/demo/snippet-demo";
+import { SnippetDemo } from "@/components/demo/snippet/snippet-demo";
 import { TabsDemo } from "@/components/demo/tabs/tabs-demo";
 import { ThemeSwitcherDemo } from "@/components/demo/theme-switcher/theme-switcher-demo";
 import { GaugeDemo } from "@/components/demo/gauge/gauge-demo";

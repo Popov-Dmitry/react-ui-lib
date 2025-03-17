@@ -13,57 +13,45 @@ interface SnippetProps {
 
 const variant = {
   default: {
-    background: "bg-[#ffffff] dark:bg-[#0a0a0a]",
-    text: "text-[#171717] dark:text-[#ededed]",
-    fill: "fill-[#171717] dark:fill-[#ededed]"
+    background: "bg-background-100",
+    text: "text-gray-1000",
+    fill: "fill-gray-1000"
   },
   inverted: {
-    background: "bg-[#0a0a0a] dark:bg-[#ffffff]",
-    text: "text-[#ededed] dark:text-[#171717]",
-    fill: "fill-[#ededed] dark:fill-[#171717]"
+    background: "bg-gray-1000",
+    text: "text-gray-100",
+    fill: "fill-gray-100"
   },
   success: {
-    background: "bg-[#f0f7ff] dark:bg-[#06193a]",
-    text: "text-[#005ff2] dark:text-[#47a8ff]",
-    fill: "fill-[#005ff2] dark:fill-[#47a8ff]"
+    background: "bg-blue-100",
+    text: "text-blue-900",
+    fill: "fill-blue-900"
   },
   warning: {
-    background: "bg-[#fff6de] dark:bg-[#2a1700]",
-    text: "text-[#aa4d00] dark:text-[#ff9300]",
-    fill: "fill-[#aa4d00] dark:fill-[#ff9300]"
+    background: "bg-amber-100",
+    text: "text-amber-900",
+    fill: "fill-amber-900"
   },
   error: {
-    background: "bg-[#ffeeef] dark:bg-[#330a11]",
-    text: "text-[#d8001b] dark:text-[#ff565f]",
-    fill: "fill-[#d8001b] dark:fill-[#ff565f]"
-  },
-  successInverted: {
-    background: "bg-[#06193a] dark:bg-[#f0f7ff]",
-    text: "text-[#47a8ff] dark:text-[#005ff2]",
-    fill: "fill-[#47a8ff] dark:fill-[#005ff2]"
-  },
-  warningInverted: {
-    background: "bg-[#2a1700] dark:bg-[#fff6de]",
-    text: "text-[#ff9300] dark:text-[#aa4d00]",
-    fill: "fill-[#ff9300] dark:fill-[#aa4d00]"
-  },
-  errorInverted: {
-    background: "bg-[#330a11] dark:bg-[#ffeeef]",
-    text: "text-[#ff565f] dark:text-[#d8001b]",
-    fill: "fill-[#ff565f] dark:fill-[#d8001b]"
+    background: "bg-red-100",
+    text: "text-red-900",
+    fill: "fill-red-900"
   }
 };
 
 const getVariant = (inverted: boolean, type: TSnippetType | undefined) => {
+  if (inverted) {
+    return variant.inverted;
+  }
   switch (type) {
     case "success":
-      return inverted ? variant.successInverted : variant.success;
+      return variant.success;
     case "warning":
-      return inverted ? variant.warningInverted : variant.warning;
+      return variant.warning;
     case "error":
-      return inverted ? variant.errorInverted : variant.error;
+      return variant.error;
     default:
-      return inverted ? variant.inverted : variant.default;
+      return variant.default;
   }
 };
 
@@ -78,7 +66,6 @@ export const Snippet = ({
   const [animation, setAnimation] = useState<boolean>(false);
   const animationTimeout = useRef<NodeJS.Timeout>(null);
   const _text = typeof text === "string" ? [text] : text;
-  const borderColor = dark ? "border-[#ffffff24] dark:border-[#00000014]" : "border-[#00000014] dark:border-[#ffffff24]";
   const colors = getVariant(dark, type);
 
   const onClick = () => {
@@ -97,49 +84,9 @@ export const Snippet = ({
 
   return (
     <div
-      className={`flex px-3 py-2.5 rounded-md border ${borderColor} ${colors.background}`}
+      className={`flex px-3 py-2.5 rounded-md border border-gray-alpha-400 ${colors.background}`}
       style={{ width: width }}
     >
-      <style>
-        {`
-        @keyframes fadeOut {
-          0% {
-            opacity: 1;
-            scale: 1;
-          }
-          20% {
-            opacity: 0;
-            scale: .5;
-          }
-          80% {
-            opacity: 0;
-            scale: .5;
-          }
-          100% {
-            opacity: 1;
-            scale: 1;
-          }
-        }
-        @keyframes fadeIn {
-          0% {
-            opacity: 0;
-            scale: .5;
-          }
-          20% {
-            opacity: 1;
-            scale: 1;
-          }
-          80% {
-            opacity: 1;
-            scale: 1;
-          }
-          100% {
-            opacity: 0;
-            scale: 0.5;
-          }
-        }
-      `}
-      </style>
       <div className="mr-3">
         {_text.map((item) => (
           <div key={item} className={`font-mono text-[13px] ${prompt ? "before:content-['$_']" : ""} ${colors.text}`}>
@@ -153,9 +100,8 @@ export const Snippet = ({
           strokeLinejoin="round"
           viewBox="0 0 16 16"
           width="16"
-          className={`absolute top-0 right-0 z-10 ${colors.fill}`}
+          className={`absolute top-0 right-0 z-10 ${colors.fill}${animation ? " animate-fade-out" : ""}`}
           onClick={onClick}
-          style={{ animation: animation ? "fadeOut 1s ease-out forwards" : "none" }}
         >
           <path
             fillRule="evenodd"
@@ -168,8 +114,7 @@ export const Snippet = ({
           strokeLinejoin="round"
           viewBox="0 0 16 16"
           width="16"
-          className={`absolute top-0 right-0 ${colors.fill} opacity-0`}
-          style={{ animation: animation ? "fadeIn 1s ease-out forwards" : "none" }}
+          className={`absolute top-0 right-0 ${colors.fill} opacity-0${animation ? " animate-fade-in" : ""}`}
         >
           <path
             fillRule="evenodd"
