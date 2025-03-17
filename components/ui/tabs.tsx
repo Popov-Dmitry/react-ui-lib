@@ -26,7 +26,7 @@ interface TabProps extends ITab {
 }
 
 const getClasses = (isSelected: boolean, disabled: boolean, variant: TTabVariant) => {
-  let classes = `relative overflow-visible box-border font-sans flex gap-0.5 duration-100 ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`;
+  let classes = `relative overflow-visible box-border font-sans text-sm flex gap-0.5 duration-100 ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`;
   if (isSelected) {
     if (variant === "primary") {
       classes += " border-b-2 border-gray-1000 -mb-0.5";
