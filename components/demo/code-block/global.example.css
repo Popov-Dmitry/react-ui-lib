@@ -21,7 +21,7 @@
 }
 
 .dark {
-    --ds-gray-400-value: 0, 0%, 18%;
+    --ds-gray-400: hsla(0, 0%, 18%, 1);
     --ds-gray-900: hsla(0, 0%, 63%, 1);
     --ds-background-200: hsla(0, 0%, 0%, 1);
     --shiki-color-text: hsla(0, 0%, 93%, 1);

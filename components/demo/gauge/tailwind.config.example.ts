@@ -9,10 +9,6 @@ module.exports = {
   darkMode: "class",
   theme: {
     extend: {
-      fontFamily: {
-        sans: ["var(--font-geist-sans)"],
-        mono: ["var(--font-geist-mono)"]
-      },
       colors: {
         "gray-1000": "var(--ds-gray-1000)",
         "gray-alpha-400": "var(--ds-gray-alpha-400)",
