@@ -4,7 +4,7 @@ import { SnippetDemo } from "@/components/demo/snippet/snippet-demo";
 import { TabsDemo } from "@/components/demo/tabs/tabs-demo";
 import { ThemeSwitcherDemo } from "@/components/demo/theme-switcher/theme-switcher-demo";
 import { GaugeDemo } from "@/components/demo/gauge/gauge-demo";
-import { ShowMoreDemo } from "@/components/demo/show-more-demo";
+import { ShowMoreDemo } from "@/components/demo/show-more/show-more-demo";
 import { TableDemo } from "@/components/demo/table/table-demo";
 import { ScrollerDemo } from "@/components/demo/scroller/scroller-demo";
 import { RelativeTimeCardDemo } from "@/components/demo/relative-time-card/relative-time-card-demo";
