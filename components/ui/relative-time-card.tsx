@@ -67,11 +67,11 @@ const Content = ({ date }: { date: number }) => {
   const timeAgo = useTimeAgo(date);
 
   return (
-    <div className="font-sans text-[13px] w-80">
+    <div className="font-sans text-xs w-80">
       <div className="text-start text-gray-900">{timeAgo}</div>
       <div className="flex justify-between items-center mt-3">
         <div className="flex gap-2">
-          <div className="px-2 rounded bg-background-100 text-gray-900">
+          <div className="px-2 rounded bg-gray-200 text-gray-900">
             UTC
           </div>
           <div>{utcDate}</div>
@@ -80,7 +80,7 @@ const Content = ({ date }: { date: number }) => {
       </div>
       <div className="flex justify-between items-center mt-2">
         <div className="flex gap-2">
-          <div className="px-2 rounded bg-background-100 text-gray-900">
+          <div className="px-2 rounded bg-gray-200 text-gray-900">
             {timezoneOffset}
           </div>
           <div>{localDate}</div>

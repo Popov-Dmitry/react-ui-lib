@@ -12,6 +12,9 @@ module.exports = {
       colors: {
         "gray-900": "var(--ds-gray-900)",
         "background-100": "var(--ds-background-100)",
+
+        //context card
+        "gray-1000": "var(--ds-gray-1000)",
       }
     }
   },
