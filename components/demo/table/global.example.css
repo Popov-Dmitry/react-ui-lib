@@ -6,18 +6,12 @@
     --ds-gray-900: hsla(0, 0%, 40%, 1);
     --ds-gray-alpha-400: hsla(0, 0%, 0%, 0.08);
     --ds-background-100: hsla(0, 0%, 100%, 1);
-
-    /*--ds-gray-700: hsla(0, 0%, 56%, 1);*/
-    /*--ds-gray-1000: hsla(0, 0%, 9%, 1);*/
-    /*--ds-shadow: rgba(0, 0, 0, 0.08);*/
+    --ds-background-200: hsla(0, 0%, 98%, 1);
 }
 
 .dark {
     --ds-gray-900: hsla(0, 0%, 63%, 1);
     --ds-gray-alpha-400: hsla(0, 0%, 100%, 0.14);
     --ds-background-100: hsla(0, 0%, 4%, 1);
-
-    /*--ds-gray-700: hsla(0, 0%, 56%, 1);*/
-    /*--ds-gray-1000: hsla(0, 0%, 93%, 1);*/
-    /*--ds-shadow: rgba(255, 255, 255, 0.145);*/
+    --ds-background-200: hsla(0, 0%, 0%, 1);
 }

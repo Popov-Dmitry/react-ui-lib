@@ -10,9 +10,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        "gray-700": "var(--ds-gray-700)",
-        "gray-1000": "var(--ds-gray-1000)",
-        "shadow": "var(--ds-shadow)",
+        "gray-900": "var(--ds-gray-900)",
+        "gray-alpha-400": "var(--ds-gray-alpha-400)",
+        "background-100": "var(--ds-background-100)",
+        "background-200": "var(--ds-background-200)",
       }
     }
   },
