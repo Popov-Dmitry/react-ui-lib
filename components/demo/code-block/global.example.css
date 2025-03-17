@@ -18,6 +18,27 @@
     --shiki-token-punctuation: hsla(0, 0%, 9%, 1);
     --shiki-token-link: oklch(51.75% 0.1453 147.65);
     --shiki-token-highlighted: oklch(94.58% 0.0293 249.84870859673202);
+
+    /*button*/
+    --ds-red-800: oklch(58.19% 0.2482 25.15);
+    --ds-red-900: oklch(54.99% 0.232 25.29);
+    --ds-amber-800: oklch(77.21% 0.1991 64.28);
+    --ds-amber-850: hsl(33, 96%, 42%);
+    --ds-gray-100: hsla(0, 0%, 95%, 1);
+    --ds-gray-700: hsla(0, 0%, 56%, 1);
+    --ds-gray-1000: hsla(0, 0%, 9%, 1);
+    --ds-gray-1000-h: hsl(0, 0%, 22%);
+    --ds-gray-alpha-200: hsla(0, 0%, 0%, 0.08);
+    --ds-gray-alpha-400: hsla(0, 0%, 0%, 0.08);
+    --ds-background-100: hsla(0, 0%, 100%, 1);
+    --ds-focus-color: var(--ds-blue-700);
+    --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
+    --ds-shadow-border: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    --ds-shadow-small: 0px 2px 2px rgba(0, 0, 0, 0.04);
+
+    /*select*/
+    --ds-red-900-alpha-160: hsla(358,66%,48%,.16);
+    --geist-error: #ee0000;
 }
 
 .dark {
@@ -36,4 +57,20 @@
     --shiki-token-punctuation: hsla(0, 0%, 93%, 1);
     --shiki-token-link: oklch(73.1% 0.2158 148.29);
     --shiki-token-highlighted: oklch(30.86% 0.1022 255.21);
+
+    /*button*/
+    --ds-red-800: oklch(58.01% 0.227 25.12);
+    --ds-red-900: oklch(69.96% 0.2136 22.03);
+    --ds-amber-800: oklch(77.21% 0.1991 64.28);
+    --ds-gray-100: hsla(0, 0%, 10%, 1);
+    --ds-gray-700: hsla(0, 0%, 56%, 1);
+    --ds-gray-1000: hsla(0, 0%, 93%, 1);
+    --ds-gray-1000-h: hsl(0, 0%, 80%);
+    --ds-gray-alpha-200: hsla(0, 0%, 100%, 0.09);
+    --ds-gray-alpha-400: hsla(0, 0%, 100%, 0.14);
+    --ds-background-100: hsla(0,0%,4%, 1);
+
+    /*select*/
+    --ds-red-900-alpha-160: hsla(358,100%,69%,.16);
+    --geist-error: #ff0000;
 }
