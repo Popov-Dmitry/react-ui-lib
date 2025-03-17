@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Tooltip } from "@/components/ui/tooltip";
 
 type TTabVariant = "primary" | "secondary";
 
@@ -31,7 +32,6 @@ const Tab = ({
   value,
   disabled = false,
   icon,
-  tooltip,
   variant,
 }: TabProps) => {
   const isSelected = selected === value;
@@ -39,12 +39,12 @@ const Tab = ({
 
   useEffect(() => {
     if (disabled) {
-      setColor("text-[#666666] dark:text-[#a1a1a1]");
+      setColor("text-gray-900");
     } else {
       if (variant === "primary") {
-        setColor(isSelected ? "text-[#171717] dark:text-[#ededed]" : "text-[#666666] dark:text-[#a1a1a1]");
+        setColor(isSelected ? "text-gray-1000" : "text-gray-900");
       } else {
-        setColor(isSelected ? "text-white dark:text-[#0a0a0a]" : "text-[#171717] dark:text-[#ededed]");
+        setColor(isSelected ? "text-background-100" : "text-gray-1000");
       }
     }
   }, [selected, disabled, variant]);
@@ -53,26 +53,26 @@ const Tab = ({
     return;
   }
 
-  let classes = `relative overflow-visible group box-border font-sans flex gap-[2px] ${color} ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`;
+  let classes = `relative overflow-visible box-border font-sans flex gap-0.5 ${color} ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`;
   if (isSelected) {
     if (variant === "primary") {
-      classes += " border-b-2 border-[#171717] dark:border-[#ededed] mb-[-2px]";
+      classes += " border-b-2 border-gray-1000 -mb-0.5";
     } else if (variant === "secondary") {
-      classes += " bg-[#171717] dark:bg-[#ededed]";
+      classes += " bg-gray-1000";
     }
   } else {
     if (variant === "secondary") {
       if (disabled) {
-        classes += " bg-[#ebebeb] dark:bg-[#1f1f1f]";
+        classes += " bg-gray-200";
       } else {
-        classes += " bg-[#00000014] dark:bg-[#ffffff17]";
+        classes += " bg-gray-alpha-200";
       }
     }
   }
   if (variant === "primary") {
     classes += " pb-[5px]";
   } else if (variant === "secondary") {
-    classes += " h-[24px] rounded-[6px] text-[13px] px-[6px] items-center";
+    classes += " h-6 rounded-md text-[13px] px-1.5 items-center";
   }
 
   return (
@@ -85,25 +85,17 @@ const Tab = ({
       }}
       onMouseEnter={() => {
         if (!disabled && variant !== "secondary") {
-          setColor("text-[#171717] dark:text-[#ededed]");
+          setColor("text-gray-1000");
         }
       }}
       onMouseLeave={() => {
         if (variant !== "secondary") {
-          setColor(isSelected ? "text-[#171717] dark:text-[#ededed]" : "text-[#666666] dark:text-[#a1a1a1]");
+          setColor(isSelected ? "text-gray-1000" : "text-gray-900");
         }
       }}
     >
       {icon && <img src={icon} alt={title} width={16} height={16} />}
       <div>{title}</div>
-      {tooltip && (
-        <div className="absolute bottom-full mb-2 text-nowrap w-10 flex flex-col items-center opacity-0 transition-opacity group-hover:opacity-100">
-          <span className="px-3 py-2 text-[13px] dark:text-[#171717] text-[#ededed] dark:bg-[#ffffff] bg-[#0a0a0a] rounded-md">
-            {tooltip}
-          </span>
-          <div className="w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-[#0a0a0a] dark:border-t-white" />
-        </div>
-      )}
     </div>
   );
 };
@@ -116,8 +108,19 @@ export const Tabs = ({
   variant = "primary",
 }: TabsProps) => {
   return (
-    <div className={`flex${disabled ? " cursor-not-allowed": ""} ${variant === "primary" ? "gap-6 pb-[1px] border-b border-[#ededed] dark:border-[#171717]" : "gap-2"}`}>
-      {tabs.map((tab) => (
+    <div className={`flex${disabled ? " cursor-not-allowed": ""} ${variant === "primary" ? "gap-6 pb-[1px] border-b border-accents-2" : "gap-2"}`}>
+      {tabs.map((tab) => tab.tooltip ? (
+        <Tooltip text={tab.tooltip}>
+          <Tab
+            key={tab.value}
+            selected={selected}
+            setSelected={setSelected}
+            disabled={disabled || tab.disabled}
+            variant={variant}
+            {...tab}
+          />
+        </Tooltip>
+      ) : (
         <Tab
           key={tab.value}
           selected={selected}
