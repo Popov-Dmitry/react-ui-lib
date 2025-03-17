@@ -174,7 +174,8 @@ module.exports = {
       },
       animation: {
         "fade-in": "fadeIn 1s ease-out forwards",
-        "fade-out": "fadeOut 1s ease-out forwards"
+        "fade-out": "fadeOut 1s ease-out forwards",
+        "fade-spin": "fadeSpin 1.2s linear infinite"
       },
       keyframes: {
         fadeIn: {
@@ -188,6 +189,10 @@ module.exports = {
           "20%": { opacity: "0", scale: "0.5" },
           "80%": { opacity: "0", scale: "0.5" },
           "100%": { opacity: "1", scale: "1" }
+        },
+        fadeSpin: {
+          "0%": { opacity: "0.15" },
+          "100%": { opacity: "1" },
         }
       }
     }

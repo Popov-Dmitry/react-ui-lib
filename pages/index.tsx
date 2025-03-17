@@ -12,7 +12,7 @@ import { TooltipDemo } from "@/components/demo/tooltip/tooltip-demo";
 import { SliderDemo } from "@/components/demo/slider/slider-demo";
 import { BadgeDemo } from "@/components/demo/badge-demo";
 import { ChoiceboxGroupDemo } from "@/components/demo/choicebox-group-demo";
-import { SpinnerDemo } from "@/components/demo/spinner-demo";
+import { SpinnerDemo } from "@/components/demo/spinner/spinner-demo";
 import { ButtonDemo } from "@/components/demo/button/button-demo";
 import { ModalDemo } from "@/components/demo/modal-demo";
 import { SelectDemo } from "@/components/demo/select/select-demo";
