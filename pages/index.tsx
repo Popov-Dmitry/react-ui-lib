@@ -8,7 +8,7 @@ import { ShowMoreDemo } from "@/components/demo/show-more-demo";
 import { TableDemo } from "@/components/demo/table-demo";
 import { ScrollerDemo } from "@/components/demo/scroller-demo";
 import { RelativeTimeCardDemo } from "@/components/demo/relative-time-card/relative-time-card-demo";
-import { TooltipDemo } from "@/components/demo/tooltip-demo";
+import { TooltipDemo } from "@/components/demo/tooltip/tooltip-demo";
 import { SliderDemo } from "@/components/demo/slider/slider-demo";
 import { BadgeDemo } from "@/components/demo/badge-demo";
 import { ChoiceboxGroupDemo } from "@/components/demo/choicebox-group-demo";

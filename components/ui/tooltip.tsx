@@ -2,11 +2,11 @@ import React, { useMemo } from "react";
 import { Tooltip as ReactTooltip } from 'react-tooltip';
 
 const types = {
-  success: "!bg-[#006fff] !text-white",
-  warning: "!bg-[#ffad00] !text-[#0a0a0a]",
-  error: "!bg-[#f23342] dark:!bg-[#fb0236] !text-white",
-  violet: "!bg-[#9340d5] dark:!bg-[#9f00f9] !text-white",
-  default: "!bg-[#0a0a0a] dark:!bg-white !text-white dark:!text-[#0a0a0a]",
+  success: "!bg-success !text-white",
+  warning: "!bg-warning !text-black",
+  error: "!bg-error !text-white",
+  violet: "!bg-violet !text-white",
+  default: "!bg-foreground !text-background-100",
 };
 
 interface TooltipProps {
@@ -43,6 +43,7 @@ export const Tooltip = ({
         //@ts-ignore
         place={`${position}${{ left: "-start", right: "-end", center: "" }[boxAlign]}`}
         delayShow={delay ? 500 : 0}
+        opacity={1}
         noArrow={!tip}
         className={`!font-sans !text-[13px] !max-w-52 !rounded-lg ${types[type]}${center ? " text-center" : " text-start"}`}
       >

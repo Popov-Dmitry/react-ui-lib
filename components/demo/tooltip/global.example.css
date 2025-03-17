@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --ds-background-100: hsla(0, 0%, 100%, 1);
+    --geist-success: #0070f3;
+    --geist-error: #ee0000;
+    --geist-warning: #f5a623;
+    --geist-violet: #7928ca;
+    --geist-foreground: #000;
+}
+
+.dark {
+    --ds-background-100: hsla(0, 0%, 4%, 1);
+    --geist-error: #ff0000;
+    --geist-foreground: #fff;
+}
