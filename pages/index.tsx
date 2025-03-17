@@ -15,7 +15,7 @@ import { ChoiceboxGroupDemo } from "@/components/demo/choicebox-group-demo";
 import { SpinnerDemo } from "@/components/demo/spinner-demo";
 import { ButtonDemo } from "@/components/demo/button-demo";
 import { ModalDemo } from "@/components/demo/modal-demo";
-import { SelectDemo } from "@/components/demo/select-demo";
+import { SelectDemo } from "@/components/demo/select/select-demo";
 import { CodeBlockDemo } from "@/components/demo/code-block/code-block-demo";
 import { ContextCardDemo } from "@/components/demo/context-card/context-card-demo";
 import { CheckboxDemo } from "@/components/demo/checkbox/checkbox-demo";

@@ -34,6 +34,7 @@ module.exports = {
         "red-800": "var(--ds-red-800)",
         "red-900": "var(--ds-red-900)",
         "red-1000": "var(--ds-red-1000)",
+        "red-900-alpha-160": "var(--ds-red-900-alpha-160)",
         "amber-100": "var(--ds-amber-100)",
         "amber-200": "var(--ds-amber-200)",
         "amber-300": "var(--ds-amber-300)",

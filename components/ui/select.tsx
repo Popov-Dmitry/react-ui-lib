@@ -80,7 +80,7 @@ export const Select = ({
       {label && (
         <label
           htmlFor="select"
-          className="cursor-text block font-sans text-[13px] text-[#666666] dark:text-[#a1a1a1] capitalize mb-2"
+          className="cursor-text block font-sans text-[13px] text-gray-900 capitalize mb-2"
         >
           {label}
         </label>
@@ -104,7 +104,7 @@ export const Select = ({
           disabled={disabled}
           value={value}
           onChange={onChange}
-          className={`font-sans  appearance-none w-full border rounded-[5px] duration-200 outline-none ${sizes[prefix ? 1 : 0][size]} ${disabled ? "cursor-not-allowed bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#8f8f8f]" : "text-[#171717] dark:text-[#ededed] bg-white dark:bg-[#0a0a0a] cursor-pointer"} ${error ? "border-[#ee0000] dark:border-[#ff0000] ring-[#cb2a2f29] dark:ring-[#ff616629] ring-opacity-100 ring-[3px]" : "border-[#00000014] dark:border-[#ffffff24] ring-[#d7d7d7] dark:ring-[#555555] ring-opacity-100 focus:ring-[3px]"}`}
+          className={`font-sans appearance-none w-full border rounded-[5px] duration-200 outline-none ${sizes[prefix ? 1 : 0][size]} ${disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : "text-gray-1000 bg-background-100 cursor-pointer"} ${error ? "border-error ring-red-900-alpha-160 ring-opacity-100 ring-[3px]" : "border-gray-alpha-400 ring-gray-alpha-500 ring-opacity-100 focus:ring-[3px]"}`}
         >
           {placeholder && <option value="" disabled selected>{placeholder}</option>}
           {options && options.map((option) => (
@@ -126,7 +126,7 @@ export const Select = ({
       </div>
       {error && (
         <div
-          className={`mt-2 flex items-center gap-2 text-[#d8001b] dark:text-[#ff565f] fill-[#d8001b] dark:fill-[#ff565f] ${size === "large" ? "text-base" : "text-[13px]"}`}>
+          className={`mt-2 flex items-center gap-2 text-red-900 fill-red-900 ${size === "large" ? "text-base" : "text-[13px]"}`}>
           <Error />
           {error}
         </div>

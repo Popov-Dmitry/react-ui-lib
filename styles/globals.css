@@ -25,6 +25,7 @@
     --ds-red-800: oklch(58.19% 0.2482 25.15);
     --ds-red-900: oklch(54.99% 0.232 25.29);
     --ds-red-1000: oklch(24.8% 0.1041 18.86);
+    --ds-red-900-alpha-160: hsla(358,66%,48%,.16);
     --ds-amber-100: oklch(97.48% 0.0331 85.79);
     --ds-amber-200: oklch(96.81% 0.0495 90.24227879900472);
     --ds-amber-300: oklch(95.93% 0.0636 90.52);
@@ -167,6 +168,12 @@
     --shiki-token-highlighted: oklch(94.58% 0.0293 249.84870859673202);
 }
 
+body {
+    color: var(--foreground);
+    background: var(--background);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
 .dark {
     --ds-blue-100: oklch(22.17% 0.069 259.89);
     --ds-blue-200: oklch(25.45% 0.0811 255.8);
@@ -188,6 +195,7 @@
     --ds-red-800: oklch(58.01% 0.227 25.12);
     --ds-red-900: oklch(69.96% 0.2136 22.03);
     --ds-red-1000: oklch(95.6% 0.0293 6.61);
+    --ds-red-900-alpha-160: hsla(358,100%,69%,.16);
     --ds-amber-100: oklch(22.46% 0.0538 76.04);
     --ds-amber-200: oklch(24.95% 0.0642 64.78);
     --ds-amber-300: oklch(32.34% 0.0837 63.83);
@@ -294,10 +302,4 @@
     --shiki-token-punctuation: hsla(0, 0%, 93%, 1);
     --shiki-token-link: oklch(73.1% 0.2158 148.29);
     --shiki-token-highlighted: oklch(30.86% 0.1022 255.21);
-}
-
-body {
-    color: var(--foreground);
-    background: var(--background);
-    font-family: Arial, Helvetica, sans-serif;
 }
