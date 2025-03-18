@@ -25,7 +25,7 @@ export const Slider = ({ onValueChange, value }: SliderProps) => {
   }, []);
 
   return (
-    <div className="max-w-sm w-full">
+    <div className="w-full">
       <div className="relative flex justify-center items-center mb-4">
         <style jsx>
           {`
@@ -62,7 +62,7 @@ export const Slider = ({ onValueChange, value }: SliderProps) => {
           onChange={(event) => onValueChange(parseInt(event.target.value, 10))}
           className="slider w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer focus:outline-none"
           style={{
-            background: `linear-gradient(to right, #006bff ${value}%, ${isDarkMode ? "#1f1f1f" : "#ebebeb"} ${value}%)`
+            background: `linear-gradient(to right, #006bff ${value - 0.5}%, ${isDarkMode ? "#1f1f1f" : "#ebebeb"} ${value - 0.5}%)`
           }}
         />
       </div>

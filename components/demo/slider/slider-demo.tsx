@@ -6,7 +6,7 @@ export const SliderDemo = () => {
 
   return (
     <div className="min-h-[100vh] flex items-center justify-center">
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 w-full px-4">
         <div className="font-bold text-xl dark:text-white">Default</div>
         <Slider onValueChange={setValue} value={value} />
       </div>
