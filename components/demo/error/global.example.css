@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --ds-red-900: oklch(54.99% 0.232 25.29);
+}
+
+.dark {
+    --ds-red-900: oklch(69.96% 0.2136 22.03);
+}
