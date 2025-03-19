@@ -19,6 +19,7 @@ import { SelectDemo } from "@/components/demo/select/select-demo";
 import { CodeBlockDemo } from "@/components/demo/code-block/code-block-demo";
 import { ContextCardDemo } from "@/components/demo/context-card/context-card-demo";
 import { CheckboxDemo } from "@/components/demo/checkbox/checkbox-demo";
+import { ErrorDemo } from "@/components/demo/error/error-demo";
 
 interface Component {
   title: string;
@@ -105,6 +106,10 @@ const components: Component[] = [
   {
     title: "Checkbox",
     component: <CheckboxDemo />
+  },
+  {
+    title: "Error",
+    component: <ErrorDemo />
   }
 ];
 
