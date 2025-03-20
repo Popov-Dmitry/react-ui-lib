@@ -170,6 +170,7 @@ module.exports = {
       boxShadow: {
         "focus-ring": "var(--ds-focus-ring)",
         "focus-input": "var(--ds-input-ring)",
+        "toggle": "var(--ds-toggle-ring)",
         "small": "var(--ds-shadow-small)",
         "border-small": "var(--ds-shadow-border-small)",
         "medium": "var(--ds-shadow-medium)",
