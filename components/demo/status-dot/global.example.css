@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --ds-gray-1000: hsla(0, 0%, 9%, 1);
+    --geist-error: #ee0000;
+    --geist-warning: #f5a623;
+    --geist-cyan: #50e3c2;
+    --accents-2: #eaeaea;
+}
+
+.dark {
+    --ds-gray-1000: hsla(0, 0%, 93%, 1);
+    --geist-error: #ff0000;
+    --accents-2: #333333;
+}

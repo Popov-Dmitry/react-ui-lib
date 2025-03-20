@@ -22,6 +22,7 @@ import { CheckboxDemo } from "@/components/demo/checkbox/checkbox-demo";
 import { ErrorDemo } from "@/components/demo/error/error-demo";
 import { TextareaDemo } from "@/components/demo/textarea/textarea-demo";
 import { ToggleDemo } from "@/components/demo/toggle-demo/toggle-demo";
+import { StatusDotDemo } from "@/components/demo/status-dot/status-dot-demo";
 
 interface Component {
   title: string;
@@ -120,6 +121,10 @@ const components: Component[] = [
   {
     title: "Toggle",
     component: <ToggleDemo />
+  },
+  {
+    title: "Status Dot",
+    component: <StatusDotDemo />
   }
 ];
 
