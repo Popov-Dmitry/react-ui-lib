@@ -162,6 +162,8 @@
 
     --ds-focus-color: var(--ds-blue-700);
     --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
+    --ds-input-ring: 0 0 0 1px var(--ds-gray-alpha-600), 0 0 0 4px rgba(0, 0, 0, .16);
+
     --ds-shadow-border: 0 0 0 1px rgba(0, 0, 0, 0.08);
     --ds-shadow-small: 0px 2px 2px rgba(0, 0, 0, 0.04);
     --ds-shadow-border-small: var(--ds-shadow-border), var(--ds-shadow-small);
@@ -306,6 +308,8 @@ body {
     --geist-error-light: #ff3333;
     --geist-error: #ff0000;
     --geist-error-dark: #e60000;
+
+    --ds-input-ring: 0 0 0 1px var(--ds-gray-alpha-600), 0 0 0 4px rgba(255, 255, 255, .24);
 
     --shiki-color-text: hsla(0, 0%, 93%, 1);
     --shiki-color-background: transparent;
