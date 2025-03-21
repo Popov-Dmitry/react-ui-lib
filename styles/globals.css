@@ -325,3 +325,21 @@ body {
     --shiki-token-link: oklch(73.1% 0.2158 148.29);
     --shiki-token-highlighted: oklch(30.86% 0.1022 255.21);
 }
+
+a {
+    color: var(--geist-link-color);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.note-disabled button {
+    border: 1px solid var(--ds-gray-alpha-400) !important;
+    background: var(--ds-gray-100) !important;
+    color: var(--ds-gray-700) !important;
+    pointer-events: none;
+}
+.note-link a {
+    font-weight: 500;
+}

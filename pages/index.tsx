@@ -23,6 +23,7 @@ import { ErrorDemo } from "@/components/demo/error/error-demo";
 import { TextareaDemo } from "@/components/demo/textarea/textarea-demo";
 import { ToggleDemo } from "@/components/demo/toggle-demo/toggle-demo";
 import { StatusDotDemo } from "@/components/demo/status-dot/status-dot-demo";
+import { NoteDemo } from "@/components/demo/note/note-demo";
 
 interface Component {
   title: string;
@@ -125,6 +126,10 @@ const components: Component[] = [
   {
     title: "Status Dot",
     component: <StatusDotDemo />
+  },
+  {
+    title: "Note",
+    component: <NoteDemo />
   }
 ];
 
