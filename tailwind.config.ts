@@ -165,8 +165,7 @@ module.exports = {
         "trial-start": "var(--ds-trial-start)",
         "trial-end": "var(--ds-trial-end)",
         "turbo-start": "var(--ds-turbo-start)",
-        "turbo-end": "var(--ds-turbo-end)",
-        "menu-link": "var(--ds-menu-link)"
+        "turbo-end": "var(--ds-turbo-end)"
       },
       boxShadow: {
         "focus-ring": "var(--ds-focus-ring)",

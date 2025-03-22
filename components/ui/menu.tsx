@@ -243,7 +243,7 @@ export const MenuLink = ({ children, href }: {
 }) => {
   return (
     <li className="flex items-center cursor-pointer h-10 w-full px-2 rounded-md hover:bg-gray-alpha-100 active:bg-gray-alpha-100 font-sans">
-      <a className="text-menu-link" href={href}>{children}</a>
+      <a className="text-gray-1000" href={href}>{children}</a>
     </li>
   );
 };
