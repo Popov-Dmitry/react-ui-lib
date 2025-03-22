@@ -166,6 +166,7 @@ module.exports = {
         "trial-end": "var(--ds-trial-end)",
         "turbo-start": "var(--ds-turbo-start)",
         "turbo-end": "var(--ds-turbo-end)",
+        "menu-link": "var(--ds-menu-link)"
       },
       boxShadow: {
         "focus-ring": "var(--ds-focus-ring)",
@@ -177,6 +178,7 @@ module.exports = {
         "border-medium": "var(--ds-shadow-border-medium)",
         "large": "var(--ds-shadow-large)",
         "border-large": "var(--ds-shadow-border-large)",
+        "menu": "var(--ds-shadow-menu)"
       },
       animation: {
         "fade-in": "fadeIn 1s ease-out forwards",
