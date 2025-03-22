@@ -25,6 +25,7 @@ import { ToggleDemo } from "@/components/demo/toggle-demo/toggle-demo";
 import { StatusDotDemo } from "@/components/demo/status-dot/status-dot-demo";
 import { NoteDemo } from "@/components/demo/note/note-demo";
 import { MenuDemo } from "@/components/demo/menu/menu-demo";
+import { KeyboardInputDemo } from "@/components/demo/keyboard-input/keyboard-input-demo";
 
 interface Component {
   title: string;
@@ -135,6 +136,10 @@ const components: Component[] = [
   {
     title: "Menu",
     component: <MenuDemo />
+  },
+  {
+    title: "Keyboard Input",
+    component: <KeyboardInputDemo />
   }
 ];
 
