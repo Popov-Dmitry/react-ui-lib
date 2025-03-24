@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Error } from "@/components/ui/error";
 
 interface TextareaProps {
@@ -8,10 +8,20 @@ interface TextareaProps {
   error?: string;
   size?: "xSmall" | "small" | "mediumSmall" | "large";
   style?: React.CSSProperties;
-
+  value?: string;
+  onChange?: (value?: string) => void;
 }
 
-export const Textarea = ({ defaultValue, placeholder, disabled, error, size, style }: TextareaProps) => {
+export const Textarea = ({ defaultValue, placeholder, disabled, error, size, style, value, onChange }: TextareaProps) => {
+  const [_value, set_value] = useState(value);
+
+  const _onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    set_value(e.target.value);
+    if (onChange) {
+      onChange(e.target.value);
+    }
+  };
+
   return (
     <div className="w-full flex flex-col gap-2">
       <textarea
@@ -24,6 +34,8 @@ export const Textarea = ({ defaultValue, placeholder, disabled, error, size, sty
         autoCorrect="off"
         autoCapitalize="off"
         spellCheck="false"
+        value={_value}
+        onChange={_onChange}
       />
       {error && <Error size={size === "large" ? "large" : "small"}>{error}</Error>}
     </div>
