@@ -26,6 +26,7 @@ import { StatusDotDemo } from "@/components/demo/status-dot/status-dot-demo";
 import { NoteDemo } from "@/components/demo/note/note-demo";
 import { MenuDemo } from "@/components/demo/menu/menu-demo";
 import { KeyboardInputDemo } from "@/components/demo/keyboard-input/keyboard-input-demo";
+import { CalendarDemo } from "@/components/demo/calendar/calendar-demo";
 import { InputDemo } from "@/components/demo/input/input-demo";
 import { MaterialDemo } from "@/components/demo/material/material-demo";
 
@@ -142,6 +143,10 @@ const components: Component[] = [
   {
     title: "Keyboard Input",
     component: <KeyboardInputDemo />
+  },
+  {
+    title: "Calendar",
+    component: <CalendarDemo />
   },
   {
     title: "Input",
