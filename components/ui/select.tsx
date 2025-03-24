@@ -16,12 +16,18 @@ const sizes = [
   }
 ];
 
+const variants = {
+  default: "",
+  ghost: ""
+};
+
 export interface Option {
   value: string;
   label: string;
 }
 
 interface SelectProps {
+  variant?: keyof typeof variants;
   options?: Option[];
   label?: string;
   value?: string;
@@ -50,6 +56,7 @@ const ArrowBottom = () => (
 );
 
 export const Select = ({
+  variant = "default",
   options,
   label,
   value,
@@ -90,7 +97,7 @@ export const Select = ({
           disabled={disabled}
           value={value}
           onChange={onChange}
-          className={`font-sans appearance-none w-full border rounded-[5px] duration-200 outline-none ${sizes[prefix ? 1 : 0][size]} ${disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : "text-gray-1000 bg-background-100 cursor-pointer"} ${error ? "border-error ring-red-900-alpha-160 ring-opacity-100 ring-[3px]" : "border-gray-alpha-400 ring-gray-alpha-500 ring-opacity-100 focus:ring-[3px]"}`}
+          className={`font-sans appearance-none w-full border rounded-[5px] duration-200 outline-none ${sizes[prefix ? 1 : 0][size]} ${disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : variant === "default" ? "text-gray-1000 bg-background-100 cursor-pointer" : "bg-transparent text-accents-5"} ${error ? "border-error ring-red-900-alpha-160 ring-opacity-100 ring-[3px]" : `ring-gray-alpha-500 ring-opacity-100 focus:ring-[3px] ${variant === "default" ? "border-gray-alpha-400" : "border-transparent ring-none"}`}}`}
         >
           {placeholder && <option value="" disabled selected>{placeholder}</option>}
           {options && options.map((option) => (
