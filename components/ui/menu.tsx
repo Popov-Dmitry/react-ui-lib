@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, Ref, RefObject } from "react";
 import { Button, ButtonProps } from "@/components/ui/button";
+import { useClickOutside } from "@/hooks/use-click-outside";
 
 type TMenuPosition = "left-start" | "left-end" | "right-start" | "right-end" | "top-start" | "top-end" | "bottom-start" | "bottom-end";
 
@@ -9,21 +10,7 @@ export const MenuContainer = ({ children, position = "bottom-start" }: { childre
   const buttonRef = useRef<HTMLButtonElement>(null);
   const onClick = () => setOpen(!open);
 
-  useEffect(() => {
-    function handleClickOutside(event: Event) {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("touchstart", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("touchstart", handleClickOutside);
-    };
-  }, [containerRef]);
+  useClickOutside(containerRef, () => setOpen(false));
 
   return (
     <div className="relative inline-block" ref={containerRef}>
@@ -183,7 +170,10 @@ export const Menu = ({ children, width = 150, ...rest }: { children: React.React
           className={`absolute z-50 m-0 p-2 shadow-menu bg-background-100 rounded-xl text-sm overflow-x-hidden grow-0`}
           style={{ width, ...position }}
         >
-          {children}
+          {React.Children.toArray(children).map((child) =>
+            // @ts-ignore
+            React.cloneElement(child as React.ReactElement, { onClose: rest?.onClick })
+          )}
         </ul>
       )}
     </>
@@ -216,7 +206,8 @@ export const MenuItem = ({
   type = "default",
   disabled = false,
   prefix,
-  suffix
+  suffix,
+  ...rest
 }: {
   children: React.ReactNode;
   onClick?: () => void;
@@ -225,10 +216,15 @@ export const MenuItem = ({
   prefix?: React.ReactNode;
   suffix?: React.ReactNode;
 }) => {
+  const _onClick = () => {
+    onClick && onClick();
+    "onClose" in rest && (rest.onClose as (() => void))();
+  };
+
   return (
     <li
       className={getMenuItemClasses(type, disabled)}
-      onClick={onClick}
+      onClick={_onClick}
     >
       {prefix}
       {children}
@@ -237,13 +233,19 @@ export const MenuItem = ({
   );
 };
 
-export const MenuLink = ({ children, href }: {
+export const MenuLink = ({ children, href, ...rest }: {
   children: React.ReactNode;
   href: string;
 }) => {
   return (
     <li className="flex items-center cursor-pointer h-10 w-full px-2 rounded-md hover:bg-gray-alpha-100 active:bg-gray-alpha-100 font-sans">
-      <a className="text-gray-1000" href={href}>{children}</a>
+      <a
+        className="text-gray-1000 h-full w-full flex items-center hover:no-underline"
+        href={href}
+        onClick={"onClose" in rest ? (rest.onClose as (() => void)) : undefined}
+      >
+        {children}
+      </a>
     </li>
   );
 };
