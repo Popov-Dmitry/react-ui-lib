@@ -174,13 +174,17 @@ module.exports = {
         "error-input-hover": "var(--ds-input-error-hover-ring)",
         "toggle": "var(--ds-toggle-ring)",
         "focus-calendar-date": "var(--ds-focus-calendar-date-ring)",
+        "border": "var(--ds-shadow-border)",
         "small": "var(--ds-shadow-small)",
         "border-small": "var(--ds-shadow-border-small)",
         "medium": "var(--ds-shadow-medium)",
         "border-medium": "var(--ds-shadow-border-medium)",
         "large": "var(--ds-shadow-large)",
         "border-large": "var(--ds-shadow-border-large)",
-        "menu": "var(--ds-shadow-menu)"
+        "tooltip": "var(--ds-shadow-tooltip)",
+        "menu": "var(--ds-shadow-menu)",
+        "modal": "var(--ds-shadow-modal)",
+        "fullscreen": "var(--ds-shadow-fullscreen)",
       },
       animation: {
         "fade-in": "fadeIn 1s ease-out forwards",
