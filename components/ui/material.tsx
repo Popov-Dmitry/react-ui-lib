@@ -14,11 +14,12 @@ const types = {
 interface MaterialProps {
   type: keyof typeof types;
   children: React.ReactNode;
+  className?: string;
 }
 
-export const Material = ({ type, children }: MaterialProps) => {
+export const Material = ({ type, children, className }: MaterialProps) => {
   return (
-    <div className={`bg-background-100 ${types[type]}`}>
+    <div className={`bg-background-100 ${types[type]}${className ? ` ${className}` : ""}`}>
       {children}
     </div>
   );
