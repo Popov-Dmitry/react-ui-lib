@@ -1,0 +1,80 @@
+import React, { useState } from "react";
+import { Error } from "@/components/ui/error";
+
+const sizes = {
+  xSmall: "h-6 text-xs rounded-md",
+  small: "h-8 text-sm rounded-md",
+  mediumSmall: "h-10 text-sm rounded-md",
+  medium: "h-10 text-sm rounded-md",
+  large: "h-12 text-base rounded-lg"
+};
+
+interface InputProps {
+  placeholder?: string;
+  size?: keyof typeof sizes;
+  prefix?: React.ReactNode | string;
+  suffix?: React.ReactNode | string;
+  prefixStyling?: boolean;
+  suffixStyling?: boolean;
+  disabled?: boolean;
+  error?: string;
+  label?: string;
+  value?: string;
+  onChange?: (value?: string) => void;
+}
+
+export const Input = ({
+  placeholder,
+  size = "medium",
+  prefix,
+  suffix,
+  prefixStyling = true,
+  suffixStyling = true,
+  disabled = false,
+  error,
+  label,
+  value,
+  onChange,
+  ...rest
+}: InputProps) => {
+  const [_value, set_value] = useState(value || "");
+
+  const _onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    set_value(e.target.value);
+    if (onChange) {
+      onChange(e.target.value);
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-2">
+      {label && (
+        <div className="capitalize text-[13px] text-gray-900">
+          {label}
+        </div>
+      )}
+      <div className={`flex items-center duration-150 font-sans ${error ? "shadow-error-input hover:shadow-error-input-hover" : "border border-gray-alpha-400 hover:border-gray-alpha-500 focus-within:border-transparent focus-within:shadow-focus-input"} ${sizes[size]} ${disabled ? "cursor-not-allowed bg-gray-100" : "bg-background-100"}`}>
+        {prefix && (
+          <div
+            className={`text-gray-700 fill-gray-700 h-full flex items-center justify-center ${prefixStyling ? "bg-background-200 border-r border-gray-alpha-400 px-3" : "pl-3"} ${size === "large" ? "rounded-l-lg" : "rounded-l-md"}`}>
+            {prefix}
+          </div>
+        )}
+        <input
+          className={`w-100% inline-flex appearance-none placeholder:text-gray-900 placeholder:opacity-70 outline-none ${(size === "xSmall" || size === "mediumSmall") ? "px-2" : "px-3"} ${disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : "bg-background-100 text-foreground"}`}
+          placeholder={placeholder}
+          disabled={disabled}
+          value={_value}
+          onChange={_onChange}
+          {...rest}
+        />
+        {suffix && (
+          <div className={`text-gray-700 fill-gray-700 h-full flex items-center justify-center ${suffixStyling ? "bg-background-200 border-l border-gray-alpha-400 px-3" : "pr-3"} ${size === "large" ? "rounded-r-lg" : "rounded-r-md"}`}>
+            {suffix}
+          </div>
+        )}
+      </div>
+      {error && <Error size={size === "large" ? "large" : "small"}>{error}</Error>}
+    </div>
+  );
+};
