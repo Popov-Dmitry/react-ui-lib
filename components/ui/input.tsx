@@ -61,7 +61,7 @@ export const Input = ({
           </div>
         )}
         <input
-          className={`w-100% inline-flex appearance-none placeholder:text-gray-900 placeholder:opacity-70 outline-none ${(size === "xSmall" || size === "mediumSmall") ? "px-2" : "px-3"} ${disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : "bg-background-100 text-foreground"}`}
+          className={`w-full inline-flex appearance-none placeholder:text-gray-900 placeholder:opacity-70 outline-none ${(size === "xSmall" || size === "mediumSmall") ? "px-2" : "px-3"} ${disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : "bg-background-100 text-foreground"}`}
           placeholder={placeholder}
           disabled={disabled}
           value={_value}
