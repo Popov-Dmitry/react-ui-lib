@@ -9,6 +9,7 @@
     --ds-gray-1000: hsla(0, 0%, 9%, 1);
     --ds-gray-alpha-100: rgba(0, 0, 0, 0.05);
     --ds-background-100: hsla(0, 0%, 100%, 1);
+    --ds-shadow-border: 0 0 0 1px rgba(0, 0, 0, 0.08);
     --ds-shadow-menu: var(--ds-shadow-border), 0px 1px 1px rgba(0, 0, 0, 0.02), 0px 4px 8px -4px rgba(0, 0, 0, 0.04), 0px 16px 24px -8px rgba(0, 0, 0, 0.06);
 }
 
