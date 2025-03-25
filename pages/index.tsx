@@ -30,6 +30,7 @@ import { CalendarDemo } from "@/components/demo/calendar/calendar-demo";
 import { InputDemo } from "@/components/demo/input/input-demo";
 import { MaterialDemo } from "@/components/demo/material/material-demo";
 import { DescriptionDemo } from "@/components/demo/description/description-demo";
+import { PaginationDemo } from "@/components/demo/pagination/pagination-demo";
 
 interface Component {
   title: string;
@@ -160,6 +161,10 @@ const components: Component[] = [
   {
     title: "Description",
     component: <DescriptionDemo />
+  },
+  {
+    title: "Pagination",
+    component: <PaginationDemo />
   }
 ];
 
