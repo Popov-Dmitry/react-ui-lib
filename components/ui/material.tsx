@@ -15,11 +15,12 @@ interface MaterialProps {
   type: keyof typeof types;
   children: React.ReactNode;
   className?: string;
+  ref?: React.Ref<HTMLDivElement>;
 }
 
-export const Material = ({ type, children, className }: MaterialProps) => {
+export const Material = ({ type, children, className, ref }: MaterialProps) => {
   return (
-    <div className={`bg-background-100 ${types[type]}${className ? ` ${className}` : ""}`}>
+    <div className={`bg-background-100 ${types[type]}${className ? ` ${className}` : ""}`} ref={ref}>
       {children}
     </div>
   );
