@@ -29,6 +29,7 @@ import { KeyboardInputDemo } from "@/components/demo/keyboard-input/keyboard-inp
 import { CalendarDemo } from "@/components/demo/calendar/calendar-demo";
 import { InputDemo } from "@/components/demo/input/input-demo";
 import { MaterialDemo } from "@/components/demo/material/material-demo";
+import { DescriptionDemo } from "@/components/demo/description/description-demo";
 
 interface Component {
   title: string;
@@ -155,6 +156,10 @@ const components: Component[] = [
   {
     title: "Material",
     component: <MaterialDemo />
+  },
+  {
+    title: "Description",
+    component: <DescriptionDemo />
   }
 ];
 
