@@ -9,3 +9,11 @@
 .dark {
     --ds-red-900: oklch(69.96% 0.2136 22.03);
 }
+
+a {
+    color: var(--geist-link-color);
+}
+
+a:hover {
+    text-decoration: underline;
+}
