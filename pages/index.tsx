@@ -195,7 +195,7 @@ export default function Home() {
     <div className="bg-white dark:bg-black">
       {currentComponent.component}
       <div className="absolute top-4 left-4">
-        {components.map((item) => (
+        {components.sort((a, b) => a.title.localeCompare(b.title)).map((item) => (
           <div key={item.title} className="flex gap-1">
             <input
               type="radio"
