@@ -160,6 +160,7 @@
     --ds-turbo-start: #ff1e56;
     --ds-turbo-end: #0096ff;
     --ds-menu-link: #ff0000;
+    --ds-progress-color: var(--ds-gray-1000);
 
     --ds-focus-color: var(--ds-blue-700);
     --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
@@ -350,4 +351,11 @@ a:hover {
 }
 .note-link a {
     font-weight: 500;
+}
+
+progress::-webkit-progress-value {
+    background-color: var(--ds-progress-color);
+}
+progress::-moz-progress-bar {
+    background-color: var(--ds-progress-color);
 }

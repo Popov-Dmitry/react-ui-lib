@@ -32,6 +32,7 @@ import { MaterialDemo } from "@/components/demo/material/material-demo";
 import { DescriptionDemo } from "@/components/demo/description/description-demo";
 import { PaginationDemo } from "@/components/demo/pagination/pagination-demo";
 import { LoadingDotsDemo } from "@/components/demo/loading-dots/loading-dots-demo";
+import { ProgressDemo } from "@/components/demo/progress/progress-demo";
 
 interface Component {
   title: string;
@@ -166,11 +167,14 @@ const components: Component[] = [
   {
     title: "Pagination",
     component: <PaginationDemo />
-  }
-  ,
+  },
   {
     title: "Loading Dots",
     component: <LoadingDotsDemo />
+  },
+  {
+    title: "Progress",
+    component: <ProgressDemo />
   }
 ];
 
