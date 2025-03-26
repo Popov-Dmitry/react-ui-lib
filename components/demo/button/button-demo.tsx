@@ -1,5 +1,6 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 
 const ArrowUp = () => (
   <svg
@@ -141,6 +142,14 @@ export const ButtonDemo = () => {
           <Button disabled size="large">
             Upload
           </Button>
+        </div>
+      </div>
+      <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Link</div>
+        <div className="flex justify-between items-center gap-2">
+          <ButtonLink className="w-fit" href="#">
+            Sign Up
+          </ButtonLink>
         </div>
       </div>
     </div>
