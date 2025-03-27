@@ -1,24 +1,28 @@
-import React, { useState, useRef, useEffect, Ref, RefObject } from "react";
+import React, { useState, useRef, useEffect, Ref, RefObject, createContext, useContext } from "react";
 import { Button, ButtonProps } from "@/components/ui/button";
 import { useClickOutside } from "@/hooks/use-click-outside";
 
-type TMenuPosition = "left-start" | "left-end" | "right-start" | "right-end" | "top-start" | "top-end" | "bottom-start" | "bottom-end";
+const MenuContext = createContext<{ open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>> } | null>(null);
+
+export type TMenuPosition = "left-start" | "left-end" | "right-start" | "right-end" | "top-start" | "top-end" | "bottom-start" | "bottom-end";
 
 export const MenuContainer = ({ children, position = "bottom-start" }: { children: React.ReactNode, position?: TMenuPosition }) => {
   const [open, setOpen] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const onClick = () => setOpen(!open);
+  const onMenuButtonClick = () => setOpen(!open);
 
   useClickOutside(containerRef, () => setOpen(false));
 
   return (
+    <MenuContext.Provider value={{ open, setOpen }}>
     <div className="relative inline-block" ref={containerRef}>
       {React.Children.toArray(children).map((child) =>
         // @ts-ignore
-        React.cloneElement(child as React.ReactElement, { open, onClick, buttonRef, position })
+        React.cloneElement(child as React.ReactElement, { open, onMenuButtonClick, buttonRef, position })
       )}
     </div>
+    </MenuContext.Provider>
   );
 };
 
@@ -26,7 +30,7 @@ export const MenuButton = ({ ...rest }: ButtonProps) => {
   return (
     <Button
       ref={"buttonRef" in rest ? (rest.buttonRef as Ref<HTMLButtonElement>) : undefined}
-      onClick={"onClick" in rest ? (rest.onClick as (() => void)) : undefined}
+      onClick={"onMenuButtonClick" in rest ? (rest.onMenuButtonClick as (() => void)) : undefined}
       {...rest}
     >
       {rest.children}
@@ -170,10 +174,7 @@ export const Menu = ({ children, width = 150, ...rest }: { children: React.React
           className={`absolute z-50 m-0 p-2 shadow-menu bg-background-100 rounded-xl text-sm overflow-x-hidden grow-0`}
           style={{ width, ...position }}
         >
-          {React.Children.toArray(children).map((child) =>
-            // @ts-ignore
-            React.cloneElement(child as React.ReactElement, { onClose: rest?.onClick })
-          )}
+          {children}
         </ul>
       )}
     </>
@@ -207,7 +208,7 @@ export const MenuItem = ({
   disabled = false,
   prefix,
   suffix,
-  ...rest
+  className
 }: {
   children: React.ReactNode;
   onClick?: () => void;
@@ -215,15 +216,17 @@ export const MenuItem = ({
   disabled?: boolean;
   prefix?: React.ReactNode;
   suffix?: React.ReactNode;
+  className?: string;
 }) => {
+  const context = useContext(MenuContext);
   const _onClick = () => {
     onClick && onClick();
-    "onClose" in rest && (rest.onClose as (() => void))();
+    context?.setOpen(false);
   };
 
   return (
     <li
-      className={getMenuItemClasses(type, disabled)}
+      className={`${getMenuItemClasses(type, disabled)}${className ? ` ${className}` : ""}`}
       onClick={_onClick}
     >
       {prefix}
@@ -233,16 +236,18 @@ export const MenuItem = ({
   );
 };
 
-export const MenuLink = ({ children, href, ...rest }: {
+export const MenuLink = ({ children, href }: {
   children: React.ReactNode;
   href: string;
 }) => {
+  const context = useContext(MenuContext);
+
   return (
     <li className="flex items-center cursor-pointer h-10 w-full px-2 rounded-md hover:bg-gray-alpha-100 active:bg-gray-alpha-100 font-sans">
       <a
         className="text-gray-1000 h-full w-full flex items-center hover:no-underline"
         href={href}
-        onClick={"onClose" in rest ? (rest.onClose as (() => void)) : undefined}
+        onClick={() => context?.setOpen(false)}
       >
         {children}
       </a>

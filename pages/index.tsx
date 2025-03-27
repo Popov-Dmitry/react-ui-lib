@@ -35,6 +35,7 @@ import { LoadingDotsDemo } from "@/components/demo/loading-dots/loading-dots-dem
 import { ProgressDemo } from "@/components/demo/progress/progress-demo";
 import { StackDemo } from "@/components/demo/stack/stack-demo";
 import { EmptyStateDemo } from "@/components/demo/empty-state/empty-state-demo";
+import { SplitButtonDemo } from "@/components/demo/split-button/split-button-demo";
 
 interface Component {
   title: string;
@@ -185,6 +186,10 @@ const components: Component[] = [
   {
     title: "Empty State",
     component: <EmptyStateDemo />
+  },
+  {
+    title: "Split Button",
+    component: <SplitButtonDemo />
   }
 ];
 
