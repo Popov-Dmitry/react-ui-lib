@@ -33,6 +33,7 @@ import { DescriptionDemo } from "@/components/demo/description/description-demo"
 import { PaginationDemo } from "@/components/demo/pagination/pagination-demo";
 import { LoadingDotsDemo } from "@/components/demo/loading-dots/loading-dots-demo";
 import { ProgressDemo } from "@/components/demo/progress/progress-demo";
+import { StackDemo } from "@/components/demo/stack/stack-demo";
 
 interface Component {
   title: string;
@@ -175,6 +176,10 @@ const components: Component[] = [
   {
     title: "Progress",
     component: <ProgressDemo />
+  },
+  {
+    title: "Stack",
+    component: <StackDemo />
   }
 ];
 
