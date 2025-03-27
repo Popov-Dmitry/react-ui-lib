@@ -34,6 +34,7 @@ import { PaginationDemo } from "@/components/demo/pagination/pagination-demo";
 import { LoadingDotsDemo } from "@/components/demo/loading-dots/loading-dots-demo";
 import { ProgressDemo } from "@/components/demo/progress/progress-demo";
 import { StackDemo } from "@/components/demo/stack/stack-demo";
+import { EmptyStateDemo } from "@/components/demo/empty-state/empty-state-demo";
 
 interface Component {
   title: string;
@@ -180,6 +181,10 @@ const components: Component[] = [
   {
     title: "Stack",
     component: <StackDemo />
+  },
+  {
+    title: "Empty State",
+    component: <EmptyStateDemo />
   }
 ];
 
