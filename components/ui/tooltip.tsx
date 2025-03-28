@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { Tooltip as ReactTooltip } from 'react-tooltip';
+import { PlacesType, Tooltip as ReactTooltip } from "react-tooltip";
 
 const types = {
   success: "!bg-success !text-white",
@@ -18,6 +18,7 @@ interface TooltipProps {
   type?: keyof typeof types;
   tip?: boolean;
   center?: boolean;
+  className?: string;
 }
 
 export const Tooltip = ({
@@ -28,7 +29,8 @@ export const Tooltip = ({
   boxAlign = "center",
   type = "default",
   tip = true,
-  center = true
+  center = true,
+  className
 }: TooltipProps) => {
   const id = useMemo(() => {
     const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -37,11 +39,10 @@ export const Tooltip = ({
 
   return (
     <div>
-      <div id={id} className="font-sans">{children}</div>
+      <div id={id} className={`font-sans${className ? ` ${className}` : ""}`}>{children}</div>
       <ReactTooltip
         anchorSelect={`#${id}`}
-        //@ts-ignore
-        place={`${position}${{ left: "-start", right: "-end", center: "" }[boxAlign]}`}
+        place={`${position}${{ left: "-start", right: "-end", center: "" }[boxAlign]}` as PlacesType}
         delayShow={delay ? 500 : 0}
         opacity={1}
         noArrow={!tip}
