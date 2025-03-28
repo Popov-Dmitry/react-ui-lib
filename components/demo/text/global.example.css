@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --ds-blue-900: oklch(53.18% 0.2399 256.9900584162342);
+    --ds-gray-1000: hsla(0, 0%, 9%, 1);
+}
+
+.dark {
+    --ds-blue-900: oklch(71.7% 0.1648 250.79360374054167);
+    --ds-gray-1000: hsla(0, 0%, 93%, 1);
+}

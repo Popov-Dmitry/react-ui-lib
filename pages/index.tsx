@@ -37,6 +37,7 @@ import { StackDemo } from "@/components/demo/stack/stack-demo";
 import { EmptyStateDemo } from "@/components/demo/empty-state/empty-state-demo";
 import { SplitButtonDemo } from "@/components/demo/split-button/split-button-demo";
 import { ProjectBannerDemo } from "@/components/demo/project-banner/project-banner-demo";
+import { TextDemo } from "@/components/demo/text/text-demo";
 
 interface Component {
   title: string;
@@ -195,6 +196,10 @@ const components: Component[] = [
   {
     title: "Project Banner",
     component: <ProjectBannerDemo />
+  },
+  {
+    title: "Text",
+    component: <TextDemo />
   }
 ];
 
