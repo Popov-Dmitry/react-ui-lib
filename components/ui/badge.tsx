@@ -1,4 +1,5 @@
 import React from "react";
+import Link from 'next/link';
 
 const variants = {
   gray: "bg-gray-700 text-white fill-white",
@@ -19,7 +20,8 @@ const variants = {
   "teal-subtle": "bg-teal-300 text-teal-900 fill-teal-900",
   inverted: "bg-gray-1000 text-gray-100 fill-gray-100",
   trial: "bg-gradient-to-br from-trial-start to-trial-end text-white fill-white",
-  turbo: "bg-gradient-to-br from-turbo-start to-turbo-end text-white fill-white"
+  turbo: "bg-gradient-to-br from-turbo-start to-turbo-end text-white fill-white",
+  pill: "bg-background text-foreground fill-foreground border border-gray-alpha-400",
 };
 
 const sizes = {
@@ -34,13 +36,14 @@ interface BadgeProps {
   size?: keyof typeof sizes;
   capitalize?: boolean;
   icon?: React.ReactNode;
+  as?: typeof Link;
+  href?: string;
 }
 
-export const Badge = ({ children, variant = "gray", size = "md", capitalize = true, icon }: BadgeProps) => {
-  return (
-    <div className={`inline-flex justify-center items-center shrink-0 rounded-[9999px] font-sans font-medium whitespace-nowrap tabular-nums ${variants[variant]} ${sizes[size]}${capitalize ? " capitalize" : ""}`}>
-      <style>
-        {`
+const Content = ({ icon, size, children }: BadgeProps) => (
+  <>
+    <style>
+      {`
           .smIconContainer svg {
               width: 11px;
               height: 11px;
@@ -54,9 +57,27 @@ export const Badge = ({ children, variant = "gray", size = "md", capitalize = tr
               height: 16px;
           }
         `}
-      </style>
-      {icon && <span className={`${size}IconContainer`}>{icon}</span>}
-      {children}
+    </style>
+    {icon && <span className={`${size}IconContainer`}>{icon}</span>}
+    {children}
+  </>
+);
+
+export const Badge = ({ children, variant = "gray", size = "md", capitalize = true, icon, as, href }: BadgeProps) => {
+  if (as === Link && href) {
+    return (
+      <Link
+        className={`!no-underline inline-flex justify-center items-center shrink-0 rounded-[9999px] font-sans font-medium whitespace-nowrap tabular-nums ${variants[variant]} ${sizes[size]}${capitalize ? " capitalize" : ""}`}
+        href={href}
+      >
+        <Content icon={icon} size={size} children={children} />
+      </Link>
+    );
+  }
+
+  return (
+    <div className={`inline-flex justify-center items-center shrink-0 rounded-[9999px] font-sans font-medium whitespace-nowrap tabular-nums ${variants[variant]} ${sizes[size]}${capitalize ? " capitalize" : ""}`}>
+      <Content icon={icon} size={size} children={children} />
     </div>
   );
 };
