@@ -48,6 +48,7 @@ interface TextProps {
   truncate?: boolean | number;
   align?: Property.TextAlign;
   monospace?: boolean;
+  className?: string;
 }
 
 export const Text = ({
@@ -58,7 +59,8 @@ export const Text = ({
   children,
   truncate,
   align,
-  monospace = false
+  monospace = false,
+  className
 }: TextProps) => {
   let _size = useResponsive(size) || 16;
   const _variant = useResponsive(variant) || "";
@@ -83,7 +85,8 @@ export const Text = ({
         !_variant && _size >= 12 && _size < 14 && "leading-4",
         !_variant && _size >= 10 && _size < 12 && "leading-3",
         !!_variant && variants[_variant],
-        typeof truncate === "boolean" && "truncate"
+        typeof truncate === "boolean" && "truncate",
+        className
       )}
       style={{
         color: `var(--ds-${color})`,
