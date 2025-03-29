@@ -2,11 +2,25 @@ import React, { useState, useRef, useEffect, Ref, RefObject, createContext, useC
 import { Button, ButtonProps } from "@/components/ui/button";
 import { useClickOutside } from "@/hooks/use-click-outside";
 
-const MenuContext = createContext<{ open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>> } | null>(null);
+const MenuContext = createContext<{
+  open: boolean;
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>
+} | null>(null);
 
-export type TMenuPosition = "left-start" | "left-end" | "right-start" | "right-end" | "top-start" | "top-end" | "bottom-start" | "bottom-end";
+export type TMenuPosition =
+  "left-start"
+  | "left-end"
+  | "right-start"
+  | "right-end"
+  | "top-start"
+  | "top-end"
+  | "bottom-start"
+  | "bottom-end";
 
-export const MenuContainer = ({ children, position = "bottom-start" }: { children: React.ReactNode, position?: TMenuPosition }) => {
+export const MenuContainer = ({ children, position = "bottom-start" }: {
+  children: React.ReactNode,
+  position?: TMenuPosition
+}) => {
   const [open, setOpen] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -16,12 +30,12 @@ export const MenuContainer = ({ children, position = "bottom-start" }: { childre
 
   return (
     <MenuContext.Provider value={{ open, setOpen }}>
-    <div className="relative inline-block" ref={containerRef}>
-      {React.Children.toArray(children).map((child) =>
-        // @ts-ignore
-        React.cloneElement(child as React.ReactElement, { open, onMenuButtonClick, buttonRef, position })
-      )}
-    </div>
+      <div className="relative inline-block" ref={containerRef}>
+        {React.Children.toArray(children).map((child) =>
+          // @ts-ignore
+          React.cloneElement(child as React.ReactElement, { open, onMenuButtonClick, buttonRef, position })
+        )}
+      </div>
     </MenuContext.Provider>
   );
 };
@@ -67,15 +81,15 @@ export const Menu = ({ children, width = 150, ...rest }: { children: React.React
             }
             if (align === "start") {
               if (buttonRect.left + menuWidth <= viewportWidth) {
-                _position = { ..._position, left: 0 }
+                _position = { ..._position, left: 0 };
               } else {
-                _position = { ..._position, right: 0 }
+                _position = { ..._position, right: 0 };
               }
             } else {
               if (buttonRect.right - menuWidth >= 0) {
-                _position = { ..._position, right: 0 }
+                _position = { ..._position, right: 0 };
               } else {
-                _position = { ..._position, left: 0 }
+                _position = { ..._position, left: 0 };
               }
             }
             break;
@@ -89,23 +103,23 @@ export const Menu = ({ children, width = 150, ...rest }: { children: React.React
             }
             if (align === "start") {
               if (buttonRect.left + menuWidth <= viewportWidth) {
-                _position = { ..._position, left: 0 }
+                _position = { ..._position, left: 0 };
               } else {
-                _position = { ..._position, right: 0 }
+                _position = { ..._position, right: 0 };
               }
             } else {
               if (buttonRect.right - menuWidth >= 0) {
-                _position = { ..._position, right: 0 }
+                _position = { ..._position, right: 0 };
               } else {
-                _position = { ..._position, left: 0 }
+                _position = { ..._position, left: 0 };
               }
             }
             break;
           case "left":
             if (buttonRect.left - menuWidth >= 0) {
-              _position = { right: buttonRect.width + 8 }
+              _position = { right: buttonRect.width + 8 };
             } else {
-              _position = { left: buttonRect.width + 8 }
+              _position = { left: buttonRect.width + 8 };
             }
             if (align === "start") {
               if (buttonRect.bottom + menuHeight <= viewportHeight) {
@@ -127,9 +141,9 @@ export const Menu = ({ children, width = 150, ...rest }: { children: React.React
             break;
           case "right":
             if (buttonRect.right + menuWidth <= viewportWidth) {
-              _position = { left: buttonRect.width + 8 }
+              _position = { left: buttonRect.width + 8 };
             } else {
-              _position = { right: buttonRect.width + 8 }
+              _position = { right: buttonRect.width + 8 };
             }
             if (align === "start") {
               if (buttonRect.bottom + menuHeight <= viewportHeight) {
@@ -167,17 +181,13 @@ export const Menu = ({ children, width = 150, ...rest }: { children: React.React
   }, [open]);
 
   return (
-    <>
-      {open && (
-        <ul
-          ref={menuRef}
-          className={`absolute z-50 m-0 p-2 shadow-menu bg-background-100 rounded-xl text-sm overflow-x-hidden grow-0`}
-          style={{ width, ...position }}
-        >
-          {children}
-        </ul>
-      )}
-    </>
+    <ul
+      ref={menuRef}
+      className={`absolute z-50 m-0 p-2 shadow-menu bg-background-100 rounded-xl text-sm overflow-x-hidden grow-0 transition-opacity ${open ? "opacity-100" : "opacity-0 pointer-events-none duration-200"}`}
+      style={{ width, ...position }}
+    >
+      {children}
+    </ul>
   );
 };
 
