@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Error } from "@/components/ui/error";
 
 const sizes = {
@@ -14,13 +14,15 @@ interface InputProps {
   size?: keyof typeof sizes;
   prefix?: React.ReactNode | string;
   suffix?: React.ReactNode | string;
-  prefixStyling?: boolean;
-  suffixStyling?: boolean;
+  prefixStyling?: boolean | string;
+  suffixStyling?: boolean | string;
   disabled?: boolean;
-  error?: string;
+  error?: string | boolean;
   label?: string;
   value?: string;
-  onChange?: (value?: string) => void;
+  onChange?: (value: string) => void;
+  onFocus?: () => void;
+  onBlur?: () => void;
 }
 
 export const Input = ({
@@ -35,9 +37,12 @@ export const Input = ({
   label,
   value,
   onChange,
+  onFocus,
+  onBlur,
   ...rest
 }: InputProps) => {
   const [_value, set_value] = useState(value || "");
+  const ref = useRef<HTMLInputElement>(null);
 
   const _onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     set_value(e.target.value);
@@ -46,8 +51,14 @@ export const Input = ({
     }
   };
 
+  useEffect(() => {
+    if (value !== undefined) {
+      set_value(value);
+    }
+  }, [value]);
+
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2" onClick={() => ref.current?.focus()}>
       {label && (
         <div className="capitalize text-[13px] text-gray-900">
           {label}
@@ -56,7 +67,7 @@ export const Input = ({
       <div className={`flex items-center duration-150 font-sans ${error ? "shadow-error-input hover:shadow-error-input-hover" : "border border-gray-alpha-400 hover:border-gray-alpha-500 focus-within:border-transparent focus-within:shadow-focus-input"} ${sizes[size]} ${disabled ? "cursor-not-allowed bg-gray-100" : "bg-background-100"}`}>
         {prefix && (
           <div
-            className={`text-gray-700 fill-gray-700 h-full flex items-center justify-center ${prefixStyling ? "bg-background-200 border-r border-gray-alpha-400 px-3" : "pl-3"} ${size === "large" ? "rounded-l-lg" : "rounded-l-md"}`}>
+            className={`text-gray-700 fill-gray-700 h-full flex items-center justify-center ${prefixStyling === true ? "bg-background-200 border-r border-gray-alpha-400 px-3" : `pl-3${!prefixStyling ? "" : ` ${prefixStyling}`}`} ${size === "large" ? "rounded-l-lg" : "rounded-l-md"}`}>
             {prefix}
           </div>
         )}
@@ -66,15 +77,18 @@ export const Input = ({
           disabled={disabled}
           value={_value}
           onChange={_onChange}
+          onFocus={onFocus}
+          onBlur={onBlur}
+          ref={ref}
           {...rest}
         />
         {suffix && (
-          <div className={`text-gray-700 fill-gray-700 h-full flex items-center justify-center ${suffixStyling ? "bg-background-200 border-l border-gray-alpha-400 px-3" : "pr-3"} ${size === "large" ? "rounded-r-lg" : "rounded-r-md"}`}>
+          <div className={`text-gray-700 fill-gray-700 h-full flex items-center justify-center ${suffixStyling === true ? "bg-background-200 border-l border-gray-alpha-400 px-3" : `pr-3${!suffixStyling ? "" : ` ${suffixStyling}`}`} ${size === "large" ? "rounded-r-lg" : "rounded-r-md"}`}>
             {suffix}
           </div>
         )}
       </div>
-      {error && <Error size={size === "large" ? "large" : "small"}>{error}</Error>}
+      {typeof error === "string" && <Error size={size === "large" ? "large" : "small"}>{error}</Error>}
     </div>
   );
 };

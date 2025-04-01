@@ -16,11 +16,16 @@ interface MaterialProps {
   children: React.ReactNode;
   className?: string;
   ref?: React.Ref<HTMLDivElement>;
+  style?: React.CSSProperties;
 }
 
-export const Material = ({ type, children, className, ref }: MaterialProps) => {
+export const Material = ({ type, children, className, ref, style }: MaterialProps) => {
   return (
-    <div className={`bg-background-100 ${types[type]}${className ? ` ${className}` : ""}`} ref={ref}>
+    <div
+      className={`bg-background-100 ${types[type]}${className ? ` ${className}` : ""}`}
+      ref={ref}
+      style={style}
+    >
       {children}
     </div>
   );

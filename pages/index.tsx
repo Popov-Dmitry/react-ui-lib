@@ -39,6 +39,7 @@ import { SplitButtonDemo } from "@/components/demo/split-button/split-button-dem
 import { ProjectBannerDemo } from "@/components/demo/project-banner/project-banner-demo";
 import { TextDemo } from "@/components/demo/text/text-demo";
 import { CollapseDemo } from "@/components/demo/collapse/collapse-demo";
+import { ComboboxDemo } from "@/components/demo/combobox/combobox-demo";
 
 interface Component {
   title: string;
@@ -205,6 +206,10 @@ const components: Component[] = [
   {
     title: "Collapse",
     component: <CollapseDemo />
+  },
+  {
+    title: "Combobox",
+    component: <ComboboxDemo />
   }
 ];
 
