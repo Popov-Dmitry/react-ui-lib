@@ -42,8 +42,8 @@ const CheckIcon = () => (
   </svg>
 );
 
-const CloseIcon = () => (
-  <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">
+const CloseIcon = ({ className }: { className?: string }) => (
+  <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16" className={className}>
     <path
       fillRule="evenodd"
       clipRule="evenodd"
@@ -139,6 +139,12 @@ export const Combobox = ({
 
 const ComboboxInput = () => {
   const context = useContext(ComboboxContext);
+  const [_errored, set_errored] = useState<boolean>(context?.errored || false);
+
+  const onFocus = () => {
+    context?.setIsOpen(true);
+    set_errored(false);
+  };
 
   const onBlur = () => {
     context?.setIsOpen(false);
@@ -146,12 +152,24 @@ const ComboboxInput = () => {
     if (currentOption) {
       context?.onChangeInputValue(currentOption.label);
     }
+    set_errored(context?.errored || false);
   };
 
   const onCloseClick = () => {
     context?.onChangeInputValue("");
     context?.onChangeValue("");
-  }
+  };
+
+  useEffect(() => {
+    const currentOption = context?.options.find((option) => option.value === context.value);
+    if (currentOption) {
+      context?.onChangeInputValue(currentOption.label);
+    }
+  }, [context?.options]);
+
+  useEffect(() => {
+    set_errored(context?.errored || false);
+  }, [context?.errored]);
 
   return (
     <Input
@@ -164,19 +182,20 @@ const ComboboxInput = () => {
           className="fill-gray-700 -mr-3"
           onClick={onCloseClick}
         >
-          <CloseIcon />
+          <CloseIcon className={clsx(context?.errored && "fill-red-900")} />
         </Button>
       ) : <ArrowBottomIcon className={clsx("duration-200", context?.isOpen && "rotate-180")} />}
       suffixStyling={context?.disabled ? "cursor-not-allowed" : "cursor-pointer"}
       placeholder={context?.placeholder}
-      onFocus={() => context?.setIsOpen(true)}
+      onFocus={onFocus}
       onBlur={onBlur}
       value={context?.inputValue}
       onChange={context?.onChangeInputValue}
       disabled={context?.disabled}
-      error={context?.errored}
+      error={_errored}
       size={context?.size}
       ref={context?.inputRef}
+      className={clsx(context?.errored && "text-red-900")}
     />
   );
 };

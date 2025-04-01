@@ -24,6 +24,7 @@ interface InputProps {
   onFocus?: () => void;
   onBlur?: () => void;
   ref?: React.RefObject<HTMLInputElement | null>;
+  className?: string;
 }
 
 export const Input = ({
@@ -41,6 +42,7 @@ export const Input = ({
   onFocus,
   onBlur,
   ref,
+  className,
   ...rest
 }: InputProps) => {
   const [_value, set_value] = useState(value || "");
@@ -74,7 +76,7 @@ export const Input = ({
           </div>
         )}
         <input
-          className={`w-full inline-flex appearance-none placeholder:text-gray-900 placeholder:opacity-70 outline-none ${(size === "xSmall" || size === "mediumSmall") ? "px-2" : "px-3"} ${disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : "bg-background-100 text-foreground"}`}
+          className={`w-full inline-flex appearance-none placeholder:text-gray-900 placeholder:opacity-70 outline-none ${(size === "xSmall" || size === "mediumSmall") ? "px-2" : "px-3"} ${disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : "bg-background-100 text-foreground"}${className ? ` ${className}` : ""}`}
           placeholder={placeholder}
           disabled={disabled}
           value={_value}
