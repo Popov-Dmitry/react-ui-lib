@@ -26,7 +26,7 @@ module.exports = {
       boxShadow: {
         "focus-ring": "var(--ds-focus-ring)",
         "border-small": "var(--ds-shadow-border-small)",
-      },
+      }
     }
   },
   plugins: []

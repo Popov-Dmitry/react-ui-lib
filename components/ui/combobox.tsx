@@ -36,14 +36,31 @@ const ArrowBottomIcon = ({ className }: { className?: string }) => (
 );
 
 const CheckIcon = () => (
-  <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M4 12.6111L8.92308 17.5L20 6.5" stroke="#000000" strokeWidth="2" strokeLinecap="round"
-          strokeLinejoin="round" />
+  <svg
+    width="16px"
+    height="16px"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="stroke-gray-1000"
+  >
+    <path
+      d="M4 12.6111L8.92308 17.5L20 6.5"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
 const CloseIcon = ({ className }: { className?: string }) => (
-  <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16" className={className}>
+  <svg
+    height="16"
+    strokeLinejoin="round"
+    viewBox="0 0 16 16"
+    width="16"
+    className={className}
+  >
     <path
       fillRule="evenodd"
       clipRule="evenodd"
@@ -85,15 +102,15 @@ interface ComboboxProps {
 }
 
 export const Combobox = ({
-                           placeholder = "Search...",
-                           value,
-                           onChange,
-                           disabled = false,
-                           errored = false,
-                           width,
-                           size = "medium",
-                           children
-                         }: ComboboxProps) => {
+  placeholder = "Search...",
+  value,
+  onChange,
+  disabled = false,
+  errored = false,
+  width,
+  size = "medium",
+  children
+}: ComboboxProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>("");
   const [_value, set_value] = useState<string>(value || "");
