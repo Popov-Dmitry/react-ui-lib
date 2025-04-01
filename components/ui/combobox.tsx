@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import clsx from "clsx";
 import { Material } from "@/components/ui/material";
@@ -69,7 +69,8 @@ const ComboboxContext = createContext<{
   errored?: boolean;
   size?: "small" | "medium" | "large";
   options: Option[];
-  setOptions: React.Dispatch<React.SetStateAction<Option[]>>
+  setOptions: React.Dispatch<React.SetStateAction<Option[]>>;
+  inputRef?: React.RefObject<HTMLInputElement | null>;
 } | null>(null);
 
 interface ComboboxProps {
@@ -97,6 +98,7 @@ export const Combobox = ({
   const [inputValue, setInputValue] = useState<string>("");
   const [_value, set_value] = useState<string>(value || "");
   const [options, setOptions] = useState<Option[]>([]);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const onChangeInputValue = (value: string) => {
     setInputValue(value);
@@ -122,7 +124,8 @@ export const Combobox = ({
       value: _value,
       onChangeValue,
       options,
-      setOptions
+      setOptions,
+      inputRef
     }}>
       <div
         className="relative w-full inline-block text-sm font-sans"
@@ -155,7 +158,14 @@ const ComboboxInput = () => {
       prefix={<SearchIcon />}
       prefixStyling={false}
       suffix={context?.inputValue ? (
-        <Button variant="unstyled" svgOnly className="fill-gray-700 -mr-3" onClick={onCloseClick}><CloseIcon /></Button>
+        <Button
+          variant="unstyled"
+          svgOnly
+          className="fill-gray-700 -mr-3"
+          onClick={onCloseClick}
+        >
+          <CloseIcon />
+        </Button>
       ) : <ArrowBottomIcon className={clsx("duration-200", context?.isOpen && "rotate-180")} />}
       suffixStyling={context?.disabled ? "cursor-not-allowed" : "cursor-pointer"}
       placeholder={context?.placeholder}
@@ -166,6 +176,7 @@ const ComboboxInput = () => {
       disabled={context?.disabled}
       error={context?.errored}
       size={context?.size}
+      ref={context?.inputRef}
     />
   );
 };
@@ -176,6 +187,8 @@ const ComboboxList = ({ children, maxWidth, emptyMessage = "No results" }: {
   emptyMessage?: string
 }) => {
   const context = useContext(ComboboxContext);
+  const [position, setPosition] = useState<{ top?: number, bottom?: number }>();
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const filteredChildren = React.Children.toArray(children).filter((child) => {
     if (React.isValidElement<ComboboxOptionProps>(child)) {
@@ -199,15 +212,47 @@ const ComboboxList = ({ children, maxWidth, emptyMessage = "No results" }: {
     context?.setOptions(options);
   }, [children]);
 
+  useEffect(() => {
+    const getPosition = () => {
+      if (context?.isOpen && context.inputRef && context.inputRef.current && menuRef.current) {
+        const buttonRect = context.inputRef.current.getBoundingClientRect();
+        const menuHeight = menuRef.current.offsetHeight;
+        const viewportHeight = window.innerHeight;
+        let _position;
+
+        if (buttonRect.bottom + menuHeight <= viewportHeight) {
+          _position = { top: buttonRect.height + 28 };
+        } else if (buttonRect.top - menuHeight >= 0) {
+          _position = { bottom: buttonRect.height + 28 };
+        } else {
+          _position = { top: buttonRect.height + 28 };
+        }
+
+        setPosition(_position);
+      }
+    };
+
+    getPosition();
+
+    window.addEventListener("resize", getPosition);
+    window.addEventListener("scroll", getPosition);
+
+    return () => {
+      window.removeEventListener("resize", getPosition);
+      window.removeEventListener("scroll", getPosition);
+    };
+  }, [context?.isOpen]);
+
   return (
     <Material
+      ref={menuRef}
       type="menu"
       className={clsx(
-        "absolute mt-2 w-full z-50 left-1/2 -translate-x-1/2",
+        "absolute w-full z-50 left-1/2 -translate-x-1/2",
         context?.isOpen && "opacity-100",
         !context?.isOpen && "opacity-0 pointer-events-none duration-200"
       )}
-      style={{ maxWidth }}
+      style={{ maxWidth, ...position }}
     >
       <ul className="p-2">
         {filteredChildren.length > 0 ? filteredChildren : (

@@ -23,6 +23,7 @@ interface InputProps {
   onChange?: (value: string) => void;
   onFocus?: () => void;
   onBlur?: () => void;
+  ref?: React.RefObject<HTMLInputElement | null>;
 }
 
 export const Input = ({
@@ -39,10 +40,11 @@ export const Input = ({
   onChange,
   onFocus,
   onBlur,
+  ref,
   ...rest
 }: InputProps) => {
   const [_value, set_value] = useState(value || "");
-  const ref = useRef<HTMLInputElement>(null);
+  const _ref = ref ? ref : useRef<HTMLInputElement>(null);
 
   const _onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     set_value(e.target.value);
@@ -58,7 +60,7 @@ export const Input = ({
   }, [value]);
 
   return (
-    <div className="flex flex-col gap-2" onClick={() => ref.current?.focus()}>
+    <div className="flex flex-col gap-2" onClick={() => _ref.current?.focus()}>
       {label && (
         <div className="capitalize text-[13px] text-gray-900">
           {label}
@@ -79,7 +81,7 @@ export const Input = ({
           onChange={_onChange}
           onFocus={onFocus}
           onBlur={onBlur}
-          ref={ref}
+          ref={_ref}
           {...rest}
         />
         {suffix && (
