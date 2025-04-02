@@ -20,4 +20,7 @@
     --ds-gray-1000: hsla(0, 0%, 93%, 1);
     --ds-gray-alpha-100: rgba(255, 255, 255, 0.06);
     --ds-background-100: hsla(0, 0%, 4%, 1);
+
+    --ds-shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.145);
+    --ds-shadow-menu: var(--ds-shadow-border), 0px 1px 1px rgba(0, 0, 0, 0.02), 0px 4px 8px -4px rgba(0, 0, 0, 0.04), 0px 16px 24px -8px rgba(0, 0, 0, 0.06);
 }
