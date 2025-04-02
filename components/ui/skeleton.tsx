@@ -32,9 +32,9 @@ export const Skeleton = ({
         "block rounded-[5px]",
         !children && show && "bg-skeleton-gradient bg-[length:400%_100%]",
         children && show && !width && !height && "relative after:absolute after:top-0 after:bottom-0 after:left-0 after:right-0 after:rounded after:bg-skeleton-gradient after:bg-[length:400%_100%]",
-        pill && "rounded-[9999px]",
-        rounded && "rounded-[50%]",
-        squared && "rounded-none",
+        pill && "rounded-full after:rounded-full",
+        rounded && "rounded-[50%] after:rounded-[50%]",
+        squared && "rounded-none after:rounded-none",
         animated && !children && show && "animate-skeleton-loading",
         animated && children && show && "after:animate-skeleton-loading"
       ))}
