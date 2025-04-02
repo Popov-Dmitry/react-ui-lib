@@ -167,6 +167,9 @@ module.exports = {
         "turbo-start": "var(--ds-turbo-start)",
         "turbo-end": "var(--ds-turbo-end)"
       },
+      backgroundImage: {
+        "skeleton-gradient": "linear-gradient(270deg, var(--accents-1), var(--accents-2), var(--accents-2), var(--accents-1))"
+      },
       boxShadow: {
         "focus-ring": "var(--ds-focus-ring)",
         "focus-input": "var(--ds-input-ring)",
@@ -184,13 +187,14 @@ module.exports = {
         "tooltip": "var(--ds-shadow-tooltip)",
         "menu": "var(--ds-shadow-menu)",
         "modal": "var(--ds-shadow-modal)",
-        "fullscreen": "var(--ds-shadow-fullscreen)",
+        "fullscreen": "var(--ds-shadow-fullscreen)"
       },
       animation: {
         "fade-in": "fadeIn 1s ease-out forwards",
         "fade-out": "fadeOut 1s ease-out forwards",
         "fade-spin": "fadeSpin 1.2s linear infinite",
-        "loading": "loading 1.4s linear infinite"
+        "loading": "loading 1.4s linear infinite",
+        "skeleton-loading": "skeletonLoading 8s infinite ease-in-out"
       },
       keyframes: {
         fadeIn: {
@@ -207,19 +211,23 @@ module.exports = {
         },
         fadeSpin: {
           "0%": { opacity: "0.15" },
-          "100%": { opacity: "1" },
+          "100%": { opacity: "1" }
         },
         loading: {
           "0%": { opacity: "0.2" },
           "20%": { opacity: "1" },
           "100%": { opacity: "0.2" }
+        },
+        skeletonLoading: {
+          "0%": { backgroundPosition: "200% 0" },
+          "100%": { backgroundPosition: "-200% 0" }
         }
       }
     }
   },
   plugins: [
     //@ts-ignore
-    function ({ addUtilities }) {
+    function({ addUtilities }) {
       addUtilities({
         ".hide-scrollbar": {
           "-ms-overflow-style": "none",
@@ -227,8 +235,8 @@ module.exports = {
         },
         ".hide-scrollbar::-webkit-scrollbar": {
           display: "none"
-        },
+        }
       });
-    },
+    }
   ]
 };

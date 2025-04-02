@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --accents-1: #fafafa;
+    --accents-2: #eaeaea;
+}
+
+.dark {
+    --accents-2: #333333;
+    --accents-1: #111111;
+}
