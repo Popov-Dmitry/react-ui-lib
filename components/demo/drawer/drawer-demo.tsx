@@ -10,7 +10,7 @@ export const DrawerDemo = () => {
     <div className="min-h-[100vh] flex flex-col gap-5 items-center justify-center p-4">
       <div className="flex flex-col gap-2 w-1/2">
         <div className="font-bold text-xl dark:text-white">Default</div>
-        <Button onClick={(): void => setOpen1(true)}>Open</Button>
+        <Button onClick={(): void => setOpen1(true)} className="w-fit">Open</Button>
         <Drawer onDismiss={(): void => setOpen1(false)} show={open1}>
           <div className="flex flex-col gap-2 p-12 text-gray-1000 font-sans">
             <div className="text-center text-lg font-semibold">
@@ -21,8 +21,8 @@ export const DrawerDemo = () => {
         </Drawer>
       </div>
       <div className="flex flex-col gap-2 w-1/2">
-        <div className="font-bold text-xl dark:text-white">Default</div>
-        <Button onClick={(): void => setOpen2(true)}>Open</Button>
+        <div className="font-bold text-xl dark:text-white">Custom height</div>
+        <Button onClick={(): void => setOpen2(true)} className="w-fit">Open</Button>
         <Drawer height={200} onDismiss={(): void => setOpen2(false)} show={open2}>
           <div className="flex flex-col gap-2 p-12 text-gray-1000 font-sans">
             <div className="text-center text-lg font-semibold">
