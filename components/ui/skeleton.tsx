@@ -13,6 +13,7 @@ interface SkeletonProps {
   squared?: boolean;
   animated?: boolean;
   children?: React.ReactNode;
+  className?: string;
 }
 
 export const Skeleton = ({
@@ -24,7 +25,8 @@ export const Skeleton = ({
   rounded = false,
   squared = false,
   animated = true,
-  children
+  children,
+  className
 }: SkeletonProps) => {
   return (
     <span
@@ -36,7 +38,8 @@ export const Skeleton = ({
         rounded && "rounded-[50%] after:rounded-[50%]",
         squared && "rounded-none after:rounded-none",
         animated && !children && show && "animate-skeleton-loading",
-        animated && children && show && "after:animate-skeleton-loading"
+        animated && children && show && "after:animate-skeleton-loading",
+        className
       ))}
       style={{
         minHeight: height || 24,

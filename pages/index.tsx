@@ -42,6 +42,7 @@ import { CollapseDemo } from "@/components/demo/collapse/collapse-demo";
 import { ComboboxDemo } from "@/components/demo/combobox/combobox-demo";
 import { SkeletonDemo } from "@/components/demo/skeleton/skeleton-demo";
 import { ContextMenuDemo } from "@/components/demo/context-menu/context-menu-demo";
+import { AvatarDemo } from "@/components/demo/avatar/avatar-demo";
 
 interface Component {
   title: string;
@@ -220,6 +221,10 @@ const components: Component[] = [
   {
     title: "Context Menu",
     component: <ContextMenuDemo />
+  },
+  {
+    title: "Avatar",
+    component: <AvatarDemo />
   }
 ];
 
