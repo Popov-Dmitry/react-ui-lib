@@ -165,7 +165,8 @@ module.exports = {
         "trial-start": "var(--ds-trial-start)",
         "trial-end": "var(--ds-trial-end)",
         "turbo-start": "var(--ds-turbo-start)",
-        "turbo-end": "var(--ds-turbo-end)"
+        "turbo-end": "var(--ds-turbo-end)",
+        "overlay": "var(--ds-overlay)"
       },
       backgroundImage: {
         "skeleton-gradient": "linear-gradient(270deg, var(--accents-1), var(--accents-2), var(--accents-2), var(--accents-1))"

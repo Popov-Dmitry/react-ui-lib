@@ -43,6 +43,7 @@ import { ComboboxDemo } from "@/components/demo/combobox/combobox-demo";
 import { SkeletonDemo } from "@/components/demo/skeleton/skeleton-demo";
 import { ContextMenuDemo } from "@/components/demo/context-menu/context-menu-demo";
 import { AvatarDemo } from "@/components/demo/avatar/avatar-demo";
+import { DrawerDemo } from "@/components/demo/drawer/drawer-demo";
 
 interface Component {
   title: string;
@@ -225,6 +226,10 @@ const components: Component[] = [
   {
     title: "Avatar",
     component: <AvatarDemo />
+  },
+  {
+    title: "Drawer",
+    component: <DrawerDemo />
   }
 ];
 

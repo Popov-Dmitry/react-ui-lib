@@ -161,6 +161,7 @@
     --ds-turbo-end: #0096ff;
     --ds-menu-link: #ff0000;
     --ds-progress-color: var(--ds-gray-1000);
+    --ds-overlay: rgba(0, 0, 0, .4);
 
     --ds-focus-color: var(--ds-blue-700);
     --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
