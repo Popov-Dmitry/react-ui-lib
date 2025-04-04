@@ -46,6 +46,7 @@ import { AvatarDemo } from "@/components/demo/avatar/avatar-demo";
 import { DrawerDemo } from "@/components/demo/drawer/drawer-demo";
 import { RadioDemo } from "@/components/demo/radio/radio-demo";
 import { SwitchDemo } from "@/components/demo/switch/switch-demo";
+import { FeedbackDemo } from "@/components/demo/feedback/feedback-demo";
 
 interface Component {
   title: string;
@@ -240,6 +241,10 @@ const components: Component[] = [
   {
     title: "Switch",
     component: <SwitchDemo />
+  },
+  {
+    title: "Feedback",
+    component: <FeedbackDemo />
   }
 ];
 
