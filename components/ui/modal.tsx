@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { Button, ButtonProps } from "@/components/ui/button";
 import clsx from "clsx";
 import { Drawer } from "@/components/ui/drawer";
@@ -34,6 +34,22 @@ const ModalModal = ({ active, onClickOutside, children, sticky, initialFocusRef 
     }
   }, [active, initialFocusRef?.current]);
 
+  useEffect(() => {
+    if (!active) {
+      return;
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClickOutside();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [active, onClickOutside]);
+
   const childrenArray = React.Children.toArray(children);
 
   const footer = childrenArray.find(
@@ -55,7 +71,6 @@ const ModalModal = ({ active, onClickOutside, children, sticky, initialFocusRef 
     })
     : null;
 
-
   return (
     <>
       {isMobile && (
@@ -70,15 +85,15 @@ const ModalModal = ({ active, onClickOutside, children, sticky, initialFocusRef 
       {isDesktop && (
         <div
           className={clsx(
-            "max-[599px]:hidden fixed inset-0 flex items-center justify-center bg-[#fafafa] dark:bg-black z-[99999] duration-300",
-            active ? "bg-opacity-80" : "bg-opacity-0 pointer-events-none"
+            "fixed inset-0 flex items-center justify-center z-[99999] duration-300",
+            active ? "bg-background-200-alpha-800" : "bg-transparent pointer-events-none"
           )}
           onClick={onClickOutside}
         >
           <Material
             type="modal"
             className={clsx(
-              "flex flex-col font-sans text-[#171717] dark:text-[#ededed] w-[540px] max-h-[min(800px,_80vh)] overflow-y-auto duration-300",
+              "flex flex-col font-sans text-gray-1000 w-[540px] max-h-[min(800px,_80vh)] overflow-y-auto duration-300",
               active ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"
             )}
             onClick={(e) => e.stopPropagation()}
@@ -96,7 +111,7 @@ const ModalModal = ({ active, onClickOutside, children, sticky, initialFocusRef 
 };
 
 const ModalBody = ({ children, sticky }: BodyHeaderProps) => (
-  <div className={`overflow-y-auto text-sm${sticky ? " px-6 pb-6" : " p-6"}`}>
+  <div className={clsx("overflow-y-auto text-sm", sticky ? "px-6 pb-6" : "p-6")}>
     {React.Children.map(children, (child) =>
       (child as React.ReactElement)?.type === Modal.Header
         ? React.cloneElement(child as React.ReactElement<BodyHeaderProps>, { sticky })
@@ -105,19 +120,23 @@ const ModalBody = ({ children, sticky }: BodyHeaderProps) => (
   </div>
 );
 const ModalHeader = ({ children, sticky }: BodyHeaderProps) => (
-  <header
-    className={`mb-6 rounded-t-xl${sticky ? " sticky top-0 bg-[#fafafa] dark:bg-[#0a0a0a] border-b border-[#00000014] dark:border-[#ffffff24] pt-5 px-6 -mx-6" : ""}`}>
+  <header className={clsx(
+    "mb-6 rounded-t-xl", sticky && "sticky top-0 bg-background-200 border-b border-gray-alpha-400 pt-5 px-6 -mx-6"
+  )}>
     {children}
   </header>
 );
-const ModalInset = ({ children }: { children: React.ReactNode }) => <div
-  className="-mx-6 p-6 border-b border-t border-[#eaeaea] bg-[#fafafa]">{children}</div>;
-const ModalTitle = ({ children }: { children: React.ReactNode }) => <h2
-  className="mb-6 text-2xl font-semibold tracking-[-0.029375rem]">{children}</h2>;
-const ModalSubtitle = ({ children }: { children: React.ReactNode }) => <p className="text-base">{children}</p>;
+const ModalInset = ({ children }: { children: React.ReactNode }) => (
+  <div className="-mx-6 p-6 border-b border-t border-accents-2 bg-accents-1">{children}</div>
+);
+const ModalTitle = ({ children }: { children: React.ReactNode }) => (
+  <h2 className="mb-6 text-2xl font-semibold tracking-[-0.029375rem]">{children}</h2>
+);
+const ModalSubtitle = ({ children }: { children: React.ReactNode }) => (
+  <p className="text-base">{children}</p>
+);
 const ModalActions = ({ children }: { children: React.ReactNode }) => (
-  <footer
-    className="sticky bottom-0 p-4 flex justify-between shrink-0 bg-[#fafafa] dark:bg-[#0a0a0a] inset-0 border-t border-[#00000014] dark:border-[#ffffff24] rounded-b-xl">
+  <footer className="sticky bottom-0 p-4 flex justify-between shrink-0 bg-background-200 inset-0 border-t border-gray-alpha-400 rounded-b-xl">
     {children}
   </footer>
 );

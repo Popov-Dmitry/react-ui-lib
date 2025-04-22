@@ -109,6 +109,7 @@ module.exports = {
         "gray-alpha-1000": "var(--ds-gray-alpha-1000)",
         "background-100": "var(--ds-background-100)",
         "background-200": "var(--ds-background-200)",
+        "background-200-alpha-800": "var(--ds-background-200-alpha-800)",
         "shadow": "var(--ds-shadow)",
         "success-lighter": "var(--geist-success-lighter)",
         "success-light": "var(--geist-success-light)",
@@ -166,7 +167,8 @@ module.exports = {
         "trial-end": "var(--ds-trial-end)",
         "turbo-start": "var(--ds-turbo-start)",
         "turbo-end": "var(--ds-turbo-end)",
-        "overlay": "var(--ds-overlay)"
+        "overlay": "var(--ds-overlay)",
+        "grid-debug": "var(--ds-grid-debug)"
       },
       backgroundImage: {
         "skeleton-gradient": "linear-gradient(270deg, var(--accents-1), var(--accents-2), var(--accents-2), var(--accents-1))"

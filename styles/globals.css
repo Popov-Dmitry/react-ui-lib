@@ -100,6 +100,7 @@
     --ds-gray-alpha-1000: hsla(0, 0%, 0%, 0.91);
     --ds-background-100: hsla(0, 0%, 100%, 1);
     --ds-background-200: hsla(0, 0%, 98%, 1);
+    --ds-background-200-alpha-800: hsla(0, 0%, 98%, 0.8);
     --ds-shadow: rgba(0, 0, 0, 0.08);
     --geist-success-lighter: #d3e5ff;
     --geist-success-light: #3291ff;
@@ -162,6 +163,7 @@
     --ds-menu-link: #ff0000;
     --ds-progress-color: var(--ds-gray-1000);
     --ds-overlay: rgba(0, 0, 0, .4);
+    --ds-grid-debug: rgba(255, 204, 109, 0.7);
 
     --ds-focus-color: var(--ds-blue-700);
     --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
@@ -298,6 +300,7 @@ body {
     --ds-gray-alpha-1000: hsla(0, 0%, 100%, 0.92);
     --ds-background-100: hsla(0, 0%, 4%, 1);
     --ds-background-200: hsla(0, 0%, 0%, 1);
+    --ds-background-200-alpha-800: hsla(0, 0%, 0%, 0.8);
     --ds-shadow-border: rgba(255, 255, 255, 0.145);
     --geist-foreground: #fff;
     --geist-background: #000;
