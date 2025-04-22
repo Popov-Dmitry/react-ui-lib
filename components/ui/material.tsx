@@ -17,14 +17,16 @@ interface MaterialProps {
   className?: string;
   ref?: React.Ref<HTMLDivElement>;
   style?: React.CSSProperties;
+  onClick?: (event: React.MouseEvent<HTMLDivElement>) => void;
 }
 
-export const Material = ({ type, children, className, ref, style }: MaterialProps) => {
+export const Material = ({ type, children, className, ref, style, onClick }: MaterialProps) => {
   return (
     <div
       className={`bg-background-100 ${types[type]}${className ? ` ${className}` : ""}`}
       ref={ref}
       style={style}
+      onClick={onClick}
     >
       {children}
     </div>
