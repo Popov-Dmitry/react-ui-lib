@@ -88,7 +88,7 @@ export const Button = ({
       disabled={disabled}
       onClick={onClick}
       tabIndex={0}
-      className={`flex justify-center items-center gap-0.5 duration-150 ${sizes[+svgOnly][size]} ${(disabled || loading) ? "bg-gray-100 text-gray-700 border border-gray-400 cursor-not-allowed" : types[type]} ${shapes[shape][size]}${shadow ? " shadow-border-small border-none" : ""}${fullWidth ? " w-full" : ""} ${variant === "unstyled" ? "outline-none px-0 h-fit bg-transparent hover:bg-transparent text-gray-1000" : "focus:ring-focus-ring"}${className ? ` ${className}` : ""}`}
+      className={`flex justify-center items-center gap-0.5 duration-150 ${sizes[+svgOnly][size]} ${(disabled || loading) ? "bg-gray-100 text-gray-700 border border-gray-400 cursor-not-allowed" : types[type]} ${shapes[shape][size]}${shadow ? " shadow-border-small border-none" : ""}${fullWidth ? " w-full" : ""} ${variant === "unstyled" ? "outline-none px-0 h-fit bg-transparent hover:bg-transparent text-gray-1000" : "focus:shadow-focus-ring focus:outline-0"}${className ? ` ${className}` : ""}`}
       {...rest}
     >
       {loading ? (
