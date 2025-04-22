@@ -35,7 +35,7 @@ export const ModalDemo = () => {
             Open Modal
           </Button>
 
-          <Modal active={open1} onClickOutside={() => setOpen1(false)}>
+          <Modal.Modal active={open1} onClickOutside={() => setOpen1(false)}>
             <Modal.Body>
               <Modal.Header>
                 <Modal.Title>Create Token</Modal.Title>
@@ -55,7 +55,7 @@ export const ModalDemo = () => {
 
               <Modal.Action onClick={() => setOpen1(false)}>Submit</Modal.Action>
             </Modal.Actions>
-          </Modal>
+          </Modal.Modal>
         </div>
       </div>
       <div className="flex flex-col gap-2">
@@ -65,7 +65,7 @@ export const ModalDemo = () => {
             Open Modal
           </Button>
 
-          <Modal active={open2} onClickOutside={() => setOpen2(false)} sticky>
+          <Modal.Modal active={open2} onClickOutside={() => setOpen2(false)} sticky>
             <Modal.Body>
               <Modal.Header>
                 <Modal.Title>Create Token</Modal.Title>
@@ -140,7 +140,7 @@ export const ModalDemo = () => {
 
               <Modal.Action onClick={() => setOpen2(false)}>Submit</Modal.Action>
             </Modal.Actions>
-          </Modal>
+          </Modal.Modal>
         </div>
       </div>
       <div className="flex flex-col gap-2">
@@ -150,7 +150,7 @@ export const ModalDemo = () => {
             Open Modal
           </Button>
 
-          <Modal active={open3} onClickOutside={() => setOpen3(false)} sticky>
+          <Modal.Modal active={open3} onClickOutside={() => setOpen3(false)} sticky>
             <Modal.Body>
               <Modal.Header>
                 <Modal.Title>Create Token</Modal.Title>
@@ -162,7 +162,7 @@ export const ModalDemo = () => {
                 Cancel
               </Modal.Action>
             </Modal.Actions>
-          </Modal>
+          </Modal.Modal>
         </div>
       </div>
       <div className="flex flex-col gap-2">
@@ -172,7 +172,7 @@ export const ModalDemo = () => {
             Open Modal
           </Button>
 
-          <Modal active={open4} onClickOutside={() => setOpen4(false)}>
+          <Modal.Modal active={open4} onClickOutside={() => setOpen4(false)}>
             <Modal.Body>
               <Modal.Header>
                 <Modal.Title>Modal</Modal.Title>
@@ -191,7 +191,7 @@ export const ModalDemo = () => {
                 Submit
               </Modal.Action>
             </Modal.Actions>
-          </Modal>
+          </Modal.Modal>
         </div>
       </div>
       <div className="flex flex-col gap-2">
@@ -201,7 +201,7 @@ export const ModalDemo = () => {
             Open Modal
           </Button>
 
-          <Modal active={open5} onClickOutside={() => setOpen5(false)}>
+          <Modal.Modal active={open5} onClickOutside={() => setOpen5(false)}>
             <Modal.Body>
               <Modal.Header>
                 <Modal.Title>Modal</Modal.Title>
@@ -224,7 +224,7 @@ export const ModalDemo = () => {
 
               <Modal.Action onClick={() => setOpen5(false)}>Submit</Modal.Action>
             </Modal.Actions>
-          </Modal>
+          </Modal.Modal>
         </div>
       </div>
       <div className="flex flex-col gap-2">
@@ -234,7 +234,7 @@ export const ModalDemo = () => {
             Open Modal
           </Button>
 
-          <Modal
+          <Modal.Modal
             active={open6}
             initialFocusRef={initialFocusRef}
             onClickOutside={() => setOpen6(false)}
@@ -243,7 +243,7 @@ export const ModalDemo = () => {
               <Modal.Header>
                 <Modal.Title>Initial Focus</Modal.Title>
                 <Modal.Subtitle>
-                  This Modal is set up to programmatically move the focus onto the
+                  This Modal.Modal is set up to programmatically move the focus onto the
                   Submit button, making it possible to promptly continue with the
                   Enter key.
                 </Modal.Subtitle>
@@ -259,7 +259,7 @@ export const ModalDemo = () => {
                 Submit
               </Modal.Action>
             </Modal.Actions>
-          </Modal>
+          </Modal.Modal>
         </div>
       </div>
     </div>
