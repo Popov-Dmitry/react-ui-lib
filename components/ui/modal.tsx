@@ -13,7 +13,13 @@ interface ModalProps {
   initialFocusRef?: React.RefObject<HTMLButtonElement> | React.RefObject<null>;
 }
 
-interface BodyHeaderProps {
+interface ModalBodyProps {
+  children: React.ReactNode;
+  sticky?: boolean;
+  className?: string;
+}
+
+interface ModalHeaderProps {
   children: React.ReactNode;
   sticky?: boolean;
 }
@@ -77,7 +83,7 @@ const ModalModal = ({ active, onClickOutside, children, sticky, initialFocusRef 
         <Drawer onDismiss={onClickOutside} show={active}>
           {React.Children.map(children, (child) =>
             (child as React.ReactElement)?.type === Modal.Body
-              ? React.cloneElement(child as React.ReactElement<BodyHeaderProps>, { sticky })
+              ? React.cloneElement(child as React.ReactElement<ModalBodyProps>, { sticky })
               : child
           )}
         </Drawer>
@@ -100,7 +106,7 @@ const ModalModal = ({ active, onClickOutside, children, sticky, initialFocusRef 
           >
             {React.Children.map(children, (child) =>
               (child as React.ReactElement)?.type === Modal.Body
-                ? React.cloneElement(child as React.ReactElement<BodyHeaderProps>, { sticky })
+                ? React.cloneElement(child as React.ReactElement<ModalBodyProps>, { sticky })
                 : ((child as React.ReactElement)?.type === ModalActions && !initialFocusRef) ? enhancedFooter : child
             )}
           </Material>
@@ -110,16 +116,16 @@ const ModalModal = ({ active, onClickOutside, children, sticky, initialFocusRef 
   );
 };
 
-const ModalBody = ({ children, sticky }: BodyHeaderProps) => (
-  <div className={clsx("overflow-y-auto text-sm", sticky ? "px-6 pb-6" : "p-6")}>
+const ModalBody = ({ children, sticky, className }: ModalBodyProps) => (
+  <div className={clsx("overflow-y-auto text-sm", sticky ? "px-6 pb-6" : "p-6", className)}>
     {React.Children.map(children, (child) =>
       (child as React.ReactElement)?.type === Modal.Header
-        ? React.cloneElement(child as React.ReactElement<BodyHeaderProps>, { sticky })
+        ? React.cloneElement(child as React.ReactElement<ModalHeaderProps>, { sticky })
         : child
     )}
   </div>
 );
-const ModalHeader = ({ children, sticky }: BodyHeaderProps) => (
+const ModalHeader = ({ children, sticky }: ModalHeaderProps) => (
   <header className={clsx(
     "mb-6 rounded-t-xl", sticky && "sticky top-0 bg-background-200 border-b border-gray-alpha-400 pt-5 px-6 -mx-6"
   )}>

@@ -14,7 +14,7 @@ import { BadgeDemo } from "@/components/demo/badge/badge-demo";
 import { ChoiceboxGroupDemo } from "@/components/demo/choicebox-group/choicebox-group-demo";
 import { SpinnerDemo } from "@/components/demo/spinner/spinner-demo";
 import { ButtonDemo } from "@/components/demo/button/button-demo";
-import { ModalDemo } from "@/components/demo/modal-demo";
+import { ModalDemo } from "@/components/demo/modal/modal-demo";
 import { SelectDemo } from "@/components/demo/select/select-demo";
 import { CodeBlockDemo } from "@/components/demo/code-block/code-block-demo";
 import { ContextCardDemo } from "@/components/demo/context-card/context-card-demo";
@@ -47,6 +47,8 @@ import { DrawerDemo } from "@/components/demo/drawer/drawer-demo";
 import { RadioDemo } from "@/components/demo/radio/radio-demo";
 import { SwitchDemo } from "@/components/demo/switch/switch-demo";
 import { FeedbackDemo } from "@/components/demo/feedback/feedback-demo";
+import { GridDemo } from "@/components/demo/grid/grid-demo";
+import { CommandMenuDemo } from "@/components/demo/command-menu/command-menu-demo";
 
 interface Component {
   title: string;
@@ -245,6 +247,14 @@ const components: Component[] = [
   {
     title: "Feedback",
     component: <FeedbackDemo />
+  },
+  {
+    title: "Grid",
+    component: <GridDemo />
+  },
+  {
+    title: "Command Menu",
+    component: <CommandMenuDemo />
   }
 ];
 
