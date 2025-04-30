@@ -6,7 +6,7 @@ import clsx from "clsx";
 import { useClickOutside } from "@/hooks/use-click-outside";
 
 interface FeedbackProps {
-  label?: string;
+  label: string;
   type?: "default" | "inline";
 }
 
@@ -98,10 +98,10 @@ const HateIcon = () => (
   </svg>
 );
 
-export const Feedback = ({ label, type = "default" }: FeedbackProps) => {
+const Default = ({ label }: { label: string }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [position, setPosition] = useState<{ top?: number, bottom?: number }>();
   const [selectedEmoji, setSelectedEmoji] = useState<number | null>(null);
+  const [position, setPosition] = useState<{ top?: number, bottom?: number }>();
   const inputRef = useRef<HTMLButtonElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
@@ -147,7 +147,7 @@ export const Feedback = ({ label, type = "default" }: FeedbackProps) => {
         onClick={() => setIsOpen(true)}
         className="font-medium"
       >
-        Feedback
+        {label}
       </Button>
       <Material
         type="menu"
@@ -172,8 +172,8 @@ export const Feedback = ({ label, type = "default" }: FeedbackProps) => {
                 svgOnly
                 shape="rounded"
                 className={clsx(
-                  "group hover:bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
-                  selectedEmoji === 0 ? "bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
+                  "group hover:!bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
+                  selectedEmoji === 0 ? "!bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
                 )}
                 onClick={(event) => {
                   event.preventDefault();
@@ -183,15 +183,15 @@ export const Feedback = ({ label, type = "default" }: FeedbackProps) => {
                 <LoveItIcon pathClassName={clsx(
                   "group-hover:fill-blue-900 duration-200",
                   selectedEmoji === 0 ? "fill-blue-900" : "fill-amber-800"
-                )}/>
+                )} />
               </Button>
               <Button
                 variant="unstyled"
                 svgOnly
                 shape="rounded"
                 className={clsx(
-                  "hover:bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
-                  selectedEmoji === 1 ? "bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
+                  "hover:!bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
+                  selectedEmoji === 1 ? "!bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
                 )}
                 onClick={(event) => {
                   event.preventDefault();
@@ -205,8 +205,8 @@ export const Feedback = ({ label, type = "default" }: FeedbackProps) => {
                 svgOnly
                 shape="rounded"
                 className={clsx(
-                  "hover:bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
-                  selectedEmoji === 2 ? "bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
+                  "hover:!bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
+                  selectedEmoji === 2 ? "!bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
                 )}
                 onClick={(event) => {
                   event.preventDefault();
@@ -220,8 +220,8 @@ export const Feedback = ({ label, type = "default" }: FeedbackProps) => {
                 svgOnly
                 shape="rounded"
                 className={clsx(
-                  "hover:bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
-                  selectedEmoji === 3 ? "bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
+                  "hover:!bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
+                  selectedEmoji === 3 ? "!bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
                 )}
                 onClick={(event) => {
                   event.preventDefault();
@@ -237,4 +237,131 @@ export const Feedback = ({ label, type = "default" }: FeedbackProps) => {
       </Material>
     </div>
   );
+};
+
+const Inline = ({ label }: { label: string }) => {
+  const [expanded, setExpanded] = useState<boolean>(false);
+  const [selectedEmoji, setSelectedEmoji] = useState<number | null>(null);
+  const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [showContent, setShowContent] = useState(false);
+
+  useEffect(() => {
+    if (expanded) {
+      setShowContent(true);
+      textAreaRef.current?.focus();
+    } else {
+      const timeout = setTimeout(() => setShowContent(false), 300);
+      return () => clearTimeout(timeout);
+    }
+  }, [expanded]);
+
+  useClickOutside(ref, () => {
+    setExpanded(false);
+    setSelectedEmoji(null);
+  });
+
+  return (
+    <div
+      className={clsx(
+        "bg-background-100 shadow-border-small duration-200 overflow-hidden w-fit flex flex-col justify-start",
+        expanded ? "max-h-[243px] rounded-xl" : "max-h-12 rounded-[30px]"
+      )}
+      ref={ref}
+    >
+      <div className={clsx("flex items-center justify-center gap-2 py-2 pl-4 pr-2 duration-200", expanded && "!px-[60px]")}>
+        <p className="text-gray-900 text-sm">{label}</p>
+        <div className="flex justify-between">
+          <span className="flex items-center gap-[1px] cursor-pointer">
+            <Button
+              variant="unstyled"
+              svgOnly
+              shape="rounded"
+              className={clsx(
+                "group hover:!bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
+                selectedEmoji === 0 ? "!bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
+              )}
+              onClick={(event) => {
+                event.preventDefault();
+                setSelectedEmoji(selectedEmoji === 0 ? null : 0);
+                setExpanded(selectedEmoji !== 0);
+              }}
+            >
+              <LoveItIcon pathClassName={clsx(
+                "group-hover:fill-blue-900 duration-200",
+                selectedEmoji === 0 ? "fill-blue-900" : "fill-amber-800"
+              )} />
+            </Button>
+            <Button
+              variant="unstyled"
+              svgOnly
+              shape="rounded"
+              className={clsx(
+                "hover:!bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
+                selectedEmoji === 1 ? "!bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
+              )}
+              onClick={(event) => {
+                event.preventDefault();
+                setSelectedEmoji(selectedEmoji === 1 ? null : 1);
+                setExpanded(selectedEmoji !== 1);
+              }}
+            >
+              <ItsOkayIcon />
+            </Button>
+            <Button
+              variant="unstyled"
+              svgOnly
+              shape="rounded"
+              className={clsx(
+                "hover:!bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
+                selectedEmoji === 2 ? "!bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
+              )}
+              onClick={(event) => {
+                event.preventDefault();
+                setSelectedEmoji(selectedEmoji === 2 ? null : 2);
+                setExpanded(selectedEmoji !== 2);
+              }}
+            >
+              <NotGreaterIcon />
+            </Button>
+            <Button
+              variant="unstyled"
+              svgOnly
+              shape="rounded"
+              className={clsx(
+                "hover:!bg-blue-300 hover:fill-blue-900 !w-8 !h-8 p-0 duration-200",
+                selectedEmoji === 3 ? "!bg-blue-300 fill-blue-900" : "bg-transparent fill-gray-900"
+              )}
+              onClick={(event) => {
+                event.preventDefault();
+                setSelectedEmoji(selectedEmoji === 3 ? null : 3);
+                setExpanded(selectedEmoji !== 3);
+              }}
+            >
+              <HateIcon />
+            </Button>
+          </span>
+        </div>
+      </div>
+      {showContent && (
+        <form className="w-full transition-opacity duration-300 opacity-100">
+          <div className="flex flex-col gap-2 p-2 w-full">
+            <Textarea placeholder="Your feedback..." className="h-[100px]" ref={textAreaRef} />
+            <div className="flex items-center gap-1 text-xs text-gray-900 ml-auto">
+              <MSupportedIcon /> supported.
+            </div>
+          </div>
+          <div className="flex justify-end p-3 bg-accents-1 border-t border-accents-2">
+            <Button size="small">Send</Button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+};
+
+export const Feedback = ({ type = "default", label }: FeedbackProps) => {
+
+
+  return (type === "default" || type === undefined) ? <Default label={label} /> : <Inline label={label} />;
 };

@@ -7,10 +7,13 @@ export const FeedbackDemo = () => {
       <div className="flex flex-col gap-2 w-3/4">
         <div className="font-bold text-xl dark:text-white">Default</div>
         <div className="hidden justify-center xl:flex">
-          <Feedback label="vercel" />
+          <Feedback label="Feedback" />
         </div>
       </div>
-
+      <div className="flex flex-col gap-2 w-3/4 items-center">
+        <div className="font-bold text-xl dark:text-white">Inline</div>
+        <Feedback type="inline" label="Was this helpful?" />
+      </div>
     </div>
   );
 };
