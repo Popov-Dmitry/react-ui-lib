@@ -168,7 +168,9 @@ module.exports = {
         "turbo-start": "var(--ds-turbo-start)",
         "turbo-end": "var(--ds-turbo-end)",
         "overlay": "var(--ds-overlay)",
-        "grid-debug": "var(--ds-grid-debug)"
+        "grid-debug": "var(--ds-grid-debug)",
+        "book-bind": "var(--ds-book-bind)",
+        "book-background": "var(--ds-book-background)"
       },
       backgroundImage: {
         "skeleton-gradient": "linear-gradient(270deg, var(--accents-1), var(--accents-2), var(--accents-2), var(--accents-1))"
@@ -180,6 +182,8 @@ module.exports = {
         "error-input-hover": "var(--ds-input-error-hover-ring)",
         "toggle": "var(--ds-toggle-ring)",
         "focus-calendar-date": "var(--ds-focus-calendar-date-ring)",
+        "book": "var(--ds-shadow-book)",
+        "book-border": "var(--ds-shadow-book-border)",
         "border": "var(--ds-shadow-border)",
         "small": "var(--ds-shadow-small)",
         "border-small": "var(--ds-shadow-border-small)",
@@ -238,6 +242,9 @@ module.exports = {
         },
         ".hide-scrollbar::-webkit-scrollbar": {
           display: "none"
+        },
+        ".bg-book-gradient": {
+          background: "linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0)), hsla(0, 0%, 12%, 1)"
         }
       });
     }

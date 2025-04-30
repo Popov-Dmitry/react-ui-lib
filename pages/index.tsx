@@ -49,6 +49,7 @@ import { SwitchDemo } from "@/components/demo/switch/switch-demo";
 import { FeedbackDemo } from "@/components/demo/feedback/feedback-demo";
 import { GridDemo } from "@/components/demo/grid/grid-demo";
 import { CommandMenuDemo } from "@/components/demo/command-menu/command-menu-demo";
+import { BookDemo } from "@/components/demo/book/book-demo";
 
 interface Component {
   title: string;
@@ -255,6 +256,10 @@ const components: Component[] = [
   {
     title: "Command Menu",
     component: <CommandMenuDemo />
+  },
+  {
+    title: "Book",
+    component: <BookDemo />
   }
 ];
 

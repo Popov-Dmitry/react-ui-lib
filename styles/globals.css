@@ -164,6 +164,7 @@
     --ds-progress-color: var(--ds-gray-1000);
     --ds-overlay: rgba(0, 0, 0, .4);
     --ds-grid-debug: rgba(255, 204, 109, 0.7);
+    --ds-book-bind: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 12%, rgba(255, 255, 255, 0.25) 29.25%, rgba(255, 255, 255, 0) 50.5%, rgba(255, 255, 255, 0) 75.25%, rgba(255, 255, 255, 0.25) 91%, rgba(255, 255, 255, 0)), linear-gradient(90deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.1) 12%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.02) 50%, rgba(0, 0, 0, 0.2) 73.5%, rgba(0, 0, 0, 0.5) 75.25%, rgba(0, 0, 0, 0.15) 85.25%, rgba(0, 0, 0, 0));
 
     --ds-focus-color: var(--ds-blue-700);
     --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
@@ -172,6 +173,8 @@
     --ds-input-error-hover-ring: 0 0 0 1px var(--ds-red-900), 0 0 0 4px var(--ds-red-500);
     --ds-toggle-ring: 0 0 4px rgba(0, 0, 0, .12), 0 1px 1px rgba(0, 0, 0, .16);
     --ds-focus-calendar-date-ring: 0 0 0 1px var(--ds-background-100), 0 0 0 2.5px var(--ds-gray-1000);
+    --ds-shadow-book: 0 1px 1px 0 rgba(0, 0, 0, .02), 0 4px 8px -4px rgba(0, 0, 0, .1), 0 16px 24px -8px rgba(0, 0, 0, .03);
+    --ds-shadow-book-border: inset 0 1px 2px 0 rgba(255, 255, 255, .3);
 
     --ds-shadow-border: 0 0 0 1px rgba(0, 0, 0, 0.08);
     --ds-shadow-small: 0px 2px 2px rgba(0, 0, 0, 0.04);
@@ -374,4 +377,8 @@ progress::-webkit-progress-value {
 }
 progress::-moz-progress-bar {
     background-color: var(--ds-progress-color);
+}
+
+.book-rotate:hover {
+    transform: rotateY(-20deg) translateX(-8px) scale(1.066);
 }
