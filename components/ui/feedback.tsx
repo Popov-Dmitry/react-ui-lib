@@ -166,7 +166,7 @@ const Default = ({ label }: { label: string }) => {
             </div>
           </div>
           <div className="flex justify-between p-3 bg-accents-1 border-t border-accents-2">
-            <span className="flex items-center justify-start  cursor-pointer">
+            <span className="flex items-center justify-start cursor-pointer">
               <Button
                 variant="unstyled"
                 svgOnly
@@ -361,7 +361,5 @@ const Inline = ({ label }: { label: string }) => {
 };
 
 export const Feedback = ({ type = "default", label }: FeedbackProps) => {
-
-
   return (type === "default" || type === undefined) ? <Default label={label} /> : <Inline label={label} />;
 };
