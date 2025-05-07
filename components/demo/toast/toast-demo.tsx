@@ -1,0 +1,27 @@
+import React, { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { useToasts } from "@/hooks/use-toasts";
+
+export const ToastDemo = () => {
+  const toasts = useToasts();
+  const [counter, setCounter] = useState(0);
+
+  return (
+    <div className="min-h-[100vh] flex flex-col gap-5 items-center p-4">
+      <div className="flex flex-col gap-2 w-3/4">
+        <div className="font-bold text-xl dark:text-white">Default</div>
+        <Button
+          onClick={(): void => {
+            toasts.message({
+              text: `The Evil Rabbit jumped over the fence. ${counter}`,
+            });
+            setCounter(counter + 1);
+          }}
+        >
+          Show Toast
+        </Button>
+      </div>
+
+    </div>
+  );
+};

@@ -50,6 +50,7 @@ import { FeedbackDemo } from "@/components/demo/feedback/feedback-demo";
 import { GridDemo } from "@/components/demo/grid/grid-demo";
 import { CommandMenuDemo } from "@/components/demo/command-menu/command-menu-demo";
 import { BookDemo } from "@/components/demo/book/book-demo";
+import { ToastDemo } from "@/components/demo/toast/toast-demo";
 
 interface Component {
   title: string;
@@ -260,11 +261,15 @@ const components: Component[] = [
   {
     title: "Book",
     component: <BookDemo />
+  },
+  {
+    title: "Toast",
+    component: <ToastDemo />
   }
 ];
 
 export default function Home() {
-  const [currentComponent, setCurrentComponent] = useState<Component>(components[0]);
+  const [currentComponent, setCurrentComponent] = useState<Component>(components[components.length - 1]);
 
   useEffect(() => {
     let theme;
