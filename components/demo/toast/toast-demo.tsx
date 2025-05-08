@@ -101,6 +101,19 @@ export const ToastDemo = () => {
           Show Toast
         </Button>
       </div>
+      <div className="flex flex-col gap-2 w-3/4">
+        <div className="font-bold text-xl dark:text-white">Undo</div>
+        <Button
+          onClick={(): void => {
+            toasts.message({
+              text: 'The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over the fence again.',
+              onUndoAction: () => 0,
+            });
+          }}
+        >
+          Show Toast
+        </Button>
+      </div>
     </div>
   );
 };

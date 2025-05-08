@@ -13,6 +13,16 @@ const CloseIcon = () => (
   </svg>
 );
 
+const UndoIcon = () => (
+  <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M13.5 8C13.5 4.96643 11.0257 2.5 7.96452 2.5C5.42843 2.5 3.29365 4.19393 2.63724 6.5H5.25H6V8H5.25H0.75C0.335787 8 0 7.66421 0 7.25V2.75V2H1.5V2.75V5.23347C2.57851 2.74164 5.06835 1 7.96452 1C11.8461 1 15 4.13001 15 8C15 11.87 11.8461 15 7.96452 15C5.62368 15 3.54872 13.8617 2.27046 12.1122L1.828 11.5066L3.03915 10.6217L3.48161 11.2273C4.48831 12.6051 6.12055 13.5 7.96452 13.5C11.0257 13.5 13.5 11.0336 13.5 8Z"
+    />
+  </svg>
+);
+
 type Toast = {
   id: number;
   text: string | ReactNode;
@@ -25,6 +35,7 @@ type Toast = {
   preserve?: boolean;
   action?: string;
   onAction?: () => void;
+  onUndoAction?: () => void;
 };
 
 let root: ReturnType<typeof createRoot> | null = null;
@@ -34,7 +45,7 @@ const toastStore = {
   toasts: [] as Toast[],
   listeners: new Set<() => void>(),
 
-  add(text: string | ReactNode, preserve?: boolean, action?: string, onAction?: () => void) {
+  add(text: string | ReactNode, preserve?: boolean, action?: string, onAction?: () => void, onUndoAction?: () => void) {
     const id = toastId++;
 
     const toast: Toast = {
@@ -42,7 +53,8 @@ const toastStore = {
       text,
       preserve,
       action,
-      onAction
+      onAction,
+      onUndoAction
     };
 
     if (!toast.preserve) {
@@ -188,7 +200,6 @@ function ToastContainer() {
                 // (index === toasts.length - 1 || isHovered) ? "max-h-fit" : "max-h-[50px]",
                 isVisible ? "opacity-100" : "opacity-0",
                 index < lastVisibleStart && "pointer-events-none"
-
               )}
               style={{
                 width: 420,
@@ -202,14 +213,29 @@ function ToastContainer() {
                 <div className="w-full h-full flex items-center justify-between gap-4">
                   <span>{toast.text}</span>
                   {!toast.action && (
-                    <Button
-                      type="tertiary"
-                      svgOnly
-                      size="small"
-                      onClick={() => toastStore.remove(toast.id)}
-                    >
-                      <CloseIcon />
-                    </Button>
+                    <div className="flex gap-1">
+                      {toast.onUndoAction && (
+                        <Button
+                          type="tertiary"
+                          svgOnly
+                          size="small"
+                          onClick={() => {
+                            toast.onUndoAction?.();
+                            toastStore.remove(toast.id);
+                          }}
+                        >
+                          <UndoIcon />
+                        </Button>
+                      )}
+                      <Button
+                        type="tertiary"
+                        svgOnly
+                        size="small"
+                        onClick={() => toastStore.remove(toast.id)}
+                      >
+                        <CloseIcon />
+                      </Button>
+                    </div>
                   )}
                 </div>
                 {toast.action && (
@@ -258,13 +284,14 @@ interface Message {
   preserve?: boolean;
   action?: string;
   onAction?: () => void;
+  onUndoAction?: () => void;
 }
 
 export function useToasts() {
   return {
-    message: useCallback(({ text, preserve, action, onAction }: Message) => {
+    message: useCallback(({ text, preserve, action, onAction, onUndoAction }: Message) => {
       mountContainer();
-      toastStore.add(text, preserve, action, onAction);
+      toastStore.add(text, preserve, action, onAction, onUndoAction);
     }, [])
   };
 }
