@@ -162,22 +162,14 @@ const ToastContainer = () => {
     return `translate3d(0, calc(100% - ${translateY}px), ${z}px) scale(${scale})`;
   };
 
-  const pauseAll = () => {
-    toastStore.toasts.forEach((t) => t.pause?.());
-  };
-
-  const resumeAll = () => {
-    toastStore.toasts.forEach((t) => t.resume?.());
-  };
-
   const handleMouseEnter = () => {
     setIsHovered(true);
-    pauseAll();
+    toastStore.toasts.forEach((t) => t.pause?.());
   };
 
   const handleMouseLeave = () => {
     setIsHovered(false);
-    resumeAll();
+    toastStore.toasts.forEach((t) => t.resume?.());
   };
 
   const visibleToasts = toasts.slice(lastVisibleStart);
