@@ -16,13 +16,13 @@ const CloseIcon = () => (
 type Toast = {
   id: number;
   text: string;
+  measuredHeight?: number;
   timeout?: NodeJS.Timeout;
   remaining?: number;
   start?: number;
   pause?: () => void;
   resume?: () => void;
 };
-
 
 let root: ReturnType<typeof createRoot> | null = null;
 let toastId = 0;
@@ -89,6 +89,13 @@ function ToastContainer() {
   const [shownIds, setShownIds] = useState<number[]>([]);
   const [isHovered, setIsHovered] = useState<boolean>(false);
 
+  const measureRef = (toast: Toast) => (node: HTMLDivElement | null) => {
+    if (node && toast.measuredHeight == null) {
+      toast.measuredHeight = node.getBoundingClientRect().height;
+      toastStore.notify();
+    }
+  };
+
   useEffect(() => {
     setToasts([...toastStore.toasts]);
 
@@ -114,7 +121,14 @@ function ToastContainer() {
       return "none";
     }
     const offset = length - 1 - index;
-    const translateY = 63 + (isHovered ? 80 : 20) * offset;
+    let translateY = toasts[length - 1]?.measuredHeight || 63;
+    for (let i = length - 1; i > index; i--) {
+      if (isHovered) {
+        translateY += (toasts[i - 1]?.measuredHeight || 63) + 10;
+      } else {
+        translateY += 20;
+      }
+    }
     const z = -offset;
     const scale = isHovered ? 1 : (1 - 0.05 * offset);
     return `translate3d(0, calc(100% - ${translateY}px), ${z}px) scale(${scale})`;
@@ -139,9 +153,10 @@ function ToastContainer() {
   };
 
   const visibleToasts = toasts.slice(lastVisibleStart);
-  const containerHeight = isHovered
-    ? 63 + (visibleToasts.length - 1) * 80
-    : 63 + (visibleToasts.length - 1) * 20;
+  const containerHeight = visibleToasts.reduce((acc, toast) => {
+    return acc + (toast.measuredHeight ?? 63);
+  }, 0);
+
 
   return (
     <div
@@ -160,9 +175,10 @@ function ToastContainer() {
           return (
             <div
               key={toast.id}
+              ref={measureRef(toast)}
               className={clsx(
-                "absolute right-0 bottom-0 shadow-menu rounded-xl bg-background text-gray-1000 leading-[21px] p-4",
-                (index === toasts.length - 1 || isHovered) ? "max-h-[63px]" : "max-h-[50px]",
+                "absolute right-0 bottom-0 shadow-menu rounded-xl bg-background text-gray-1000 leading-[21px] p-4 h-fit",
+                // (index === toasts.length - 1 || isHovered) ? "max-h-fit" : "max-h-[50px]",
                 isVisible ? "opacity-100" : "opacity-0",
                 index < lastVisibleStart && "pointer-events-none"
 
