@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useToasts } from "@/hooks/use-toasts";
+import Link from "next/link";
 
 export const ToastDemo = () => {
   const toasts = useToasts();
@@ -45,6 +46,27 @@ export const ToastDemo = () => {
                     The Evil Rabbit
                   </span>{' '}
                   jumped over the fence.
+                </>
+              )
+            });
+          }}
+        >
+          Show Toast
+        </Button>
+      </div>
+      <div className="flex flex-col gap-2 w-3/4">
+        <div className="font-bold text-xl dark:text-white">With a link</div>
+        <Button
+          onClick={(): void => {
+            toasts.message({
+              text: (
+                <>
+                  The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over
+                  the{' '}
+                  <Link href="/geist" className="text-gray-1000 underline font-medium">
+                    fence again
+                  </Link>
+                  .
                 </>
               )
             });
