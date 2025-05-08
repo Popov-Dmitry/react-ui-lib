@@ -14,7 +14,7 @@ export const ToastDemo = () => {
         <Button
           onClick={(): void => {
             toasts.message({
-              text: `The Evil Rabbit jumped over the fence. ${counter}`,
+              text: `The Evil Rabbit jumped over the fence. ${counter}`
             });
             setCounter(counter + 1);
           }}
@@ -27,7 +27,7 @@ export const ToastDemo = () => {
         <Button
           onClick={(): void => {
             toasts.message({
-              text: `The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over the fence. ${counter}`,
+              text: `The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over the fence. ${counter}`
             });
             setCounter(counter + 1);
           }}
@@ -44,7 +44,7 @@ export const ToastDemo = () => {
                 <>
                   <span className="font-bold">
                     The Evil Rabbit
-                  </span>{' '}
+                  </span>{" "}
                   jumped over the fence.
                 </>
               )
@@ -62,7 +62,7 @@ export const ToastDemo = () => {
               text: (
                 <>
                   The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over
-                  the{' '}
+                  the{" "}
                   <Link href="/geist" className="text-gray-1000 underline font-medium">
                     fence again
                   </Link>
@@ -80,8 +80,8 @@ export const ToastDemo = () => {
         <Button
           onClick={(): void => {
             toasts.message({
-              text: 'The Evil Rabbit jumped over the fence.',
-              preserve: true,
+              text: "The Evil Rabbit jumped over the fence.",
+              preserve: true
             });
           }}
         >
@@ -93,8 +93,8 @@ export const ToastDemo = () => {
         <Button
           onClick={(): void => {
             toasts.message({
-              text: 'The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over the fence again.',
-              action: 'Undo',
+              text: "The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over the fence again.",
+              action: "Undo"
             });
           }}
         >
@@ -106,8 +106,8 @@ export const ToastDemo = () => {
         <Button
           onClick={(): void => {
             toasts.message({
-              text: 'The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over the fence again.',
-              onUndoAction: () => 0,
+              text: "The Evil Rabbit jumped over the fence. The Evil Rabbit jumped over the fence again.",
+              onUndoAction: () => 0
             });
           }}
         >
@@ -118,7 +118,7 @@ export const ToastDemo = () => {
         <div className="font-bold text-xl dark:text-white">Success</div>
         <Button
           onClick={(): void => {
-            toasts.success('The Evil Rabbit jumped over the fence.');
+            toasts.success("The Evil Rabbit jumped over the fence.");
           }}
         >
           Show Toast
@@ -128,7 +128,7 @@ export const ToastDemo = () => {
         <div className="font-bold text-xl dark:text-white">Warning</div>
         <Button
           onClick={(): void => {
-            toasts.warning('The Evil Rabbit jumped over the fence.');
+            toasts.warning("The Evil Rabbit jumped over the fence.");
           }}
         >
           Show Toast
@@ -138,7 +138,7 @@ export const ToastDemo = () => {
         <div className="font-bold text-xl dark:text-white">Error</div>
         <Button
           onClick={(): void => {
-            toasts.error('The Evil Rabbit jumped over the fence.');
+            toasts.error("The Evil Rabbit jumped over the fence.");
           }}
         >
           Show Toast

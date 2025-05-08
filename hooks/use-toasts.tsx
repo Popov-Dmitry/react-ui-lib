@@ -112,7 +112,7 @@ const toastStore = {
   }
 };
 
-function ToastContainer() {
+const ToastContainer = () => {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [shownIds, setShownIds] = useState<number[]>([]);
   const [isHovered, setIsHovered] = useState<boolean>(false);
@@ -288,9 +288,9 @@ function ToastContainer() {
       </div>
     </div>
   );
-}
+};
 
-function mountContainer() {
+const mountContainer = () => {
   if (root) return;
   const el = document.createElement("div");
   el.className = "fixed bottom-4 right-4 z-[9999]";
@@ -307,11 +307,11 @@ interface Message {
   onUndoAction?: () => void;
 }
 
-export function useToasts() {
+export const useToasts = () => {
   return {
     message: useCallback(({ text, preserve, action, onAction, onUndoAction }: Message) => {
       mountContainer();
-      toastStore.add(text, "message",  preserve, action, onAction, onUndoAction);
+      toastStore.add(text, "message", preserve, action, onAction, onUndoAction);
     }, []),
     success: useCallback((text: string) => {
       mountContainer();
@@ -324,7 +324,7 @@ export function useToasts() {
     error: useCallback((text: string) => {
       mountContainer();
       toastStore.add(text, "error");
-    }, []),
+    }, [])
   };
 }
 
