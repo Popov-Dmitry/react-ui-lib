@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { ReactNode, useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import clsx from "clsx";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,7 @@ const CloseIcon = () => (
 
 type Toast = {
   id: number;
-  text: string;
+  text: string | ReactNode;
   measuredHeight?: number;
   timeout?: NodeJS.Timeout;
   remaining?: number;
@@ -31,7 +31,7 @@ const toastStore = {
   toasts: [] as Toast[],
   listeners: new Set<() => void>(),
 
-  add(text: string) {
+  add(text: string | ReactNode) {
     const id = toastId++;
 
     const toast: Toast & {
@@ -223,7 +223,7 @@ function mountContainer() {
 
 export function useToasts() {
   return {
-    message: useCallback(({ text }: { text: string }) => {
+    message: useCallback(({ text }: { text: string | ReactNode }) => {
       mountContainer();
       toastStore.add(text);
     }, [])

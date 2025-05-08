@@ -34,6 +34,25 @@ export const ToastDemo = () => {
           Show Toast
         </Button>
       </div>
+      <div className="flex flex-col gap-2 w-3/4">
+        <div className="font-bold text-xl dark:text-white">With jsx</div>
+        <Button
+          onClick={(): void => {
+            toasts.message({
+              text: (
+                <>
+                  <span className="font-bold">
+                    The Evil Rabbit
+                  </span>{' '}
+                  jumped over the fence.
+                </>
+              )
+            });
+          }}
+        >
+          Show Toast
+        </Button>
+      </div>
     </div>
   );
 };
