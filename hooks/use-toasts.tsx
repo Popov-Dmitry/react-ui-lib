@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import clsx from "clsx";
 import { Button } from "@/components/ui/button";
 
-const CloseIcon = () => (
-  <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">
+const CloseIcon = ({ className }: { className: string }) => (
+  <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16" className={className}>
     <path
       fillRule="evenodd"
       clipRule="evenodd"
@@ -14,7 +14,7 @@ const CloseIcon = () => (
 );
 
 const UndoIcon = () => (
-  <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">
+  <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16" className="fill-gray-1000">
     <path
       fillRule="evenodd"
       clipRule="evenodd"
@@ -36,6 +36,7 @@ type Toast = {
   action?: string;
   onAction?: () => void;
   onUndoAction?: () => void;
+  type: "message" | "success" | "warning" | "error";
 };
 
 let root: ReturnType<typeof createRoot> | null = null;
@@ -45,7 +46,14 @@ const toastStore = {
   toasts: [] as Toast[],
   listeners: new Set<() => void>(),
 
-  add(text: string | ReactNode, preserve?: boolean, action?: string, onAction?: () => void, onUndoAction?: () => void) {
+  add(
+    text: string | ReactNode,
+    type: "message" | "success" | "warning" | "error",
+    preserve?: boolean,
+    action?: string,
+    onAction?: () => void,
+    onUndoAction?: () => void
+  ) {
     const id = toastId++;
 
     const toast: Toast = {
@@ -54,7 +62,8 @@ const toastStore = {
       preserve,
       action,
       onAction,
-      onUndoAction
+      onUndoAction,
+      type
     };
 
     if (!toast.preserve) {
@@ -196,7 +205,13 @@ function ToastContainer() {
               key={toast.id}
               ref={measureRef(toast)}
               className={clsx(
-                "absolute right-0 bottom-0 shadow-menu rounded-xl bg-background text-gray-1000 leading-[21px] p-4 h-fit",
+                "absolute right-0 bottom-0 shadow-menu rounded-xl leading-[21px] p-4 h-fit",
+                {
+                  message: "bg-background text-gray-1000",
+                  success: "bg-blue-700 text-contrast-fg",
+                  warning: "bg-amber-800 text-gray-1000 dark:text-gray-100",
+                  error: "bg-red-800 text-contrast-fg"
+                }[toast.type],
                 // (index === toasts.length - 1 || isHovered) ? "max-h-fit" : "max-h-[50px]",
                 isVisible ? "opacity-100" : "opacity-0",
                 index < lastVisibleStart && "pointer-events-none"
@@ -233,7 +248,12 @@ function ToastContainer() {
                         size="small"
                         onClick={() => toastStore.remove(toast.id)}
                       >
-                        <CloseIcon />
+                        <CloseIcon className={{
+                          message: "fill-gray-1000",
+                          success: "fill-contrast-fg",
+                          warning: "fill-gray-1000 dark:fill-gray-100",
+                          error: "fill-contrast-fg"
+                        }[toast.type]} />
                       </Button>
                     </div>
                   )}
@@ -291,8 +311,20 @@ export function useToasts() {
   return {
     message: useCallback(({ text, preserve, action, onAction, onUndoAction }: Message) => {
       mountContainer();
-      toastStore.add(text, preserve, action, onAction, onUndoAction);
-    }, [])
+      toastStore.add(text, "message",  preserve, action, onAction, onUndoAction);
+    }, []),
+    success: useCallback((text: string) => {
+      mountContainer();
+      toastStore.add(text, "success");
+    }, []),
+    warning: useCallback((text: string) => {
+      mountContainer();
+      toastStore.add(text, "warning");
+    }, []),
+    error: useCallback((text: string) => {
+      mountContainer();
+      toastStore.add(text, "error");
+    }, []),
   };
 }
 

@@ -112,6 +112,7 @@ module.exports = {
         "background-200": "var(--ds-background-200)",
         "background-200-alpha-800": "var(--ds-background-200-alpha-800)",
         "shadow": "var(--ds-shadow)",
+        "contrast-fg": "var(--ds-contrast-fg)",
         "success-lighter": "var(--geist-success-lighter)",
         "success-light": "var(--geist-success-light)",
         "success": "var(--geist-success)",

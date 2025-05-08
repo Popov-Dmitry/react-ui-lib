@@ -102,6 +102,7 @@
     --ds-background-200: hsla(0, 0%, 98%, 1);
     --ds-background-200-alpha-800: hsla(0, 0%, 98%, 0.8);
     --ds-shadow: rgba(0, 0, 0, 0.08);
+    --ds-contrast-fg: #ffffff;
     --geist-success-lighter: #d3e5ff;
     --geist-success-light: #3291ff;
     --geist-success: #0070f3;

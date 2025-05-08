@@ -114,6 +114,36 @@ export const ToastDemo = () => {
           Show Toast
         </Button>
       </div>
+      <div className="flex flex-col gap-2 w-3/4">
+        <div className="font-bold text-xl dark:text-white">Success</div>
+        <Button
+          onClick={(): void => {
+            toasts.success('The Evil Rabbit jumped over the fence.');
+          }}
+        >
+          Show Toast
+        </Button>
+      </div>
+      <div className="flex flex-col gap-2 w-3/4">
+        <div className="font-bold text-xl dark:text-white">Warning</div>
+        <Button
+          onClick={(): void => {
+            toasts.warning('The Evil Rabbit jumped over the fence.');
+          }}
+        >
+          Show Toast
+        </Button>
+      </div>
+      <div className="flex flex-col gap-2 w-3/4">
+        <div className="font-bold text-xl dark:text-white">Error</div>
+        <Button
+          onClick={(): void => {
+            toasts.error('The Evil Rabbit jumped over the fence.');
+          }}
+        >
+          Show Toast
+        </Button>
+      </div>
     </div>
   );
 };
