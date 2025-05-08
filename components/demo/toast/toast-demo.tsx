@@ -75,6 +75,19 @@ export const ToastDemo = () => {
           Show Toast
         </Button>
       </div>
+      <div className="flex flex-col gap-2 w-3/4">
+        <div className="font-bold text-xl dark:text-white">Preserve</div>
+        <Button
+          onClick={(): void => {
+            toasts.message({
+              text: 'The Evil Rabbit jumped over the fence.',
+              preserve: true,
+            });
+          }}
+        >
+          Show Toast
+        </Button>
+      </div>
     </div>
   );
 };

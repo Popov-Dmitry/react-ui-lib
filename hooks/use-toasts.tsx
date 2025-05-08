@@ -22,6 +22,7 @@ type Toast = {
   start?: number;
   pause?: () => void;
   resume?: () => void;
+  preserve?: boolean;
 };
 
 let root: ReturnType<typeof createRoot> | null = null;
@@ -31,37 +32,39 @@ const toastStore = {
   toasts: [] as Toast[],
   listeners: new Set<() => void>(),
 
-  add(text: string | ReactNode) {
+  add(text: string | ReactNode, preserve?: boolean) {
     const id = toastId++;
 
-    const toast: Toast & {
-      timeout?: NodeJS.Timeout;
-      remaining?: number;
-      start?: number;
-    } = { id, text };
-
-    toast.remaining = 30000;
-    toast.start = Date.now();
-
-    const close = () => {
-      this.toasts = this.toasts.filter((t) => t.id !== id);
-      this.notify();
+    const toast: Toast = {
+      id,
+      text,
+      preserve,
     };
 
-    toast.timeout = setTimeout(close, toast.remaining);
-
-    toast.pause = () => {
-      if (!toast.timeout) return;
-      clearTimeout(toast.timeout);
-      toast.timeout = undefined;
-      toast.remaining! -= Date.now() - toast.start!;
-    };
-
-    toast.resume = () => {
-      if (toast.timeout) return;
+    if (!toast.preserve) {
+      toast.remaining = 3000;
       toast.start = Date.now();
+
+      const close = () => {
+        this.toasts = this.toasts.filter((t) => t.id !== id);
+        this.notify();
+      };
+
       toast.timeout = setTimeout(close, toast.remaining);
-    };
+
+      toast.pause = () => {
+        if (!toast.timeout) return;
+        clearTimeout(toast.timeout);
+        toast.timeout = undefined;
+        toast.remaining! -= Date.now() - toast.start!;
+      };
+
+      toast.resume = () => {
+        if (toast.timeout) return;
+        toast.start = Date.now();
+        toast.timeout = setTimeout(close, toast.remaining);
+      };
+    }
 
     this.toasts.push(toast);
     this.notify();
@@ -223,9 +226,10 @@ function mountContainer() {
 
 export function useToasts() {
   return {
-    message: useCallback(({ text }: { text: string | ReactNode }) => {
+    message: useCallback(({ text, preserve }: { text: string | ReactNode; preserve?: boolean }) => {
       mountContainer();
-      toastStore.add(text);
+      toastStore.add(text, preserve);
     }, [])
   };
 }
+
