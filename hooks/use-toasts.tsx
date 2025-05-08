@@ -23,6 +23,8 @@ type Toast = {
   pause?: () => void;
   resume?: () => void;
   preserve?: boolean;
+  action?: string;
+  onAction?: () => void;
 };
 
 let root: ReturnType<typeof createRoot> | null = null;
@@ -32,13 +34,15 @@ const toastStore = {
   toasts: [] as Toast[],
   listeners: new Set<() => void>(),
 
-  add(text: string | ReactNode, preserve?: boolean) {
+  add(text: string | ReactNode, preserve?: boolean, action?: string, onAction?: () => void) {
     const id = toastId++;
 
     const toast: Toast = {
       id,
       text,
       preserve,
+      action,
+      onAction
     };
 
     if (!toast.preserve) {
@@ -194,18 +198,43 @@ function ToastContainer() {
                   : "translate3d(0, 100%, 150px) scale(1)"
               }}
             >
-              <div className="flex items-center justify-between text-[.875rem]">
+              <div className="flex flex-col items-center justify-between text-[.875rem]">
                 <div className="w-full h-full flex items-center justify-between gap-4">
                   <span>{toast.text}</span>
-                  <Button
-                    type="tertiary"
-                    svgOnly
-                    size="small"
-                    onClick={() => toastStore.remove(toast.id)}
-                  >
-                    <CloseIcon />
-                  </Button>
+                  {!toast.action && (
+                    <Button
+                      type="tertiary"
+                      svgOnly
+                      size="small"
+                      onClick={() => toastStore.remove(toast.id)}
+                    >
+                      <CloseIcon />
+                    </Button>
+                  )}
                 </div>
+                {toast.action && (
+                  <div className="w-full flex items-center justify-end gap-2">
+                    <Button
+                      type="tertiary"
+                      size="small"
+                      onClick={() => toastStore.remove(toast.id)}
+                    >
+                      Dismiss
+                    </Button>
+                    <Button
+                      type="primary"
+                      size="small"
+                      onClick={() => {
+                        if (toast?.onAction) {
+                          toast?.onAction();
+                        }
+                        toastStore.remove(toast.id);
+                      }}
+                    >
+                      {toast.action}
+                    </Button>
+                  </div>
+                )}
               </div>
             </div>
           );
@@ -224,11 +253,18 @@ function mountContainer() {
   root.render(<ToastContainer />);
 }
 
+interface Message {
+  text: string | ReactNode;
+  preserve?: boolean;
+  action?: string;
+  onAction?: () => void;
+}
+
 export function useToasts() {
   return {
-    message: useCallback(({ text, preserve }: { text: string | ReactNode; preserve?: boolean }) => {
+    message: useCallback(({ text, preserve, action, onAction }: Message) => {
       mountContainer();
-      toastStore.add(text, preserve);
+      toastStore.add(text, preserve, action, onAction);
     }, [])
   };
 }
