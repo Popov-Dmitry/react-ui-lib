@@ -67,6 +67,8 @@
     --ds-gray-alpha-200: hsla(0, 0%, 100%, 0.09);
     --ds-gray-alpha-400: hsla(0, 0%, 100%, 0.14);
     --ds-background-100: hsla(0,0%,4%, 1);
+    --ds-shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.145);
+    --ds-shadow-small: 0px 1px 2px rgba(0, 0, 0, 0.16);
 
     /*textarea*/
     --ds-red-300: oklch(31.47% 0.1105 20.96);
@@ -78,8 +80,6 @@
     --ds-input-ring: 0 0 0 1px var(--ds-gray-alpha-600), 0 0 0 4px rgba(255, 255, 255, .24);
 
     /*material*/
-    --ds-shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.145);
-    --ds-shadow-small: 0px 1px 2px rgba(0, 0, 0, 0.16);
     --ds-shadow-border-small: var(--ds-shadow-border), 0px 1px 2px rgba(0, 0, 0, 0.16);
     --ds-shadow-medium: 0px 2px 2px rgba(0, 0, 0, 0.32), 0px 8px 8px -8px rgba(0, 0, 0, 0.16);
     --ds-shadow-border-medium: var(--ds-shadow-border), 0px 2px 2px rgba(0, 0, 0, 0.32), 0px 8px 8px -8px rgba(0, 0, 0, 0.16);
