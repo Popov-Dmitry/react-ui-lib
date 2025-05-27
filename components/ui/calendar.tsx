@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { formatInTimeZone } from "date-fns-tz";
 import { useClickOutside } from "@/hooks/use-click-outside";
+import clsx from "clsx";
 
 const ArrowLeft = () => (
   <svg
@@ -90,6 +91,9 @@ interface CalendarProps {
   compact?: boolean;
   isDocsPage?: boolean;
   stacked?: boolean;
+  horizontalLayout?: boolean;
+  showTimeInput?: boolean;
+  popoverAlignment?: "start" | "center" | "end";
   value: RangeValue | null;
   onChange: (date: RangeValue | null) => void;
   presets?: {
@@ -109,6 +113,9 @@ export const Calendar = ({
                            compact = false,
                            isDocsPage = false,
                            stacked = false,
+                           horizontalLayout = false,
+                           showTimeInput = true,
+                           popoverAlignment = "start",
                            value,
                            onChange,
                            presets,
@@ -222,119 +229,137 @@ export const Calendar = ({
         <Material
           ref={calendarRef}
           type="menu"
-          className="p-3 w-[280px] font-sans absolute top-12 z-10"
+          className={clsx(
+            "p-3 font-sans absolute top-12 z-10",
+            horizontalLayout ? "w-[462px]" : "w-[280px]",
+            popoverAlignment === "center" && "left-[125px] -translate-x-1/2",
+            popoverAlignment === "end" && "left-[250px] -translate-x-full"
+          )}
         >
-          <div>
-            <div className="flex justify-between items-center mb-3">
-              <h2 className="text-sm text-gray-1000 font-medium">
-                {formatInTimeZone(currentDate, selectedTimezone, "MMMM yyyy")}
-              </h2>
-              <div className="flex gap-0.5">
-                <Button variant="unstyled" onClick={prevMonth}><ArrowLeft /></Button>
-                <Button variant="unstyled" onClick={nextMonth}><ArrowRight /></Button>
+          <div className={clsx(horizontalLayout && "flex gap-5")}>
+            <div>
+              <div className="flex justify-between items-center mb-3">
+                <h2 className="text-sm text-gray-1000 font-medium">
+                  {formatInTimeZone(currentDate, selectedTimezone, "MMMM yyyy")}
+                </h2>
+                <div className="flex gap-0.5">
+                  <Button variant="unstyled" onClick={prevMonth}><ArrowLeft /></Button>
+                  <Button variant="unstyled" onClick={nextMonth}><ArrowRight /></Button>
+                </div>
               </div>
-            </div>
-            <div className="grid grid-cols-7 text-center text-xs text-gray-900 uppercase mb-2">
-              <div>M</div>
-              <div>T</div>
-              <div>W</div>
-              <div>T</div>
-              <div>F</div>
-              <div>S</div>
-              <div>S</div>
-            </div>
-            <div className="grid grid-cols-7 items-center gap-y-2">
-              {daysArray.map((day) => {
-                const isStart = value?.start && isSameDay(day, value.start);
-                const isEnd = value?.end && isSameDay(day, value.end);
-                const currentHover = hoverDate && isSelecting && isSameDay(day, hoverDate);
-                const isInRange =
-                  value?.start &&
-                  ((value.end && isWithinInterval(day, { start: value.start, end: value.end })) ||
-                    (hoverDate && isWithinInterval(day, { start: value.start, end: hoverDate })));
-                const isAllowedDate = (minValue ? day >= minValue : true) && (maxValue ? day <= maxValue : true);
+              <div className="grid grid-cols-7 text-center text-xs text-gray-900 uppercase mb-2">
+                <div>M</div>
+                <div>T</div>
+                <div>W</div>
+                <div>T</div>
+                <div>F</div>
+                <div>S</div>
+                <div>S</div>
+              </div>
+              <div className="grid grid-cols-7 items-center gap-y-2">
+                {daysArray.map((day) => {
+                  const isStart = value?.start && isSameDay(day, value.start);
+                  const isEnd = value?.end && isSameDay(day, value.end);
+                  const currentHover = hoverDate && isSelecting && isSameDay(day, hoverDate);
+                  const isInRange =
+                    value?.start &&
+                    ((value.end && isWithinInterval(day, { start: value.start, end: value.end })) ||
+                      (hoverDate && isWithinInterval(day, { start: value.start, end: hoverDate })));
+                  const isAllowedDate = (minValue ? day >= minValue : true) && (maxValue ? day <= maxValue : true);
 
-                return (
-                  <div
-                    key={day.toString()}
-                    className={`flex items-center justify-center text-sm text-center rounded transition ${
-                      isSameMonth(day, currentDate) && isAllowedDate ? "bg-white text-gray-1000" : "bg-white text-gray-700"
-                    } ${
-                      isInRange && !isStart && !isEnd && !currentHover ? "!bg-accents-2 rounded-none" : ""
-                    } ${
-                      isAllowedDate ? "cursor-pointer" : "cursor-not-allowed"
-                    }`}
-                    onMouseEnter={() => isAllowedDate && handleMouseEnter(day)}
-                    onClick={() => isAllowedDate && handleDateClick(day)}
-                  >
-                    <div className={`h-8 w-8 flex items-center justify-center rounded ${
-                      (isStart || isEnd || currentHover) && isAllowedDate ? " !bg-gray-1000 !text-background-100" : ""
-                    } ${
-                      !isStart && !isEnd && !currentHover && !isToday(day) && isAllowedDate ? "hover:text-gray-1000 hover:border hover:border-gray-alpha-500" : ""
-                    }${
-                      currentHover && isAllowedDate ? " !shadow-focus-calendar-date" : ""
-                    }${
-                      isToday(day) ? " !bg-blue-900 !text-background-100" : ""
-                    }`}>
-                      {formatInTimeZone(day, selectedTimezone, "d")}
+                  return (
+                    <div
+                      key={day.toString()}
+                      className={`flex items-center justify-center text-sm text-center rounded transition ${
+                        isSameMonth(day, currentDate) && isAllowedDate ? "bg-white text-gray-1000" : "bg-white text-gray-700"
+                      } ${
+                        isInRange && !isStart && !isEnd && !currentHover ? "!bg-accents-2 rounded-none" : ""
+                      } ${
+                        isAllowedDate ? "cursor-pointer" : "cursor-not-allowed"
+                      }`}
+                      onMouseEnter={() => isAllowedDate && handleMouseEnter(day)}
+                      onClick={() => isAllowedDate && handleDateClick(day)}
+                    >
+                      <div className={`h-8 w-8 flex items-center justify-center rounded ${
+                        (isStart || isEnd || currentHover) && isAllowedDate ? " !bg-gray-1000 !text-background-100" : ""
+                      } ${
+                        !isStart && !isEnd && !currentHover && !isToday(day) && isAllowedDate ? "hover:text-gray-1000 hover:border hover:border-gray-alpha-500" : ""
+                      }${
+                        currentHover && isAllowedDate ? " !shadow-focus-calendar-date" : ""
+                      }${
+                        isToday(day) ? " !bg-blue-900 !text-background-100" : ""
+                      }`}>
+                        {formatInTimeZone(day, selectedTimezone, "d")}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
-            <div className={`mt-3 -mx-3 pt-2.5 px-3 border-t border-gray-alpha-100 flex flex-col gap-2`}>
-              <div>
-                <div className="text-[13px] text-gray-900 capitalize">Start</div>
-                <div className="grid grid-cols-3 gap-2 mt-1">
-                  <div className="col-span-2">
-                    <Input
-                      size="small"
-                      value={formatInTimeZone(startDate, selectedTimezone, "MMM dd, yyyy")}
-                      onChange={(value) => setStartDate(parse(value || "", "MMM dd, yyyy", new Date()))}
-                    />
+            <div className={clsx(
+              "flex flex-col gap-2",
+              horizontalLayout ? "justify-between" : "mt-3 -mx-3 px-3 pt-2.5 border-t border-gray-alpha-100"
+            )}>
+              <div className="flex flex-col gap-2">
+                <div>
+                  <div className="text-[13px] text-gray-900 capitalize">Start</div>
+                  <div className="grid grid-cols-3 gap-2 mt-1">
+                    <div className={showTimeInput ? "col-span-2" : "col-span-3"}>
+                      <Input
+                        size="small"
+                        value={formatInTimeZone(startDate, selectedTimezone, "MMM dd, yyyy")}
+                        onChange={(value) => setStartDate(parse(value || "", "MMM dd, yyyy", new Date()))}
+                      />
+                    </div>
+                    {showTimeInput && (
+                      <Input
+                        size="small"
+                        value={formatInTimeZone(startTime, selectedTimezone, "HH:mm")}
+                        onChange={(value) => setStartTime(parse(value || "", "HH:mm", new Date()))}
+                      />
+                    )}
                   </div>
-                  <Input
-                    size="small"
-                    value={formatInTimeZone(startTime, selectedTimezone, "HH:mm")}
-                    onChange={(value) => setStartTime(parse(value || "", "HH:mm", new Date()))}
-                  />
+                </div>
+                <div>
+                  <div className="text-[13px] text-gray-900 capitalize">End</div>
+                  <div className="grid grid-cols-3 gap-2 mt-1">
+                    <div className={showTimeInput ? "col-span-2" : "col-span-3"}>
+                      <Input
+                        size="small"
+                        value={formatInTimeZone(endDate, selectedTimezone, "MMM dd, yyyy")}
+                        onChange={(value) => setEndDate(parse(value || "", "MMM dd, yyyy", new Date()))}
+                      />
+                    </div>
+                    {showTimeInput && (
+                      <Input
+                        size="small"
+                        value={formatInTimeZone(endTime, selectedTimezone, "HH:mm")}
+                        onChange={(value) => setEndTime(parse(value || "", "HH:mm", new Date()))}
+                      />
+                    )}
+                  </div>
                 </div>
               </div>
-              <div>
-                <div className="text-[13px] text-gray-900 capitalize">End</div>
-                <div className="grid grid-cols-3 gap-2 mt-1">
-                  <div className="col-span-2">
-                    <Input
-                      size="small"
-                      value={formatInTimeZone(endDate, selectedTimezone, "MMM dd, yyyy")}
-                      onChange={(value) => setEndDate(parse(value || "", "MMM dd, yyyy", new Date()))}
-                    />
-                  </div>
-                  <Input
+              <div className="flex flex-col gap-2">
+                <div className="font-medium flex flex-col">
+                  <Button
+                    type="secondary"
                     size="small"
-                    value={formatInTimeZone(endTime, selectedTimezone, "HH:mm")}
-                    onChange={(value) => setEndTime(parse(value || "", "HH:mm", new Date()))}
+                    suffix={<span className="mt-1 text-xs">↵</span>}
+                    onClick={() => onChange({ start: startTime, end: endTime })}
+                  >
+                    Apply
+                  </Button>
+                </div>
+                <div className="w-fit self-center">
+                  <Select
+                    size="xsmall"
+                    variant="ghost"
+                    options={timezones}
+                    value={selectedTimezone}
+                    onChange={(event) => setSelectedTimezone(event.target.value)}
                   />
                 </div>
-              </div>
-              <div className="font-medium flex flex-col">
-                <Button
-                  type="secondary"
-                  size="small"
-                  suffix={<span className="mt-1 text-xs">↵</span>}
-                  onClick={() => onChange({ start: startTime, end: endTime })}
-                >
-                  Apply
-                </Button>
-              </div>
-              <div className="w-fit self-center">
-                <Select
-                  size="xsmall"
-                  variant="ghost"
-                  options={timezones}
-                  value={selectedTimezone}
-                  onChange={(event) => setSelectedTimezone(event.target.value)}
-                />
               </div>
             </div>
           </div>
