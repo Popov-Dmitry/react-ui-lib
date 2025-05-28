@@ -30,6 +30,7 @@ export const CalendarDemo = () => {
   const [date2, setDate2] = useState<RangeValue | null>(null);
   const [date3, setDate3] = useState<RangeValue | null>(null);
   const [date5, setDate5] = useState<RangeValue | null>(null);
+  const [date6, setDate6] = useState<RangeValue | null>(null);
   const [date7, setDate7] = useState<RangeValue | null>(null);
   const minValue = subDays(new Date().setHours(5), 1); // 2 days ago
   const maxValue = addDays(new Date(), 1); // 2 days from now
@@ -60,7 +61,18 @@ export const CalendarDemo = () => {
         <div className="font-bold text-xl dark:text-white">Stacked</div>
         <Calendar
           isDocsPage
+          onChange={setDate5}
+          presets={presets}
+          stacked
+          value={date5}
+        />
+      </div>
+      <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Presets with default value</div>
+        <Calendar
+          isDocsPage
           onChange={setDate}
+          presetIndex={2}
           presets={presets}
           stacked
           value={date}

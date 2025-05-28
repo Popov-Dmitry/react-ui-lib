@@ -334,12 +334,14 @@ interface CalendarComboboxProps {
       end: Date;
     };
   };
+  presetIndex?: number;
 }
 
 const CalendarCombobox = ({
                             stacked,
                             onChange,
-                            presets
+                            presets,
+                            presetIndex
                           }: CalendarComboboxProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>("");
@@ -363,6 +365,14 @@ const CalendarCombobox = ({
 
   useClickOutside(ref, () => setIsOpen(false));
 
+  useEffect(() => {
+    const array = Object.entries(presets);
+    if (presetIndex !== undefined && presetIndex >= 0 && presetIndex < array.length) {
+      setInputValue(array[presetIndex][1].text);
+      onChange({ start: array[presetIndex][1].start, end: array[presetIndex][1].end });
+    }
+  }, [presetIndex]);
+
   return (
     <div
       ref={ref}
@@ -370,7 +380,7 @@ const CalendarCombobox = ({
     >
       <Input
         prefix={<ClockIcon />}
-        prefixStyling={false}
+        prefixStyling={"pl-2.5"}
         suffix={<ArrowBottomIcon className={clsx("duration-200", isOpen && "rotate-180")} />}
         suffixStyling="cursor-pointer"
         placeholder="Select Period"
@@ -382,7 +392,7 @@ const CalendarCombobox = ({
           stacked ? "rounded-b-none" : "rounded-r-none",
           isOpen && "z-10"
         )}
-        className="placeholder:text-gray-1000 placeholder:opacity-100"
+        className="pl-2 placeholder:text-gray-1000 placeholder:opacity-100"
       />
       <Material
         type="menu"
@@ -558,7 +568,12 @@ export const Calendar = ({
       <div className={clsx(presets && "flex", presets && stacked && "flex-col")}>
         {presets && (
           <div>
-            <CalendarCombobox stacked={stacked} presets={presets} onChange={onChange} />
+            <CalendarCombobox
+              stacked={stacked}
+              presets={presets}
+              onChange={onChange}
+              presetIndex={presetIndex}
+            />
           </div>
         )}
         <div className="flex justify-between items-center">
