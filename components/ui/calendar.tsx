@@ -5,10 +5,13 @@ import {
   endOfWeek,
   isSameDay,
   isSameMonth, isToday,
+  isValid,
   isWithinInterval, parse, startOfDay,
   startOfMonth,
-  startOfWeek,
-  subMonths
+  startOfWeek, sub,
+  subDays, subHours, subMinutes,
+  subMonths,
+  subWeeks, subYears
 } from "date-fns";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -18,8 +21,36 @@ import { Select } from "@/components/ui/select";
 import { formatInTimeZone } from "date-fns-tz";
 import { useClickOutside } from "@/hooks/use-click-outside";
 import clsx from "clsx";
+import { enUS } from "date-fns/locale";
 
-const ArrowLeft = () => (
+const ClockIcon = () => (
+  <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M14.5 8C14.5 11.5899 11.5899 14.5 8 14.5C4.41015 14.5 1.5 11.5899 1.5 8C1.5 4.41015 4.41015 1.5 8 1.5C11.5899 1.5 14.5 4.41015 14.5 8ZM16 8C16 12.4183 12.4183 16 8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8ZM8.75 4.75V4H7.25V4.75V7.875C7.25 8.18976 7.39819 8.48615 7.65 8.675L9.55 10.1L10.15 10.55L11.05 9.35L10.45 8.9L8.75 7.625V4.75Z"
+      className="fill-gray-700"
+    />
+  </svg>
+);
+
+const ArrowBottomIcon = ({ className }: { className?: string }) => (
+  <svg
+    height="16"
+    strokeLinejoin="round"
+    viewBox="0 0 16 16"
+    width="16"
+    className={className}
+  >
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M14.0607 5.49999L13.5303 6.03032L8.7071 10.8535C8.31658 11.2441 7.68341 11.2441 7.29289 10.8535L2.46966 6.03032L1.93933 5.49999L2.99999 4.43933L3.53032 4.96966L7.99999 9.43933L12.4697 4.96966L13 4.43933L14.0607 5.49999Z"
+    />
+  </svg>
+);
+
+const ArrowLeftIcon = () => (
   <svg
     height="16"
     strokeLinejoin="round"
@@ -35,7 +66,7 @@ const ArrowLeft = () => (
   </svg>
 );
 
-const ArrowRight = () => (
+const ArrowRightIcon = () => (
   <svg
     height="16"
     strokeLinejoin="round"
@@ -80,6 +111,326 @@ const ClearIcon = () => (
     />
   </svg>
 );
+
+function parseRelativeDate(input: string) {
+  const regex = /(\d+)\s*(day|week|month|year|hour)s?/i;
+  const match = input.match(regex);
+
+  if (!match) return null;
+
+  const value = parseInt(match[1]);
+  const unit = match[2].toLowerCase() + "s";
+
+  const now = new Date();
+  const start = startOfDay(sub(now, { [unit]: value }));
+  const end = endOfDay(now);
+
+  return {
+    [input]: { text: input, start, end }
+  };
+}
+
+function parseFixedRange(input: string) {
+  const rangePattern = /(.+)\s*[-–]\s*(.+)/;
+
+  const match = input.match(rangePattern);
+  if (!match) {
+    return parseExactDate(input);
+  }
+
+  const [, startStr, endStr] = match;
+  if (!startStr || !endStr) {
+    return null;
+  }
+
+  const possibleFormats = ["d MMM yyyy", "d MMM", "yyyy-MM-dd"];
+
+  for (const format of possibleFormats) {
+    const now = new Date();
+    const year = now.getFullYear();
+
+    const start = parse(startStr, format, now, { locale: enUS });
+    const end = parse(endStr, format, now, { locale: enUS });
+
+    const finalStart = isValid(start) ? startOfDay(start) : null;
+    const finalEnd = isValid(end) ? endOfDay(end) : null;
+
+    if (finalStart && finalEnd) {
+      if (format === "d MMM") {
+        finalStart.setFullYear(year);
+        finalEnd.setFullYear(year);
+      }
+      return {
+        [input]: { text: input, start: finalStart, end: finalEnd }
+      };
+    }
+  }
+
+  return null;
+}
+
+function parseExactDate(input: string) {
+  const now = new Date();
+  const currentYear = now.getFullYear();
+
+  const dateFormats = ["d MMM yyyy", "d MMM", "yyyy-MM-dd"];
+
+  for (const format of dateFormats) {
+    let date = parse(input.trim(), format, now, { locale: enUS });
+
+    if (isValid(date)) {
+      if (format === "d MMM") {
+        date.setFullYear(currentYear);
+      }
+
+      return {
+        [input]: {
+          text: input,
+          start: startOfDay(date),
+          end: endOfDay(date)
+        }
+      };
+    }
+  }
+
+  return null;
+}
+
+function parseDateInput(input: string) {
+  const relative = parseRelativeDate(input);
+  if (relative) return relative;
+
+  const fixedRange = parseFixedRange(input);
+  if (fixedRange) return fixedRange;
+
+  const exact = parseExactDate(input);
+  if (exact) return exact;
+
+  return null;
+}
+
+const filterPresets = (obj: Record<string, any>, search: string) => {
+  if (!search) {
+    return obj;
+  }
+
+  const searchWords = search.toLowerCase().split("-").filter(Boolean);
+
+  const filtered = Object.fromEntries(
+    Object.entries(obj).filter(([_, value]) => {
+      const keyLower = value.text.toLowerCase();
+      return searchWords.every(word => keyLower.includes(word));
+    })
+  );
+
+  if (Object.entries(filtered).length > 0) {
+    return filtered;
+  }
+
+  const parsed = parseDateInput(search);
+  if (parsed) {
+    return parsed;
+  }
+
+  const numberMatch = search.match(/\d+/);
+  if (!numberMatch) {
+    return {}
+  }
+
+  const n = parseInt(numberMatch[0], 10);
+  const now = new Date();
+
+  return {
+    [`last-${n}-days`]: {
+      text: `Last ${n} Days`,
+      start: startOfDay(subDays(now, n)),
+      end: endOfDay(now),
+    },
+    [`last-${n}-weeks`]: {
+      text: `Last ${n} Weeks`,
+      start: startOfDay(subWeeks(now, n)),
+      end: endOfDay(now),
+    },
+    [`last-${n}-months`]: {
+      text: `Last ${n} Months`,
+      start: startOfDay(subMonths(now, n)),
+      end: endOfDay(now),
+    },
+    [`last-${n}-years`]: {
+      text: `Last ${n} Years`,
+      start: startOfDay(subYears(now, n)),
+      end: endOfDay(now),
+    },
+  };
+};
+
+const typeRelativeTimes = [
+  {
+    text: "45m",
+    start: subMinutes(new Date(), 45),
+    end: new Date(),
+  },
+  {
+    text: "12 hours",
+    start: subHours(new Date(), 12),
+    end: new Date(),
+  },
+  {
+    text: "10d",
+    start: startOfDay(subDays(new Date(), 10)),
+    end: endOfDay(new Date()),
+  },
+  {
+    text: "2 weeks",
+    start: startOfDay(subWeeks(new Date(), 2)),
+    end: endOfDay(new Date()),
+  },
+  {
+    text: "last month",
+    start: startOfDay(subMonths(new Date(), 1)),
+    end: endOfDay(new Date()),
+  },
+  {
+    text: "yesterday",
+    start: startOfDay(subDays(new Date(), 1)),
+    end: endOfDay(subDays(new Date(), 1)),
+  },
+  {
+    text: "today",
+    start: startOfDay(new Date()),
+    end: endOfDay(new Date())
+  }
+];
+const typeFixedTimes = [
+  {
+    text: "Jan 1",
+    start: startOfDay(new Date(new Date().getFullYear(), 0, 1)),
+    end: endOfDay(new Date(new Date().getFullYear(), 0, 1))
+  },
+  {
+    text: "Jan 1 - Jan 2",
+    start: startOfDay(new Date(new Date().getFullYear(), 0, 1)),
+    end: endOfDay(new Date(new Date().getFullYear(), 0, 2))
+  },
+  {
+    text: "1/1",
+    start: startOfDay(new Date(new Date().getFullYear(), 0, 1)),
+    end: endOfDay(new Date(new Date().getFullYear(), 0, 1))
+  },
+  {
+    text: "1/1 - 1/2",
+    start: startOfDay(new Date(new Date().getFullYear(), 0, 1)),
+    end: endOfDay(new Date(new Date().getFullYear(), 0, 2))
+  }
+];
+
+interface CalendarComboboxProps {
+  value?: string | null;
+  onChange: (date: RangeValue | null) => void;
+  presets: {
+    [key: string]: {
+      text: string;
+      start: Date;
+      end: Date;
+    };
+  };
+}
+
+const CalendarCombobox = ({
+                            value,
+                            onChange,
+                            presets
+                          }: CalendarComboboxProps) => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [inputValue, setInputValue] = useState<string>("");
+  const ref = useRef<HTMLDivElement>(null);
+
+  const onFocus = () => {
+    setIsOpen(true);
+  };
+
+  const onChangeInputValue = (value: string) => {
+    setInputValue(value);
+  };
+
+  const onClick = (value: any) => {
+    setInputValue(value.text);
+    onChange({ start: value.start, end: value.end });
+    setIsOpen(false);
+  };
+
+  const filteredPresets = filterPresets(presets, inputValue);
+
+  useClickOutside(ref, () => setIsOpen(false));
+
+  return (
+    <div
+      ref={ref}
+      className="relative w-[250px] inline-block text-sm font-sans"
+    >
+      <Input
+        prefix={<ClockIcon />}
+        prefixStyling={false}
+        suffix={<ArrowBottomIcon className={clsx("duration-200", isOpen && "rotate-180")} />}
+        suffixStyling="cursor-pointer"
+        placeholder="Select Period"
+        onFocus={onFocus}
+        value={inputValue}
+        onChange={onChangeInputValue}
+        wrapperClassName={clsx("rounded-r-none hover:z-10", isOpen && "z-10")}
+      />
+      <Material
+        type="menu"
+        className={clsx(
+          "absolute w-[200%] z-50 top-12 left-0 grid grid-cols-2",
+          isOpen && "opacity-100",
+          !isOpen && "opacity-0 pointer-events-none duration-200"
+        )}
+      >
+        <ul className="p-2 border-r border-r-gray-200">
+          {Object.entries(filteredPresets).length > 0 ? Object.entries(filteredPresets).map(([key, value]) => (
+            <li
+              key={key}
+              className="flex items-center cursor-pointer px-2 w-full h-9 rounded-md hover:bg-gray-alpha-300 active:bg-gray-alpha-300 font-sans text-sm text-gray-1000"
+              onClick={() => onClick(value)}
+            >
+              {value.text}
+            </li>
+          )) : (
+            <li className="flex items-center cursor-pointer px-2 w-full h-9 rounded-md hover:bg-gray-alpha-300 active:bg-gray-alpha-300 font-sans text-sm text-gray-1000">
+              {inputValue}
+            </li>
+          )}
+        </ul>
+        <div className="p-4 pr-[30px]">
+          <div className="font-sans text-gray-900 text-sm">Type relative times</div>
+          <div className="mt-2 flex flex-wrap gap-1">
+            {typeRelativeTimes.map((value) => (
+              <button
+                key={value.text}
+                className="font-mono text-[13px] text-gray-1000 px-1.5 h-5 inline-flex items-center bg-accents-2 border-none rounded cursor-pointer"
+                onClick={() => onClick(value)}
+              >
+                {value.text}
+              </button>
+            ))}
+          </div>
+          <div className="font-sans text-gray-900 text-sm mt-4">Type fixed times</div>
+          <div className="mt-2 flex flex-wrap gap-1">
+            {typeFixedTimes.map((value) => (
+              <button
+                key={value.text}
+                className="font-mono text-[13px] text-gray-1000 px-1.5 h-5 inline-flex items-center bg-accents-2 border-none rounded cursor-pointer"
+              >
+                {value.text}
+              </button>
+            ))}
+          </div>
+        </div>
+      </Material>
+    </div>
+  );
+};
 
 export interface RangeValue {
   start: Date | null;
@@ -199,30 +550,37 @@ export const Calendar = ({
 
   return (
     <div className="relative">
-      <div className="flex justify-between items-center">
-        <div className="relative">
-          <Button
-            className="w-[250px] !justify-start"
-            prefix={<CalendarIcon />}
-            type="secondary"
-            onClick={() => setIsOpen((prevState) => !prevState)}
-          >
-            {value?.start && value?.end ?
-              `${formatInTimeZone(value.start, selectedTimezone, "MMM d")} - ${formatInTimeZone(value.end, selectedTimezone, "d")}`
-              : "Select Date Range"
-            }
-          </Button>
-          {value?.start && value?.end && (
+      <div className={clsx(presets && "flex")}>
+        {presets && (
+          <div>
+            <CalendarCombobox presets={presets} onChange={onChange} />
+          </div>
+        )}
+        <div className="flex justify-between items-center">
+          <div className="relative">
             <Button
-              aria-label="Clear input value"
-              svgOnly
-              variant="unstyled"
-              className="absolute right-0 top-1/2 -translate-y-1/2 fill-gray-700 hover:fill-gray-1000"
-              onClick={() => onChange(null)}
+              className={clsx("w-[250px] !justify-start", presets && "rounded-l-none -ml-[1px]")}
+              prefix={<CalendarIcon />}
+              type="secondary"
+              onClick={() => setIsOpen((prevState) => !prevState)}
             >
-              <ClearIcon />
+              {value?.start && value?.end ?
+                `${formatInTimeZone(value.start, selectedTimezone, "MMM d")} - ${formatInTimeZone(value.end, selectedTimezone, "d")}`
+                : "Select Date Range"
+              }
             </Button>
-          )}
+            {value?.start && value?.end && (
+              <Button
+                aria-label="Clear input value"
+                svgOnly
+                variant="unstyled"
+                className="absolute right-0 top-1/2 -translate-y-1/2 fill-gray-700 hover:fill-gray-1000"
+                onClick={() => onChange(null)}
+              >
+                <ClearIcon />
+              </Button>
+            )}
+          </div>
         </div>
       </div>
       {isOpen && (
@@ -232,6 +590,7 @@ export const Calendar = ({
           className={clsx(
             "p-3 font-sans absolute top-12 z-10",
             horizontalLayout ? "w-[462px]" : "w-[280px]",
+            presets && "left-[250px]",
             popoverAlignment === "center" && "left-[125px] -translate-x-1/2",
             popoverAlignment === "end" && "left-[250px] -translate-x-full"
           )}
@@ -243,8 +602,8 @@ export const Calendar = ({
                   {formatInTimeZone(currentDate, selectedTimezone, "MMMM yyyy")}
                 </h2>
                 <div className="flex gap-0.5">
-                  <Button variant="unstyled" onClick={prevMonth}><ArrowLeft /></Button>
-                  <Button variant="unstyled" onClick={nextMonth}><ArrowRight /></Button>
+                  <Button variant="unstyled" onClick={prevMonth}><ArrowLeftIcon /></Button>
+                  <Button variant="unstyled" onClick={nextMonth}><ArrowRightIcon /></Button>
                 </div>
               </div>
               <div className="grid grid-cols-7 text-center text-xs text-gray-900 uppercase mb-2">

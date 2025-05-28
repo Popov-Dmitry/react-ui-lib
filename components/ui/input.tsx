@@ -25,6 +25,7 @@ interface InputProps {
   onBlur?: () => void;
   ref?: React.RefObject<HTMLInputElement | null>;
   className?: string;
+  wrapperClassName?: string;
 }
 
 export const Input = ({
@@ -43,6 +44,7 @@ export const Input = ({
   onBlur,
   ref,
   className,
+  wrapperClassName,
   ...rest
 }: InputProps) => {
   const [_value, set_value] = useState(value || "");
@@ -68,7 +70,7 @@ export const Input = ({
           {label}
         </div>
       )}
-      <div className={`flex items-center duration-150 font-sans ${error ? "shadow-error-input hover:shadow-error-input-hover" : "border border-gray-alpha-400 hover:border-gray-alpha-500 focus-within:border-transparent focus-within:shadow-focus-input"} ${sizes[size]} ${disabled ? "cursor-not-allowed bg-gray-100" : "bg-background-100"}`}>
+      <div className={`flex items-center duration-150 font-sans ${error ? "shadow-error-input hover:shadow-error-input-hover" : "border border-gray-alpha-400 hover:border-gray-alpha-500 focus-within:border-transparent focus-within:shadow-focus-input"} ${sizes[size]} ${disabled ? "cursor-not-allowed bg-gray-100" : "bg-background-100"}${wrapperClassName ? ` ${wrapperClassName}` : ""}`}>
         {prefix && (
           <div
             className={`text-gray-700 fill-gray-700 h-full flex items-center justify-center ${prefixStyling === true ? "bg-background-200 border-r border-gray-alpha-400 px-3" : `pl-3${!prefixStyling ? "" : ` ${prefixStyling}`}`} ${size === "large" ? "rounded-l-lg" : "rounded-l-md"}`}>
