@@ -29,7 +29,7 @@ const ClockIcon = () => (
       fillRule="evenodd"
       clipRule="evenodd"
       d="M14.5 8C14.5 11.5899 11.5899 14.5 8 14.5C4.41015 14.5 1.5 11.5899 1.5 8C1.5 4.41015 4.41015 1.5 8 1.5C11.5899 1.5 14.5 4.41015 14.5 8ZM16 8C16 12.4183 12.4183 16 8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8ZM8.75 4.75V4H7.25V4.75V7.875C7.25 8.18976 7.39819 8.48615 7.65 8.675L9.55 10.1L10.15 10.55L11.05 9.35L10.45 8.9L8.75 7.625V4.75Z"
-      className="fill-gray-700"
+      className="fill-gray-1000"
     />
   </svg>
 );
@@ -40,7 +40,7 @@ const ArrowBottomIcon = ({ className }: { className?: string }) => (
     strokeLinejoin="round"
     viewBox="0 0 16 16"
     width="16"
-    className={className}
+    className={clsx("fill-gray-1000", className)}
   >
     <path
       fillRule="evenodd"
@@ -325,7 +325,7 @@ const typeFixedTimes = [
 ];
 
 interface CalendarComboboxProps {
-  value?: string | null;
+  stacked: boolean;
   onChange: (date: RangeValue | null) => void;
   presets: {
     [key: string]: {
@@ -337,7 +337,7 @@ interface CalendarComboboxProps {
 }
 
 const CalendarCombobox = ({
-                            value,
+                            stacked,
                             onChange,
                             presets
                           }: CalendarComboboxProps) => {
@@ -377,7 +377,12 @@ const CalendarCombobox = ({
         onFocus={onFocus}
         value={inputValue}
         onChange={onChangeInputValue}
-        wrapperClassName={clsx("rounded-r-none hover:z-10", isOpen && "z-10")}
+        wrapperClassName={clsx(
+          "hover:z-10",
+          stacked ? "rounded-b-none" : "rounded-r-none",
+          isOpen && "z-10"
+        )}
+        className="placeholder:text-gray-1000 placeholder:opacity-100"
       />
       <Material
         type="menu"
@@ -550,16 +555,20 @@ export const Calendar = ({
 
   return (
     <div className="relative">
-      <div className={clsx(presets && "flex")}>
+      <div className={clsx(presets && "flex", presets && stacked && "flex-col")}>
         {presets && (
           <div>
-            <CalendarCombobox presets={presets} onChange={onChange} />
+            <CalendarCombobox stacked={stacked} presets={presets} onChange={onChange} />
           </div>
         )}
         <div className="flex justify-between items-center">
           <div className="relative">
             <Button
-              className={clsx("w-[250px] !justify-start", presets && "rounded-l-none -ml-[1px]")}
+              className={clsx(
+                "w-[250px] !justify-start",
+                presets && !stacked && "rounded-l-none -ml-[1px]",
+                presets && stacked && "rounded-t-none -mt-[1px]"
+              )}
               prefix={<CalendarIcon />}
               type="secondary"
               onClick={() => setIsOpen((prevState) => !prevState)}
@@ -590,7 +599,8 @@ export const Calendar = ({
           className={clsx(
             "p-3 font-sans absolute top-12 z-10",
             horizontalLayout ? "w-[462px]" : "w-[280px]",
-            presets && "left-[250px]",
+            presets && !stacked && "left-[250px]",
+            presets && stacked && "top-[88px]",
             popoverAlignment === "center" && "left-[125px] -translate-x-1/2",
             popoverAlignment === "end" && "left-[250px] -translate-x-full"
           )}
