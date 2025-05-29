@@ -29,6 +29,7 @@ export const CalendarDemo = () => {
   const [date, setDate] = useState<RangeValue | null>(null);
   const [date2, setDate2] = useState<RangeValue | null>(null);
   const [date3, setDate3] = useState<RangeValue | null>(null);
+  const [date4, setDate4] = useState<RangeValue | null>(null);
   const [date5, setDate5] = useState<RangeValue | null>(null);
   const [date6, setDate6] = useState<RangeValue | null>(null);
   const [date7, setDate7] = useState<RangeValue | null>(null);
@@ -58,6 +59,16 @@ export const CalendarDemo = () => {
         <Calendar isDocsPage onChange={setDate3} presets={presets} value={date3} />
       </div>
       <div className="flex flex-col gap-2 w-1/2">
+        <div className="font-bold text-xl dark:text-white">Compact</div>
+        <Calendar
+          compact
+          isDocsPage
+          onChange={setDate4}
+          presets={presets}
+          value={date4}
+        />
+      </div>
+      <div className="flex flex-col gap-2 w-1/2">
         <div className="font-bold text-xl dark:text-white">Stacked</div>
         <Calendar
           isDocsPage
@@ -71,11 +82,11 @@ export const CalendarDemo = () => {
         <div className="font-bold text-xl dark:text-white">Presets with default value</div>
         <Calendar
           isDocsPage
-          onChange={setDate}
+          onChange={setDate6}
           presetIndex={2}
           presets={presets}
           stacked
-          value={date}
+          value={date6}
         />
       </div>
       <div className="flex flex-col gap-2 w-1/2">

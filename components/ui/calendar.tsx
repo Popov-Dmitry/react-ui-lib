@@ -22,6 +22,7 @@ import { formatInTimeZone } from "date-fns-tz";
 import { useClickOutside } from "@/hooks/use-click-outside";
 import clsx from "clsx";
 import { enUS } from "date-fns/locale";
+import { twMerge } from "tailwind-merge";
 
 const ClockIcon = () => (
   <svg height="16" strokeLinejoin="round" viewBox="0 0 16 16" width="16">
@@ -326,6 +327,7 @@ const typeFixedTimes = [
 
 interface CalendarComboboxProps {
   stacked: boolean;
+  compact: boolean;
   onChange: (date: RangeValue | null) => void;
   presets: {
     [key: string]: {
@@ -339,6 +341,7 @@ interface CalendarComboboxProps {
 
 const CalendarCombobox = ({
                             stacked,
+                            compact,
                             onChange,
                             presets,
                             presetIndex
@@ -376,13 +379,18 @@ const CalendarCombobox = ({
   return (
     <div
       ref={ref}
-      className="relative w-[250px] inline-block text-sm font-sans"
+      className={twMerge(clsx(
+        "inline-block text-sm font-sans",
+        compact ? "w-[180px] absolute left-[38px]" : "w-[250px] relative",
+        compact && isOpen && "pl-0",
+        compact && !isOpen && "pl-[140px]",
+      ))}
     >
       <Input
-        prefix={<ClockIcon />}
+        prefix={compact ? undefined : <ClockIcon />}
         prefixStyling={"pl-2.5"}
         suffix={<ArrowBottomIcon className={clsx("duration-200", isOpen && "rotate-180")} />}
-        suffixStyling="cursor-pointer"
+        suffixStyling={clsx("cursor-pointer", compact && !isOpen && "w-10 !px-0")}
         placeholder="Select Period"
         onFocus={onFocus}
         value={inputValue}
@@ -390,14 +398,19 @@ const CalendarCombobox = ({
         wrapperClassName={clsx(
           "hover:z-10",
           stacked ? "rounded-b-none" : "rounded-r-none",
+          compact && "rounded-l-none ",
           isOpen && "z-10"
         )}
-        className="pl-2 placeholder:text-gray-1000 placeholder:opacity-100"
+        className={clsx(
+          "pl-2 placeholder:!text-gray-1000 placeholder:!opacity-100",
+          compact && !isOpen && "!w-0 !px-0"
+        )}
       />
       <Material
         type="menu"
         className={clsx(
-          "absolute w-[200%] z-50 top-12 left-0 grid grid-cols-2",
+          "absolute z-50 top-12 left-0",
+          compact ? "w-full" : "grid grid-cols-2 w-[200%]",
           isOpen && "opacity-100",
           !isOpen && "opacity-0 pointer-events-none duration-200"
         )}
@@ -417,31 +430,33 @@ const CalendarCombobox = ({
             </li>
           )}
         </ul>
-        <div className="p-4 pr-[30px]">
-          <div className="font-sans text-gray-900 text-sm">Type relative times</div>
-          <div className="mt-2 flex flex-wrap gap-1">
-            {typeRelativeTimes.map((value) => (
-              <button
-                key={value.text}
-                className="font-mono text-[13px] text-gray-1000 px-1.5 h-5 inline-flex items-center bg-accents-2 border-none rounded cursor-pointer"
-                onClick={() => onClick(value)}
-              >
-                {value.text}
-              </button>
-            ))}
+        {!compact && (
+          <div className="p-4 pr-[30px]">
+            <div className="font-sans text-gray-900 text-sm">Type relative times</div>
+            <div className="mt-2 flex flex-wrap gap-1">
+              {typeRelativeTimes.map((value) => (
+                <button
+                  key={value.text}
+                  className="font-mono text-[13px] text-gray-1000 px-1.5 h-5 inline-flex items-center bg-accents-2 border-none rounded cursor-pointer"
+                  onClick={() => onClick(value)}
+                >
+                  {value.text}
+                </button>
+              ))}
+            </div>
+            <div className="font-sans text-gray-900 text-sm mt-4">Type fixed times</div>
+            <div className="mt-2 flex flex-wrap gap-1">
+              {typeFixedTimes.map((value) => (
+                <button
+                  key={value.text}
+                  className="font-mono text-[13px] text-gray-1000 px-1.5 h-5 inline-flex items-center bg-accents-2 border-none rounded cursor-pointer"
+                >
+                  {value.text}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="font-sans text-gray-900 text-sm mt-4">Type fixed times</div>
-          <div className="mt-2 flex flex-wrap gap-1">
-            {typeFixedTimes.map((value) => (
-              <button
-                key={value.text}
-                className="font-mono text-[13px] text-gray-1000 px-1.5 h-5 inline-flex items-center bg-accents-2 border-none rounded cursor-pointer"
-              >
-                {value.text}
-              </button>
-            ))}
-          </div>
-        </div>
+        )}
       </Material>
     </div>
   );
@@ -565,11 +580,16 @@ export const Calendar = ({
 
   return (
     <div className="relative">
-      <div className={clsx(presets && "flex", presets && stacked && "flex-col")}>
+      <div className={clsx(
+        presets && "flex",
+        presets && stacked && "flex-col",
+        compact && "w-[220px]"
+      )}>
         {presets && (
           <div>
             <CalendarCombobox
               stacked={stacked}
+              compact={compact}
               presets={presets}
               onChange={onChange}
               presetIndex={presetIndex}
@@ -580,9 +600,11 @@ export const Calendar = ({
           <div className="relative">
             <Button
               className={clsx(
-                "w-[250px] !justify-start",
+                "!justify-start",
                 presets && !stacked && "rounded-l-none -ml-[1px]",
-                presets && stacked && "rounded-t-none -mt-[1px]"
+                presets && stacked && "rounded-t-none -mt-[1px]",
+                presets && compact && "rounded-r-none -mr-[1px]",
+                compact ? "w-[180px] gap-1.5" : "w-[250px]"
               )}
               prefix={<CalendarIcon />}
               type="secondary"
@@ -611,14 +633,14 @@ export const Calendar = ({
         <Material
           ref={calendarRef}
           type="menu"
-          className={clsx(
+          className={twMerge(clsx(
             "p-3 font-sans absolute top-12 z-10",
             horizontalLayout ? "w-[462px]" : "w-[280px]",
             presets && !stacked && "left-[250px]",
             presets && stacked && "top-[88px]",
             popoverAlignment === "center" && "left-[125px] -translate-x-1/2",
             popoverAlignment === "end" && "left-[250px] -translate-x-full"
-          )}
+          ))}
         >
           <div className={clsx(horizontalLayout && "flex gap-5")}>
             <div>
