@@ -235,7 +235,7 @@ const filterPresets = (obj: Record<string, any>, search: string) => {
 
   const numberMatch = search.match(/\d+/);
   if (!numberMatch) {
-    return {}
+    return {};
   }
 
   const n = parseInt(numberMatch[0], 10);
@@ -245,23 +245,23 @@ const filterPresets = (obj: Record<string, any>, search: string) => {
     [`last-${n}-days`]: {
       text: `Last ${n} Days`,
       start: startOfDay(subDays(now, n)),
-      end: endOfDay(now),
+      end: endOfDay(now)
     },
     [`last-${n}-weeks`]: {
       text: `Last ${n} Weeks`,
       start: startOfDay(subWeeks(now, n)),
-      end: endOfDay(now),
+      end: endOfDay(now)
     },
     [`last-${n}-months`]: {
       text: `Last ${n} Months`,
       start: startOfDay(subMonths(now, n)),
-      end: endOfDay(now),
+      end: endOfDay(now)
     },
     [`last-${n}-years`]: {
       text: `Last ${n} Years`,
       start: startOfDay(subYears(now, n)),
-      end: endOfDay(now),
-    },
+      end: endOfDay(now)
+    }
   };
 };
 
@@ -269,32 +269,32 @@ const typeRelativeTimes = [
   {
     text: "45m",
     start: subMinutes(new Date(), 45),
-    end: new Date(),
+    end: new Date()
   },
   {
     text: "12 hours",
     start: subHours(new Date(), 12),
-    end: new Date(),
+    end: new Date()
   },
   {
     text: "10d",
     start: startOfDay(subDays(new Date(), 10)),
-    end: endOfDay(new Date()),
+    end: endOfDay(new Date())
   },
   {
     text: "2 weeks",
     start: startOfDay(subWeeks(new Date(), 2)),
-    end: endOfDay(new Date()),
+    end: endOfDay(new Date())
   },
   {
     text: "last month",
     start: startOfDay(subMonths(new Date(), 1)),
-    end: endOfDay(new Date()),
+    end: endOfDay(new Date())
   },
   {
     text: "yesterday",
     start: startOfDay(subDays(new Date(), 1)),
-    end: endOfDay(subDays(new Date(), 1)),
+    end: endOfDay(subDays(new Date(), 1))
   },
   {
     text: "today",
@@ -328,6 +328,7 @@ const typeFixedTimes = [
 interface CalendarComboboxProps {
   stacked: boolean;
   compact: boolean;
+  value: RangeValue | null;
   onChange: (date: RangeValue | null) => void;
   presets: {
     [key: string]: {
@@ -342,12 +343,14 @@ interface CalendarComboboxProps {
 const CalendarCombobox = ({
                             stacked,
                             compact,
+                            value,
                             onChange,
                             presets,
                             presetIndex
                           }: CalendarComboboxProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>("");
+  const [currentPreset, setCurrentPreset] = useState<any | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 
   const onFocus = () => {
@@ -360,6 +363,7 @@ const CalendarCombobox = ({
 
   const onClick = (value: any) => {
     setInputValue(value.text);
+    setCurrentPreset(value)
     onChange({ start: value.start, end: value.end });
     setIsOpen(false);
   };
@@ -372,9 +376,19 @@ const CalendarCombobox = ({
     const array = Object.entries(presets);
     if (presetIndex !== undefined && presetIndex >= 0 && presetIndex < array.length) {
       setInputValue(array[presetIndex][1].text);
+      setCurrentPreset(array[presetIndex][1]);
       onChange({ start: array[presetIndex][1].start, end: array[presetIndex][1].end });
     }
   }, [presetIndex]);
+
+  useEffect(() => {
+    if (currentPreset) {
+      if (currentPreset.start !== value?.start || currentPreset.end !== currentPreset?.end) {
+        setCurrentPreset(null);
+        setInputValue("");
+      }
+    }
+  }, [value]);
 
   return (
     <div
@@ -383,7 +397,7 @@ const CalendarCombobox = ({
         "inline-block text-sm font-sans",
         compact ? "w-[180px] absolute left-[38px]" : "w-[250px] relative",
         compact && isOpen && "pl-0",
-        compact && !isOpen && "pl-[140px]",
+        compact && !isOpen && "pl-[140px]"
       ))}
     >
       <Input
@@ -399,7 +413,7 @@ const CalendarCombobox = ({
           "hover:z-10",
           stacked && !compact && "rounded-b-none",
           !stacked && !compact && "rounded-r-none",
-          compact && "rounded-l-none ",
+          compact && "rounded-l-none",
           isOpen && "z-10"
         )}
         className={clsx(
@@ -426,7 +440,8 @@ const CalendarCombobox = ({
               {value.text}
             </li>
           )) : (
-            <li className="flex items-center cursor-pointer px-2 w-full h-9 rounded-md hover:bg-gray-alpha-300 active:bg-gray-alpha-300 font-sans text-sm text-gray-1000">
+            <li
+              className="flex items-center cursor-pointer px-2 w-full h-9 rounded-md hover:bg-gray-alpha-300 active:bg-gray-alpha-300 font-sans text-sm text-gray-1000">
               {inputValue}
             </li>
           )}
@@ -592,6 +607,7 @@ export const Calendar = ({
               stacked={stacked}
               compact={compact}
               presets={presets}
+              value={value}
               onChange={onChange}
               presetIndex={presetIndex}
             />
