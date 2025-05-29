@@ -406,7 +406,7 @@ const CalendarCombobox = ({
 
   useEffect(() => {
     if (currentPreset) {
-      if (currentPreset.start !== value?.start || currentPreset.end !== currentPreset?.end) {
+      if (currentPreset.start !== value?.start || currentPreset.end !== value?.end) {
         setCurrentPreset(null);
         setInputValue("");
       }
@@ -419,15 +419,18 @@ const CalendarCombobox = ({
       className={twMerge(clsx(
         "inline-block text-sm font-sans",
         compact ? "w-[180px] absolute left-[38px]" : "w-[250px] relative",
-        compact && isOpen && "pl-0",
-        compact && !isOpen && "pl-[140px]"
+        compact && !isOpen && "pl-[140px]",
+        compact && (isOpen || (currentPreset && currentPreset?.start === value?.start && currentPreset?.end === value?.end)) && "pl-0",
       ))}
     >
       <Input
         prefix={compact ? undefined : <ClockIcon />}
         prefixStyling={"pl-2.5"}
         suffix={<ArrowBottomIcon className={clsx("duration-200", isOpen && "rotate-180")} />}
-        suffixStyling={clsx("cursor-pointer", compact && !isOpen && "w-10 !px-0")}
+        suffixStyling={clsx(
+          "cursor-pointer",
+          compact && !isOpen && (!currentPreset || (currentPreset?.start !== value?.start && currentPreset?.end !== value?.end)) && "w-10 !px-0"
+        )}
         placeholder="Select Period"
         onFocus={onFocus}
         value={inputValue}
@@ -437,11 +440,11 @@ const CalendarCombobox = ({
           stacked && !compact && "rounded-b-none",
           !stacked && !compact && "rounded-r-none",
           compact && "rounded-l-none",
-          isOpen && "z-10"
+          (isOpen || (compact && currentPreset && currentPreset?.start === value?.start && currentPreset?.end === value?.end)) && "z-10"
         )}
         className={clsx(
           "pl-2 placeholder:!text-gray-1000 placeholder:!opacity-100",
-          compact && !isOpen && "!w-0 !px-0"
+          compact && !isOpen && (!currentPreset || (currentPreset?.start !== value?.start && currentPreset?.end !== value?.end)) && "!w-0 !px-0"
         )}
       />
       <Material
@@ -676,7 +679,7 @@ export const Calendar = ({
           className={twMerge(clsx(
             "p-3 font-sans absolute top-12 z-10",
             horizontalLayout ? "w-[462px]" : "w-[280px]",
-            presets && !stacked && "left-[250px]",
+            presets && !stacked && !compact && "left-[250px]",
             presets && stacked && "top-[88px]",
             popoverAlignment === "center" && "left-[125px] -translate-x-1/2",
             popoverAlignment === "end" && "left-[250px] -translate-x-full"
