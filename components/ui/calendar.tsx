@@ -268,6 +268,12 @@ const filterPresets = (obj: Record<string, any>, search: string) => {
 };
 
 const formatDateRange = (start: Date, end: Date, timezone: string) => {
+  const sameDay = start.toDateString() === end.toDateString();
+
+  if (sameDay) {
+    return formatInTimeZone(start, timezone, "EEE, MMM d");
+  }
+
   const startMonth = formatInTimeZone(start, timezone, "MMM");
   const startDay = formatInTimeZone(start, timezone, "d");
   const startYear = formatInTimeZone(start, timezone, "yy");
@@ -366,13 +372,13 @@ interface CalendarComboboxProps {
 }
 
 const CalendarCombobox = ({
-                            stacked,
-                            compact,
-                            value,
-                            onChange,
-                            presets,
-                            presetIndex
-                          }: CalendarComboboxProps) => {
+  stacked,
+  compact,
+  value,
+  onChange,
+  presets,
+  presetIndex
+}: CalendarComboboxProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>("");
   const [currentPreset, setCurrentPreset] = useState<any | null>(null);
@@ -534,20 +540,20 @@ interface CalendarProps {
 }
 
 export const Calendar = ({
-                           allowClear = false,
-                           compact = false,
-                           isDocsPage = false,
-                           stacked = false,
-                           horizontalLayout = false,
-                           showTimeInput = true,
-                           popoverAlignment = "start",
-                           value,
-                           onChange,
-                           presets,
-                           presetIndex,
-                           minValue,
-                           maxValue
-                         }: CalendarProps) => {
+  allowClear = false,
+  compact = false,
+  isDocsPage = false,
+  stacked = false,
+  horizontalLayout = false,
+  showTimeInput = true,
+  popoverAlignment = "start",
+  value,
+  onChange,
+  presets,
+  presetIndex,
+  minValue,
+  maxValue
+}: CalendarProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
   const [hoverDate, setHoverDate] = useState<Date | null>(null);
