@@ -113,11 +113,13 @@ const ClearIcon = () => (
   </svg>
 );
 
-function parseRelativeDate(input: string) {
+const parseRelativeDate = (input: string) => {
   const regex = /(\d+)\s*(day|week|month|year|hour)s?/i;
   const match = input.match(regex);
 
-  if (!match) return null;
+  if (!match) {
+    return null;
+  }
 
   const value = parseInt(match[1]);
   const unit = match[2].toLowerCase() + "s";
@@ -129,9 +131,9 @@ function parseRelativeDate(input: string) {
   return {
     [input]: { text: input, start, end }
   };
-}
+};
 
-function parseFixedRange(input: string) {
+const parseFixedRange = (input: string) => {
   const rangePattern = /(.+)\s*[-–]\s*(.+)/;
 
   const match = input.match(rangePattern);
@@ -168,9 +170,9 @@ function parseFixedRange(input: string) {
   }
 
   return null;
-}
+};
 
-function parseExactDate(input: string) {
+const parseExactDate = (input: string) => {
   const now = new Date();
   const currentYear = now.getFullYear();
 
@@ -195,9 +197,9 @@ function parseExactDate(input: string) {
   }
 
   return null;
-}
+};
 
-function parseDateInput(input: string) {
+const parseDateInput = (input: string) => {
   const relative = parseRelativeDate(input);
   if (relative) return relative;
 
@@ -208,7 +210,7 @@ function parseDateInput(input: string) {
   if (exact) return exact;
 
   return null;
-}
+};
 
 const filterPresets = (obj: Record<string, any>, search: string) => {
   if (!search) {
@@ -265,14 +267,14 @@ const filterPresets = (obj: Record<string, any>, search: string) => {
   };
 };
 
-function formatDateRange(start: Date, end: Date, timezone: string) {
-  const startMonth = formatInTimeZone(start, timezone, 'MMM');
-  const startDay = formatInTimeZone(start, timezone, 'd');
-  const startYear = formatInTimeZone(start, timezone, 'yy');
+const formatDateRange = (start: Date, end: Date, timezone: string) => {
+  const startMonth = formatInTimeZone(start, timezone, "MMM");
+  const startDay = formatInTimeZone(start, timezone, "d");
+  const startYear = formatInTimeZone(start, timezone, "yy");
 
-  const endMonth = formatInTimeZone(end, timezone, 'MMM');
-  const endDay = formatInTimeZone(end, timezone, 'd');
-  const endYear = formatInTimeZone(end, timezone, 'yy');
+  const endMonth = formatInTimeZone(end, timezone, "MMM");
+  const endDay = formatInTimeZone(end, timezone, "d");
+  const endYear = formatInTimeZone(end, timezone, "yy");
 
   const sameYear = startYear === endYear;
   const sameMonth = sameYear && startMonth === endMonth;
@@ -286,7 +288,7 @@ function formatDateRange(start: Date, end: Date, timezone: string) {
   }
 
   return `${startMonth} ${startDay} '${startYear} - ${endMonth} ${endDay} '${endYear}`;
-}
+};
 
 const typeRelativeTimes = [
   {
@@ -386,7 +388,7 @@ const CalendarCombobox = ({
 
   const onClick = (value: any) => {
     setInputValue(value.text);
-    setCurrentPreset(value)
+    setCurrentPreset(value);
     onChange({ start: value.start, end: value.end });
     setIsOpen(false);
   };
@@ -420,7 +422,7 @@ const CalendarCombobox = ({
         "inline-block text-sm font-sans",
         compact ? "w-[180px] absolute left-[38px]" : "w-[250px] relative",
         compact && !isOpen && "pl-[140px]",
-        compact && (isOpen || (currentPreset && currentPreset?.start === value?.start && currentPreset?.end === value?.end)) && "pl-0",
+        compact && (isOpen || (currentPreset && currentPreset?.start === value?.start && currentPreset?.end === value?.end)) && "pl-0"
       ))}
     >
       <Input
