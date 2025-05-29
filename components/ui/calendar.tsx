@@ -397,7 +397,8 @@ const CalendarCombobox = ({
         onChange={onChangeInputValue}
         wrapperClassName={clsx(
           "hover:z-10",
-          stacked ? "rounded-b-none" : "rounded-r-none",
+          stacked && !compact && "rounded-b-none",
+          !stacked && !compact && "rounded-r-none",
           compact && "rounded-l-none ",
           isOpen && "z-10"
         )}
@@ -601,8 +602,8 @@ export const Calendar = ({
             <Button
               className={clsx(
                 "!justify-start focus:!border-transparent focus:!shadow-focus-input",
-                presets && !stacked && "rounded-l-none -ml-[1px]",
-                presets && stacked && "rounded-t-none -mt-[1px]",
+                presets && !stacked && !compact && "rounded-l-none -ml-[1px]",
+                presets && stacked && !compact && "rounded-t-none -mt-[1px]",
                 presets && compact && "rounded-r-none -mr-[1px]",
                 compact ? "w-[180px] gap-1.5" : "w-[250px]"
               )}
