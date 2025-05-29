@@ -600,7 +600,7 @@ export const Calendar = ({
           <div className="relative">
             <Button
               className={clsx(
-                "!justify-start",
+                "!justify-start focus:!border-transparent focus:!shadow-focus-input",
                 presets && !stacked && "rounded-l-none -ml-[1px]",
                 presets && stacked && "rounded-t-none -mt-[1px]",
                 presets && compact && "rounded-r-none -mr-[1px]",
