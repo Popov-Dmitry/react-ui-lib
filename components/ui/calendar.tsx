@@ -265,6 +265,29 @@ const filterPresets = (obj: Record<string, any>, search: string) => {
   };
 };
 
+function formatDateRange(start: Date, end: Date, timezone: string) {
+  const startMonth = formatInTimeZone(start, timezone, 'MMM');
+  const startDay = formatInTimeZone(start, timezone, 'd');
+  const startYear = formatInTimeZone(start, timezone, 'yy');
+
+  const endMonth = formatInTimeZone(end, timezone, 'MMM');
+  const endDay = formatInTimeZone(end, timezone, 'd');
+  const endYear = formatInTimeZone(end, timezone, 'yy');
+
+  const sameYear = startYear === endYear;
+  const sameMonth = sameYear && startMonth === endMonth;
+
+  if (sameMonth) {
+    return `${startMonth} ${startDay} - ${endDay}`;
+  }
+
+  if (sameYear) {
+    return `${startMonth} ${startDay} - ${endMonth} ${endDay}`;
+  }
+
+  return `${startMonth} ${startDay} '${startYear} - ${endMonth} ${endDay} '${endYear}`;
+}
+
 const typeRelativeTimes = [
   {
     text: "45m",
@@ -628,7 +651,7 @@ export const Calendar = ({
               onClick={() => setIsOpen((prevState) => !prevState)}
             >
               {value?.start && value?.end ?
-                `${formatInTimeZone(value.start, selectedTimezone, "MMM d")} - ${formatInTimeZone(value.end, selectedTimezone, "d")}`
+                formatDateRange(value.start, value.end, selectedTimezone)
                 : "Select Date Range"
               }
             </Button>
