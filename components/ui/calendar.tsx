@@ -2,7 +2,7 @@ import {
   addDays,
   addMonths, endOfDay,
   endOfMonth,
-  endOfWeek,
+  endOfWeek, format, isEqual,
   isSameDay,
   isSameMonth, isToday,
   isValid,
@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Material } from "@/components/ui/material";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { formatInTimeZone } from "date-fns-tz";
+import { formatInTimeZone, fromZonedTime } from "date-fns-tz";
 import { useClickOutside } from "@/hooks/use-click-outside";
 import clsx from "clsx";
 import { enUS } from "date-fns/locale";
@@ -268,32 +268,49 @@ const filterPresets = (obj: Record<string, any>, search: string) => {
 };
 
 const formatDateRange = (start: Date, end: Date, timezone: string) => {
-  const sameDay = start.toDateString() === end.toDateString();
+  const isStartMidnight = isEqual(start, startOfDay(start));
+  const isEndEOD = isEqual(end, endOfDay(end));
+  const sameDay = isSameDay(start, end);
+
+  const formatSingle = (date: Date) =>
+    formatInTimeZone(
+      date,
+      timezone,
+      isStartMidnight ? "EEE, MMM d" : "EEE, MMM d, HH:mm"
+    );
+
+  const formatMonth = (date: Date) => formatInTimeZone(date, timezone, "MMM");
+  const formatDay = (date: Date) => formatInTimeZone(date, timezone, "d");
+  const formatYear = (date: Date) => formatInTimeZone(date, timezone, "yy");
+
+  const formatDateWithTimeIfNeeded = (date: Date, showTime: boolean) =>
+    formatInTimeZone(date, timezone, showTime ? "MMM d, HH:mm" : "MMM d");
 
   if (sameDay) {
-    return formatInTimeZone(start, timezone, "EEE, MMM d");
+    return formatSingle(start);
   }
 
-  const startMonth = formatInTimeZone(start, timezone, "MMM");
-  const startDay = formatInTimeZone(start, timezone, "d");
-  const startYear = formatInTimeZone(start, timezone, "yy");
+  const sameMonth = formatMonth(start) === formatMonth(end) && formatYear(start) === formatYear(end);
+  const sameYear = formatYear(start) === formatYear(end);
 
-  const endMonth = formatInTimeZone(end, timezone, "MMM");
-  const endDay = formatInTimeZone(end, timezone, "d");
-  const endYear = formatInTimeZone(end, timezone, "yy");
+  const startHasTime = !isStartMidnight;
+  const endHasTime = !isEndEOD;
 
-  const sameYear = startYear === endYear;
-  const sameMonth = sameYear && startMonth === endMonth;
+  if (startHasTime || endHasTime) {
+    const startFormatted = formatDateWithTimeIfNeeded(start, startHasTime);
+    const endFormatted = formatDateWithTimeIfNeeded(end, endHasTime);
+    return `${startFormatted} - ${endFormatted}`;
+  }
 
   if (sameMonth) {
-    return `${startMonth} ${startDay} - ${endDay}`;
+    return `${formatMonth(start)} ${formatDay(start)} - ${formatDay(end)}`;
   }
 
   if (sameYear) {
-    return `${startMonth} ${startDay} - ${endMonth} ${endDay}`;
+    return `${formatMonth(start)} ${formatDay(start)} - ${formatMonth(end)} ${formatDay(end)}`;
   }
 
-  return `${startMonth} ${startDay} '${startYear} - ${endMonth} ${endDay} '${endYear}`;
+  return `${formatMonth(start)} ${formatDay(start)} '${formatYear(start)} - ${formatMonth(end)} ${formatDay(end)} '${formatYear(end)}`;
 };
 
 const typeRelativeTimes = [
@@ -558,10 +575,6 @@ export const Calendar = ({
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
   const [hoverDate, setHoverDate] = useState<Date | null>(null);
   const [isSelecting, setIsSelecting] = useState<boolean>(false);
-  const [startDate, setStartDate] = useState<Date>(value?.start || new Date());
-  const [startTime, setStartTime] = useState<Date>(startOfDay(value?.start || new Date()));
-  const [endDate, setEndDate] = useState<Date>(value?.end || new Date());
-  const [endTime, setEndTime] = useState<Date>(endOfDay(value?.end || new Date()));
   const timezones = useMemo(() => ([
     {
       value: "UTC",
@@ -574,6 +587,14 @@ export const Calendar = ({
 
   ]), []);
   const [selectedTimezone, setSelectedTimezone] = useState(timezones[1].value);
+  const [startDate, setStartDate] = useState<string>(formatInTimeZone(value?.start || new Date(), selectedTimezone, "MMM dd, yyyy"));
+  const [startTime, setStartTime] = useState<string>(formatInTimeZone(startOfDay(value?.start || new Date()), selectedTimezone, "HH:mm"));
+  const [endDate, setEndDate] = useState<string>(formatInTimeZone(value?.end || new Date(), selectedTimezone, "MMM dd, yyyy"));
+  const [endTime, setEndTime] = useState<string>(formatInTimeZone(endOfDay(value?.end || new Date()), selectedTimezone, "HH:mm"));
+  const [startDateError, setStartDateError] = useState<boolean>(false);
+  const [startTimeError, setStartTimeError] = useState<boolean>(false);
+  const [endDateError, setEndDateError] = useState<boolean>(false);
+  const [endTimeError, setEndTimeError] = useState<boolean>(false);
   const calendarRef = useRef<HTMLDivElement | null>(null);
 
   useClickOutside(calendarRef, () => setIsOpen(false));
@@ -621,11 +642,41 @@ export const Calendar = ({
     }
   };
 
+  const onApply = () => {
+    const parsedStartDate = parse(startDate, "MMM dd, yyyy", new Date());
+    const parsedStartTime = parse(startTime || "", "HH:mm", new Date());
+    const parsedEndDate = parse(endDate, "MMM dd, yyyy", new Date());
+    const parsedEndTime = parse(endTime || "", "HH:mm", new Date());
+
+    if (
+      parsedStartDate.toString() === "Invalid Date" ||
+      parsedStartTime.toString() === "Invalid Date" ||
+      parsedEndDate.toString() === "Invalid Date" ||
+      parsedEndTime.toString() === "Invalid Date"
+    ) {
+      setStartDateError(parsedStartDate.toString() === "Invalid Date");
+      setStartTimeError(parsedStartTime.toString() === "Invalid Date");
+      setEndDateError(parsedEndDate.toString() === "Invalid Date");
+      setEndTimeError(parsedEndTime.toString() === "Invalid Date");
+    } else {
+      setStartDateError(false);
+      setStartTimeError(false);
+      setEndDateError(false);
+      setEndTimeError(false);
+      const parsedStart = parse(`${startDate} ${startTime}`, "MMM d, yyyy HH:mm", new Date());
+      const parsedEnd = parse(`${endDate} ${endTime}`, "MMM d, yyyy HH:mm", new Date());
+      onChange({
+        start: fromZonedTime(parsedStart, selectedTimezone),
+        end: fromZonedTime(parsedEnd, selectedTimezone)
+      });
+    }
+  };
+
   useEffect(() => {
-    setStartDate(value?.start || new Date());
-    setStartTime(value?.start || startOfDay(new Date()));
-    setEndDate(value?.end || new Date());
-    setEndTime(value?.end || endOfDay(new Date()));
+    setStartDate(formatInTimeZone(value?.start || new Date(), selectedTimezone, "MMM dd, yyyy"));
+    setStartTime(formatInTimeZone(value?.start || startOfDay(new Date()), selectedTimezone, "HH:mm"));
+    setEndDate(formatInTimeZone(value?.end || new Date(), selectedTimezone, "MMM dd, yyyy"));
+    setEndTime(formatInTimeZone(value?.end || endOfDay(new Date()), selectedTimezone, "HH:mm"));
   }, [isOpen, value]);
 
   return (
@@ -661,10 +712,12 @@ export const Calendar = ({
               type="secondary"
               onClick={() => setIsOpen((prevState) => !prevState)}
             >
-              {value?.start && value?.end ?
-                formatDateRange(value.start, value.end, selectedTimezone)
-                : "Select Date Range"
-              }
+              <div className="truncate pr-4">
+                {value?.start && value?.end ?
+                  formatDateRange(value.start, value.end, selectedTimezone)
+                  : "Select Date Range"
+                }
+              </div>
             </Button>
             {value?.start && value?.end && (
               <Button
@@ -746,7 +799,7 @@ export const Calendar = ({
                       }${
                         isToday(day) ? " !bg-blue-900 !text-background-100" : ""
                       }`}>
-                        {formatInTimeZone(day, selectedTimezone, "d")}
+                        {format(day, "d")}
                       </div>
                     </div>
                   );
@@ -764,15 +817,17 @@ export const Calendar = ({
                     <div className={showTimeInput ? "col-span-2" : "col-span-3"}>
                       <Input
                         size="small"
-                        value={formatInTimeZone(startDate, selectedTimezone, "MMM dd, yyyy")}
-                        onChange={(value) => setStartDate(parse(value || "", "MMM dd, yyyy", new Date()))}
+                        value={startDate}
+                        onChange={(value) => setStartDate(value)}
+                        error={startDateError}
                       />
                     </div>
                     {showTimeInput && (
                       <Input
                         size="small"
-                        value={formatInTimeZone(startTime, selectedTimezone, "HH:mm")}
-                        onChange={(value) => setStartTime(parse(value || "", "HH:mm", new Date()))}
+                        value={startTime}
+                        onChange={(value) => setStartTime(value)}
+                        error={startTimeError}
                       />
                     )}
                   </div>
@@ -783,15 +838,17 @@ export const Calendar = ({
                     <div className={showTimeInput ? "col-span-2" : "col-span-3"}>
                       <Input
                         size="small"
-                        value={formatInTimeZone(endDate, selectedTimezone, "MMM dd, yyyy")}
-                        onChange={(value) => setEndDate(parse(value || "", "MMM dd, yyyy", new Date()))}
+                        value={endDate}
+                        onChange={(value) => setEndDate(value)}
+                        error={endDateError}
                       />
                     </div>
                     {showTimeInput && (
                       <Input
                         size="small"
-                        value={formatInTimeZone(endTime, selectedTimezone, "HH:mm")}
-                        onChange={(value) => setEndTime(parse(value || "", "HH:mm", new Date()))}
+                        value={endTime}
+                        onChange={(value) => setEndTime(value)}
+                        error={endTimeError}
                       />
                     )}
                   </div>
@@ -803,7 +860,7 @@ export const Calendar = ({
                     type="secondary"
                     size="small"
                     suffix={<span className="mt-1 text-xs">↵</span>}
-                    onClick={() => onChange({ start: startTime, end: endTime })}
+                    onClick={onApply}
                   >
                     Apply
                   </Button>
