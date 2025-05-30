@@ -781,7 +781,7 @@ export const Calendar = ({
                     <div
                       key={day.toString()}
                       className={`flex items-center justify-center text-sm text-center rounded transition ${
-                        isSameMonth(day, currentDate) && isAllowedDate ? "bg-white text-gray-1000" : "bg-white text-gray-700"
+                        isSameMonth(day, currentDate) && isAllowedDate ? "bg-background-100 text-gray-1000" : "bg-background-100 text-gray-700"
                       } ${
                         isInRange && !isStart && !isEnd && !currentHover ? "!bg-accents-2 rounded-none" : ""
                       } ${
