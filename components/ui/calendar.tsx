@@ -780,25 +780,22 @@ export const Calendar = ({
                   return (
                     <div
                       key={day.toString()}
-                      className={`flex items-center justify-center text-sm text-center rounded transition ${
-                        isSameMonth(day, currentDate) && isAllowedDate ? "bg-background-100 text-gray-1000" : "bg-background-100 text-gray-700"
-                      } ${
-                        isInRange && !isStart && !isEnd && !currentHover ? "!bg-accents-2 rounded-none" : ""
-                      } ${
+                      className={clsx(
+                        "flex items-center justify-center text-sm text-center rounded transition",
+                        isSameMonth(day, currentDate) && isAllowedDate ? "bg-background-100 text-gray-1000" : "bg-background-100 text-gray-700",
+                        isInRange && !isStart && !isEnd && !currentHover && "!bg-accents-2 rounded-none",
                         isAllowedDate ? "cursor-pointer" : "cursor-not-allowed"
-                      }`}
+                      )}
                       onMouseEnter={() => isAllowedDate && handleMouseEnter(day)}
                       onClick={() => isAllowedDate && handleDateClick(day)}
                     >
-                      <div className={`h-8 w-8 flex items-center justify-center rounded ${
-                        (isStart || isEnd || currentHover) && isAllowedDate ? " !bg-gray-1000 !text-background-100" : ""
-                      } ${
-                        !isStart && !isEnd && !currentHover && !isToday(day) && isAllowedDate ? "hover:text-gray-1000 hover:border hover:border-gray-alpha-500" : ""
-                      }${
-                        currentHover && isAllowedDate ? " !shadow-focus-calendar-date" : ""
-                      }${
-                        isToday(day) ? " !bg-blue-900 !text-background-100" : ""
-                      }`}>
+                      <div className={clsx(
+                        "h-8 w-8 flex items-center justify-center rounded",
+                        (isStart || isEnd || currentHover) && isAllowedDate && " !bg-gray-1000 !text-background-100",
+                        !isStart && !isEnd && !currentHover && !isToday(day) && isAllowedDate && "hover:text-gray-1000 hover:border hover:border-gray-alpha-500",
+                        currentHover && isAllowedDate && " !shadow-focus-calendar-date",
+                        isToday(day) && " !bg-blue-900 !text-background-100"
+                      )}>
                         {format(day, "d")}
                       </div>
                     </div>
