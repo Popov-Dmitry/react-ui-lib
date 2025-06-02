@@ -1,17 +1,32 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
+import clsx from "clsx";
+
+const TableContext = createContext<{
+  cols: React.ReactNode,
+  setCols: React.Dispatch<React.SetStateAction<React.ReactNode>>,
+} | null>(null);
 
 export const Table = ({ children }: { children: React.ReactNode }) => {
+  const [cols, setCols] = useState<React.ReactNode>();
+
   return (
+    <TableContext.Provider value={{ cols, setCols }}>
     <div className="w-full overflow-auto min-w-[248px] p-6 rounded-lg relative border border-gray-alpha-400 bg-background-100">
       <table className="w-full border-collapse text-sm font-sans text-gray-900">
         {children}
       </table>
     </div>
+    </TableContext.Provider>
   );
 };
 
 Table.Colgroup = ({ children }: { children: React.ReactNode }) => {
+  const context = useContext(TableContext);
+  useEffect(() => {
+    context?.setCols(children);
+  }, [children]);
+
   return <colgroup>{children}</colgroup>;
 };
 
@@ -23,105 +38,19 @@ Table.Header = ({ children }: { children: React.ReactNode }) => {
   return <thead className="border-b border-gray-alpha-400">{children}</thead>;
 };
 
-
-// Table.Body = ({
-//                 children,
-//                 striped,
-//                 interactive,
-//                 virtualize = false,
-//               }: {
-//   children: React.ReactNode;
-//   striped?: boolean;
-//   interactive?: boolean;
-//   virtualize?: boolean;
-// }) => {
-//   if (!virtualize) {
-//     return (
-//       <>
-//         <tbody className="table-row h-3" />
-//         <tbody
-//           className={`${striped ? "[&_tr:where(:nth-child(odd))]:bg-background-200" : ""} ${
-//             interactive ? " [&_tr:hover]:bg-gray-100" : ""
-//           }`}
-//         >
-//         {children}
-//         </tbody>
-//       </>
-//     );
-//   }
-//
-//   return <VirtualWrapper>{children}</VirtualWrapper>;
-// };
-//
-// // 🔥 Компонент для виртуализации
-// const VirtualWrapper = ({ children }: { children: React.ReactNode }) => {
-//   const parentRef = useRef<HTMLDivElement>(null);
-//   const rows = React.Children.toArray(children);
-//
-//   // Настройки виртуализации
-//   const rowVirtualizer = useVirtualizer({
-//     count: rows.length,
-//     getScrollElement: () => parentRef.current,
-//     estimateSize: () => 40, // Фиксированная высота строки
-//     overscan: 15, // Количество дополнительных строк за пределами экрана
-//   });
-//
-//   return (
-//     // <div ref={parentRef} className="overflow-y-auto max-h-96">
-//     //    Контейнер, чтобы tbody не схлопывался
-//     //   <table className="w-full border-collapse">
-//         <tbody
-//           style={{
-//             position: "relative",
-//             height: `${rowVirtualizer.getTotalSize()}px`, // Устанавливаем высоту списка
-//           }}
-//         >
-//         {rowVirtualizer.getVirtualItems().map((virtualRow) => (
-//           <tr
-//             key={virtualRow.index}
-//             //@ts-ignore
-//             ref={rowVirtualizer.measureElement}
-//             className="[&_td:first-child]:rounded-l-[4px] [&_td:last-child]:rounded-r-[4px] transition-colors"
-//             style={{
-//               transform: `translateY(${virtualRow.start}px)`,
-//               position: "absolute",
-//               top: 0,
-//               width: "100%",
-//             }}
-//           >
-//             {rows[virtualRow.index]}
-//           </tr>
-//         ))}
-//         </tbody>
-//     //   {/*</table>*/}
-//     // {/*</div>*/}
-//   );
-// };
-
-// 🔥 Компонент для виртуализации
-const VirtualWrapper = ({ children,                 striped,
-                          interactive, }: { children: React.ReactNode;   striped?: boolean;
-  interactive?: boolean; }) => {
+const VirtualWrapper = ({
+  children,
+  striped,
+  interactive
+}: {
+  children: React.ReactNode;
+  striped?: boolean;
+  interactive?: boolean;
+}) => {
+  const context = useContext(TableContext);
   const parentRef = useRef<HTMLDivElement>(null);
   const rows = React.Children.toArray(children);
-  // const clones = React.Children.map(children, (child) =>
-  //   (React.cloneElement(child, {style: {
-  //       transform: `translateY(${virtualRow.start}px)`,
-  //       position: "absolute",
-  //       top: 0,
-  //       width: "100%",
-  //     }}))
-  // );;
-  console.log(striped, interactive);
   const [scrollElement, setScrollElement] = useState<any>(null);
-
-  // const moveChildren = () => {
-  //   if (parentRef.current) {
-  //     parentRef.current.querySelectorAll("tr").forEach((el, index) => {
-  //       (el as HTMLElement).style.transform = `translateY(${index * 40}px))`;
-  //     });
-  //   }
-  // };
 
   useEffect(() => {
     if (parentRef.current) {
@@ -129,46 +58,19 @@ const VirtualWrapper = ({ children,                 striped,
     }
   }, []);
 
-  // useEffect(() => {
-  //   moveChildren()
-  // }, [children]);
-
-  // Настройки виртуализации
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => scrollElement,
-    estimateSize: () => 40, // Фиксированная высота строки
-    overscan: 5, // Количество дополнительных строк за пределами экрана
+    estimateSize: () => 40,
+    overscan: 5,
   });
 
-  // const virtualRows = useMemo(
-  //   () =>
-  //     rowVirtualizer.getVirtualItems().map((virtualRow) => {
-  //       const row = rows[virtualRow.index] as React.ReactElement;
-  //       return React.cloneElement(row, {
-  //         key: virtualRow.index,
-  //         //@ts-ignore
-  //         style: {
-  //           //@ts-ignore
-  //           ...(row.props.style || {}),
-  //           transform: `translateY(${virtualRow.start}px)`,
-  //           position: "absolute",
-  //           top: 0,
-  //           width: "100%",
-  //         },
-  //       });
-  //     }),
-  //   [rowVirtualizer.getVirtualItems(), rows]
-  // );
-
-
-  const test = rows[0];
-  //@ts-ignore
-  console.log(test, Object.values(test.props.item));
+  const cols = context?.cols
+    //@ts-ignore
+    ? (context?.cols as React.ReactNode[]).map((col: React.ReactNode) => col?.props?.className)
+    : undefined;
 
   return (
-    // <div ref={parentRef} className="overflow-y-auto max-h-96">
-    //   <table className="w-full border-collapse">
     <>
       <tbody className="table-row h-3" />
       <tbody
@@ -176,64 +78,50 @@ const VirtualWrapper = ({ children,                 striped,
         ref={parentRef}
         style={{
           position: "relative",
-          height: `${rowVirtualizer.getTotalSize()}px`, // Устанавливаем высоту списка
+          height: `${rowVirtualizer.getTotalSize()}px`,
         }}
         className={`${striped ? "[&_tr:where(:nth-child(odd))]:bg-background-200" : ""} ${
           interactive ? " [&_tr:hover]:bg-gray-100" : ""
         }`}
       >
-      {/*{rowVirtualizer.getVirtualItems().map((virtualRow) => (*/}
-      {/*  <React.Fragment key={virtualRow.index}>*/}
-      {/*    {rows[virtualRow.index]}*/}
-      {/*  </React.Fragment>*/}
-      {/*))}*/}
       {rowVirtualizer.getVirtualItems().map((virtualRow) => (
-        // @ts-ignore
-        // React.cloneElement(rows[virtualRow.index], {
-        //         key: virtualRow.index,
-        //         //@ts-ignore
-        //         style: {
-        //           //@ts-ignore
-        //           // ...(row.props.style || {}),
-        //           transform: `translateY(${virtualRow.start}px)`,
-        //           position: "absolute",
-        //           top: 0,
-        //           width: "100%",
-        //         },
-        //       })
         <tr
           key={virtualRow.index}
-          // ref={virtualRow.measureElement}
+          data-index={virtualRow.index}
+          ref={rowVirtualizer.measureElement}
           className="[&_td:first-child]:rounded-l-[4px] [&_td:last-child]:rounded-r-[4px] transition-colors"
           style={{
             transform: `translateY(${virtualRow.start}px)`,
-            // position: "absolute",
-            display: "flex",
-            top: 0,
-            // left: 0,
+            position: "absolute",
             width: "100%",
           }}
         >
           {/*@ts-ignore*/}
-          {Object.values(rows[virtualRow.index].props.item).map((item: React.ReactNode) => (
-            // @ts-ignore
-            <Table.Cell {...rows[virtualRow.index].props}>{item}</Table.Cell>
+          {Object.values(rows[virtualRow.index].props.item).map((item: React.ReactNode, index: number) => (
+            <Table.Cell
+              // @ts-ignore
+              {...rows[virtualRow.index].props}
+              className={clsx(
+                "!pl-0 !pr-4",
+                cols !== undefined && cols[index] && cols[index],
+              )}
+            >
+              {item}
+            </Table.Cell>
           ))}
         </tr>
       ))}
       </tbody>
     </>
-    // {/*//   </table>*/}
-    // </div>
   );
 };
 
 Table.Body = ({
-                children,
-                striped,
-                interactive,
-                virtualize = false,
-              }: {
+  children,
+  striped,
+  interactive,
+  virtualize = false,
+}: {
   children: React.ReactNode;
   striped?: boolean;
   interactive?: boolean;
@@ -275,15 +163,14 @@ Table.Head = ({ children }: { children: React.ReactNode }) => {
 };
 
 Table.Cell = ({
-                children,
-                className,
-                colSpan,
-              }: {
+  children,
+  className,
+  colSpan,
+}: {
   children: React.ReactNode;
   className?: string;
   colSpan?: number;
 }) => {
-  // console.log(React.Children.toArray(children));
   return (
     <td
       className={`px-2 py-2.5 align-middle last:text-right ${className || ""}`}
