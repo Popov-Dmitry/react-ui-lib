@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, Ref, RefObject, createContext, useContext } from "react";
 import { Button, ButtonProps } from "@/components/ui/button";
 import { useClickOutside } from "@/hooks/use-click-outside";
+import clsx from "clsx";
 
 const MenuContext = createContext<{
   open: boolean;
@@ -183,32 +184,15 @@ export const Menu = ({ children, width = 150, ...rest }: { children: React.React
   return (
     <ul
       ref={menuRef}
-      className={`absolute z-50 m-0 p-2 shadow-menu bg-background-100 rounded-xl text-sm overflow-x-hidden grow-0 transition-opacity ${open ? "opacity-100" : "opacity-0 pointer-events-none duration-200"}`}
+      className={clsx(
+        "absolute z-50 m-0 p-2 shadow-menu bg-background-100 rounded-xl text-sm overflow-x-hidden grow-0 transition-opacity",
+        open ? "opacity-100" : "opacity-0 pointer-events-none duration-200"
+      )}
       style={{ width, ...position }}
     >
       {children}
     </ul>
   );
-};
-
-const getMenuItemClasses = (type: "error" | "default", disabled: boolean) => {
-  let classes = "flex items-center gap-2 cursor-pointer h-10 w-full px-2 rounded-md hover:bg-gray-alpha-100 active:bg-gray-alpha-100 font-sans";
-
-  if (type === "error") {
-    if (disabled) {
-      classes += " text-red-600 fill-red-600 cursor-default pointer-events-none";
-    } else {
-      classes += " text-red-900 fill-red-900";
-    }
-  } else {
-    if (disabled) {
-      classes += " text-gray-700 fill-gray-700 cursor-default pointer-events-none";
-    } else {
-      classes += " text-gray-1000 fill-gray-1000";
-    }
-  }
-
-  return classes;
 };
 
 export const MenuItem = ({
@@ -236,7 +220,14 @@ export const MenuItem = ({
 
   return (
     <li
-      className={`${getMenuItemClasses(type, disabled)}${className ? ` ${className}` : ""}`}
+      className={clsx(
+        "flex items-center gap-2 cursor-pointer h-10 w-full px-2 rounded-md hover:bg-gray-alpha-100 active:bg-gray-alpha-100 font-sans",
+        type === "error" && disabled && "text-red-600 fill-red-600 cursor-default pointer-events-none",
+        type === "error" && !disabled && "text-red-900 fill-red-900",
+        type === "default" && disabled && "text-gray-700 fill-gray-700 cursor-default pointer-events-none",
+        type === "default" && !disabled && "text-gray-1000 fill-gray-1000",
+        className
+      )}
       onClick={_onClick}
     >
       {prefix}
