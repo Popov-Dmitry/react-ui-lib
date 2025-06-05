@@ -1,4 +1,5 @@
 import React from "react";
+import clsx from "clsx";
 
 export type TNoteType = "default" | "success" | "warning" | "error" | "alert" | "secondary" |
   "violet" | "cyan" | "lite" | "ghost" | "tertiary" | "rotate-ccw";
@@ -18,33 +19,6 @@ interface NoteProps {
   label?: string | boolean;
   children: React.ReactNode;
 }
-
-const getClasses = (type: TNoteType, fill: boolean, disabled: boolean) => {
-  if (disabled) {
-    return "text-gray-700 fill-gray-700 border-gray-alpha-200 bg-transparent selection:bg-gray-900";
-  }
-  switch (type) {
-    case "default":
-    case "tertiary":
-    case "lite":
-    case "ghost":
-    case "rotate-ccw":
-      return "text-gray-900 fill-gray-900 bg-transparent selection:bg-gray-900 border-gray-400";
-    case "success":
-      return `text-blue-900 fill-blue-900 selection:bg-blue-700 ${fill ? "border-blue-100 bg-blue-200" : "border-blue-400 bg-transparent"}`;
-    case "warning":
-      return `text-amber-900 fill-amber-900 selection:bg-amber-900 ${fill ? "border-amber-100 bg-amber-200" : "border-amber-400 bg-transparent"}`;
-    case "error":
-    case "alert":
-      return `text-red-900 fill-red-900 selection:bg-red-800 ${fill ? "border-red-100 bg-red-200" : "border-red-400 bg-transparent"}`;
-    case "secondary":
-      return `text-gray-900 fill-gray-900 selection:bg-gray-900 ${fill ? "border-transparent bg-gray-alpha-200" : "border-gray-alpha-400 bg-transparent"}`;
-    case "violet":
-      return `text-purple-900 fill-purple-900 selection:bg-purple-900 ${fill ? "border-purple-100 bg-purple-200" : "border-purple-400 bg-transparent"}`;
-    case "cyan":
-      return `text-teal-900 fill-teal-900 selection:bg-teal-900 ${fill ? "border-teal-100 bg-teal-200" : "border-teal-400 bg-transparent"}`;
-  }
-};
 
 const linkColor = {
   default: "var(--ds-gray-1000)",
@@ -82,13 +56,11 @@ const SuccessIcon = () => (
     strokeLinejoin="round"
     viewBox="0 0 16 16"
     width="16"
-    // style="width: 16px; height: 16px; color: var(--ds-blue-900);"
   >
     <path
       fillRule="evenodd"
       clipRule="evenodd"
       d="M14.5 8C14.5 11.5899 11.5899 14.5 8 14.5C4.41015 14.5 1.5 11.5899 1.5 8C1.5 4.41015 4.41015 1.5 8 1.5C11.5899 1.5 14.5 4.41015 14.5 8ZM16 8C16 12.4183 12.4183 16 8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8ZM11.5303 6.53033L12.0607 6L11 4.93934L10.4697 5.46967L6.5 9.43934L5.53033 8.46967L5 7.93934L3.93934 9L4.46967 9.53033L5.96967 11.0303C6.26256 11.3232 6.73744 11.3232 7.03033 11.0303L11.5303 6.53033Z"
-      // fill="currentColor"
     />
   </svg>
 );
@@ -99,7 +71,6 @@ const WarningIcon = () => (
     stroke-linejoin="round"
     viewBox="0 0 16 16"
     width="16"
-    // style="width: 16px; height: 16px; color: var(--ds-amber-900);"
   >
     <path
       fill-rule="evenodd"
@@ -115,7 +86,6 @@ const ErrorIcon = () => (
     stroke-linejoin="round"
     viewBox="0 0 16 16"
     width="16"
-    // style="width: 16px; height: 16px; color: var(--ds-red-900);"
   >
     <path
       fill-rule="evenodd"
@@ -139,8 +109,23 @@ export const Note = ({
       <div
         // @ts-ignore
         style={{ "--geist-link-color": disabled ? "var(--ds-gray-700)" : linkColor[type] }}
-        className={`flex grow items-center justify-between gap-3 rounded-md font-sans leading-6 selection:text-selection-text-color box-border border ${sizes[size]} ${getClasses(type, fill, disabled)} ${disabled ? "note-disabled" : "note-link"}`}>
-        <div className={`flex items-center m-0 ${typeof label === "string" ? "gap-1" : size === "small" ? "gap-2" : "gap-3"}`}>
+        className={clsx(
+          "flex grow items-center justify-between gap-3 rounded-md font-sans leading-6 selection:text-selection-text-color box-border border",
+          sizes[size],
+          (type === "default" || type === "tertiary" || type === "lite" || type === "ghost" || type === "rotate-ccw") && "text-gray-900 fill-gray-900 bg-transparent selection:bg-gray-900 border-gray-400",
+          type === "success" && `text-blue-900 fill-blue-900 selection:bg-blue-700 ${fill ? "border-blue-100 bg-blue-200" : "border-blue-400 bg-transparent"}`,
+          type === "warning" && `text-amber-900 fill-amber-900 selection:bg-amber-900 ${fill ? "border-amber-100 bg-amber-200" : "border-amber-400 bg-transparent"}`,
+          (type === "error" || type === "alert") && `text-red-900 fill-red-900 selection:bg-red-800 ${fill ? "border-red-100 bg-red-200" : "border-red-400 bg-transparent"}`,
+          type === "secondary" && `text-gray-900 fill-gray-900 selection:bg-gray-900 ${fill ? "border-transparent bg-gray-alpha-200" : "border-gray-alpha-400 bg-transparent"}`,
+          type === "violet" && `text-purple-900 fill-purple-900 selection:bg-purple-900 ${fill ? "border-purple-100 bg-purple-200" : "border-purple-400 bg-transparent"}`,
+          type === "cyan" && `text-teal-900 fill-teal-900 selection:bg-teal-900 ${fill ? "border-teal-100 bg-teal-200" : "border-teal-400 bg-transparent"}`,
+          disabled ? "note-disabled text-gray-700 fill-gray-700 border-gray-alpha-200 bg-transparent selection:bg-gray-900" : "note-link"
+        )}
+      >
+        <div className={clsx(
+          "flex items-center m-0",
+          typeof label === "string" ? "gap-1" : size === "small" ? "gap-2" : "gap-3"
+        )}>
           {((typeof label !== "string" && label !== false) || label === undefined) && {
             default: <DefaultIcon />,
             success: <SuccessIcon />,
@@ -153,7 +138,7 @@ export const Note = ({
             lite: <DefaultIcon />,
             ghost: <DefaultIcon />,
             tertiary: <DefaultIcon />,
-            "rotate-ccw": <DefaultIcon />,
+            "rotate-ccw": <DefaultIcon />
           }[type]}
           {typeof label === "string" && (
             <span className="font-semibold whitespace-nowrap">{label}:</span>
