@@ -204,7 +204,6 @@ const ToastContainer = () => {
                   warning: "bg-amber-800 text-gray-1000 dark:text-gray-100",
                   error: "bg-red-800 text-contrast-fg"
                 }[toast.type],
-                // (index === toasts.length - 1 || isHovered) ? "max-h-fit" : "max-h-[50px]",
                 isVisible ? "opacity-100" : "opacity-0",
                 index < lastVisibleStart && "pointer-events-none"
               )}
@@ -289,7 +288,7 @@ const mountContainer = () => {
   document.body.appendChild(el);
   root = createRoot(el);
   root.render(<ToastContainer />);
-}
+};
 
 interface Message {
   text: string | ReactNode;
@@ -318,5 +317,5 @@ export const useToasts = () => {
       toastStore.add(text, "error");
     }, [])
   };
-}
+};
 
