@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import clsx from "clsx";
 
 type TSnippetType = "success" | "warning" | "error";
 
@@ -84,23 +85,37 @@ export const Snippet = ({
 
   return (
     <div
-      className={`flex px-3 py-2.5 rounded-md border border-gray-alpha-400 ${colors.background}`}
+      className={clsx(
+        "flex px-3 py-2.5 rounded-md border border-gray-alpha-400",
+        colors.background
+      )}
       style={{ width: width }}
     >
       <div className="mr-3">
         {_text.map((item) => (
-          <div key={item} className={`font-mono text-[13px] ${prompt ? "before:content-['$_']" : ""} ${colors.text}`}>
+          <div
+            key={item}
+            className={clsx(
+              "font-mono text-[13px]",
+              prompt && "before:content-['$_']",
+              colors.text
+            )}>
             {item}
           </div>
         ))}
       </div>
-      <div className={`ml-auto cursor-pointer relative`}>
+      <div className="ml-auto cursor-pointer relative">
         <svg
           height="16"
           strokeLinejoin="round"
           viewBox="0 0 16 16"
           width="16"
-          className={`absolute ${_text.length > 1 ? "top-0" : "top-1/2 -translate-y-1/2"} right-0 z-10 ${colors.fill}${animation ? " animate-fade-out" : ""}`}
+          className={clsx(
+            "absolute right-0 z-10",
+            _text.length > 1 ? "top-0" : "top-1/2 -translate-y-1/2",
+            colors.fill,
+            animation && "animate-fade-out"
+          )}
           onClick={onClick}
         >
           <path
@@ -114,7 +129,11 @@ export const Snippet = ({
           strokeLinejoin="round"
           viewBox="0 0 16 16"
           width="16"
-          className={`absolute top-0 right-0 ${colors.fill} opacity-0${animation ? " animate-fade-in" : ""}`}
+          className={clsx(
+            "absolute top-0 right-0 opacity-0",
+            colors.fill,
+            animation && "animate-fade-in"
+          )}
         >
           <path
             fillRule="evenodd"
