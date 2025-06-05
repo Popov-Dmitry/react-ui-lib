@@ -1,5 +1,6 @@
 import React from "react";
 import { Spinner } from "@/components/ui/spinner";
+import clsx from "clsx";
 
 const sizes = [
   {
@@ -88,13 +89,26 @@ export const Button = ({
       disabled={disabled}
       onClick={onClick}
       tabIndex={0}
-      className={`flex justify-center items-center gap-0.5 duration-150 ${sizes[+svgOnly][size]} ${(disabled || loading) ? "bg-gray-100 text-gray-700 border border-gray-400 cursor-not-allowed" : types[type]} ${shapes[shape][size]}${shadow ? " shadow-border-small border-none" : ""}${fullWidth ? " w-full" : ""} ${variant === "unstyled" ? "outline-none px-0 h-fit bg-transparent hover:bg-transparent text-gray-1000" : "focus:shadow-focus-ring focus:outline-0"}${className ? ` ${className}` : ""}`}
+      className={clsx(
+        "flex justify-center items-center gap-0.5 duration-150",
+        sizes[+svgOnly][size],
+        (disabled || loading) ? "bg-gray-100 text-gray-700 border border-gray-400 cursor-not-allowed" : types[type],
+        shapes[shape][size],
+        shadow && "shadow-border-small border-none",
+        fullWidth && "w-full",
+        variant === "unstyled" ? "outline-none px-0 h-fit bg-transparent hover:bg-transparent text-gray-1000" : "focus:shadow-focus-ring focus:outline-0",
+        className
+      )}
       {...rest}
     >
-      {loading ? (
-        <Spinner size={size === "large" ? 24 : 16} />
-      ) : prefix}
-      <span className={`relative overflow-hidden whitespace-nowrap overflow-ellipsis font-sans${(size === "tiny" || variant === "unstyled") ? "" : " px-1.5"}`}>
+      {loading
+        ? <Spinner size={size === "large" ? 24 : 16} />
+        : prefix
+      }
+      <span className={clsx(
+        "relative overflow-hidden whitespace-nowrap overflow-ellipsis font-sans",
+        size !== "tiny" && variant !== "unstyled" && "px-1.5"
+      )}>
         {children}
       </span>
       {!loading && suffix}
