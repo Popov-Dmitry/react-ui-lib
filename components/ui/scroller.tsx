@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import clsx from "clsx";
 
 type TOverflowType = "x" | "y" | "both";
 
@@ -96,7 +97,7 @@ export const Scroller = ({
       itemsRef.current[index]?.scrollIntoView({
         behavior: "smooth",
         block: "start",
-        inline: "start",
+        inline: "start"
       });
     }
   };
@@ -159,7 +160,7 @@ export const Scroller = ({
 
   return (
     <div
-      className={`relative overflow-hidden flex flex-col gap-2`}
+      className="relative overflow-hidden flex flex-col gap-2"
       style={{ width, height }}
     >
       {withButtons && overflow === "y" && (
@@ -187,7 +188,11 @@ export const Scroller = ({
         </div>
       )}
       <div
-        className={`flex ${overflow === "x" ? "flex-row" : "flex-col"} relative hide-scrollbar overflow-auto ${childrenContainerClassName || ""}`}
+        className={clsx(
+          "flex relative hide-scrollbar overflow-auto",
+          overflow === "x" ? "flex-row" : "flex-col",
+          childrenContainerClassName
+        )}
         ref={containerRef}
         onWheel={() => setLastScrollByWheel(true)}
       >
@@ -225,10 +230,22 @@ export const Scroller = ({
           </Button>
         </div>
       )}
-      <div className={`absolute ${showTopOverlay ? "top-0" : "-top-10"} left-0 right-0 w-full h-10 bg-gradient-to-b  from-white dark:from-black/75 to-white/0 duration-300`} />
-      <div className={`absolute ${showBottomOverlay ? "bottom-0" : "-bottom-10"} left-0 right-0 w-full h-10 bg-gradient-to-t  from-white dark:from-black/75 to-white/0 duration-300`} />
-      <div className={`absolute top-0 bottom-0 ${showLeftOverlay ? "left-0" : "-left-10"} w-10 h-full bg-gradient-to-r  from-white dark:from-black/75 to-white/0 duration-300`} />
-      <div className={`absolute top-0 bottom-0 ${showRightOverlay ? "right-0" : "-right-10"} w-10 h-full bg-gradient-to-l  from-white dark:from-black/75 to-white/0 duration-300`} />
+      <div className={clsx(
+        "absolute left-0 right-0 w-full h-10 bg-gradient-to-b from-white dark:from-black/75 to-white/0 duration-300",
+        showTopOverlay ? "top-0" : "-top-10"
+      )} />
+      <div className={clsx(
+        "absolute left-0 right-0 w-full h-10 bg-gradient-to-t from-white dark:from-black/75 to-white/0 duration-300",
+        showBottomOverlay ? "bottom-0" : "-bottom-10"
+      )} />
+      <div className={clsx(
+        "absolute top-0 bottom-0 w-10 h-full bg-gradient-to-r from-white dark:from-black/75 to-white/0 duration-300",
+        showLeftOverlay ? "left-0" : "-left-10"
+      )} />
+      <div className={clsx(
+        "absolute top-0 bottom-0 w-10 h-full bg-gradient-to-l from-white dark:from-black/75 to-white/0 duration-300",
+        showRightOverlay ? "right-0" : "-right-10"
+      )} />
     </div>
   );
 };
