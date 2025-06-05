@@ -45,7 +45,7 @@ export const Skeleton = ({
         minHeight: height || 24,
         width: children ? "fit-content" : width,
         marginBottom: `calc(${(boxHeight || "100%")} - (${typeof height === "number" ? height : 0}))`
-    }}
+      }}
     >
       {children}
     </span>
