@@ -1,4 +1,5 @@
 import React from "react";
+import clsx from "clsx";
 
 const sizes = {
   tiny: 20,
@@ -100,7 +101,11 @@ export const Gauge = ({
           strokeDashoffset="0"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`${rotate.secondary[arcPriority][size]} scale-y-[-1] origin-center${!colors?.secondary ? " stroke-gray-alpha-400" : ""}`}
+          className={clsx(
+            "scale-y-[-1] origin-center",
+            rotate.secondary[arcPriority][size],
+            !colors?.secondary && "stroke-gray-alpha-400"
+          )}
           stroke={colors.secondary}
           strokeDasharray={`${indeterminate ? circumference : arcPriority === "default" ? (circumference * (100 - (value === 0 ? 0 : (2 * gapPercent[size])) - value) / 100) : ((circumference * (100 - 2 * gapPercent[size]) / 100) / 2)} ${circumference}`}
         />
@@ -113,7 +118,7 @@ export const Gauge = ({
             strokeDashoffset="0"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={`${rotate.primary[arcPriority][size]} origin-center`}
+            className={clsx("origin-center", rotate.primary[arcPriority][size])}
             stroke={primary}
             strokeDasharray={`${arcPriority === "default" ? (circumference * value / 100) : ((circumference * (100 - 2 * gapPercent[size]) / 100) / 2)} ${circumference}`}
           />
