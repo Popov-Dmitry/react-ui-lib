@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Error } from "@/components/ui/error";
+import clsx from "clsx";
 
 const sizes = {
   xSmall: "h-6 text-xs rounded-md",
@@ -70,15 +71,30 @@ export const Input = ({
           {label}
         </div>
       )}
-      <div className={`flex items-center duration-150 font-sans ${error ? "shadow-error-input hover:shadow-error-input-hover" : "border border-gray-alpha-400 hover:border-gray-alpha-500 focus-within:border-transparent focus-within:shadow-focus-input"} ${sizes[size]} ${disabled ? "cursor-not-allowed bg-gray-100" : "bg-background-100"}${wrapperClassName ? ` ${wrapperClassName}` : ""}`}>
+      <div className={clsx(
+        "flex items-center duration-150 font-sans",
+        error ? "shadow-error-input hover:shadow-error-input-hover" : "border border-gray-alpha-400 hover:border-gray-alpha-500 focus-within:border-transparent focus-within:shadow-focus-input",
+        sizes[size],
+        disabled ? "cursor-not-allowed bg-gray-100" : "bg-background-100",
+        wrapperClassName
+      )}>
         {prefix && (
           <div
-            className={`text-gray-700 fill-gray-700 h-full flex items-center justify-center ${prefixStyling === true ? "bg-background-200 border-r border-gray-alpha-400 px-3" : `pl-3${!prefixStyling ? "" : ` ${prefixStyling}`}`} ${size === "large" ? "rounded-l-lg" : "rounded-l-md"}`}>
+            className={clsx(
+              "text-gray-700 fill-gray-700 h-full flex items-center justify-center",
+              prefixStyling === true ? "bg-background-200 border-r border-gray-alpha-400 px-3" : `pl-3${!prefixStyling ? "" : ` ${prefixStyling}`}`,
+              size === "large" ? "rounded-l-lg" : "rounded-l-md"
+            )}>
             {prefix}
           </div>
         )}
         <input
-          className={`w-full inline-flex appearance-none placeholder:text-gray-900 placeholder:opacity-70 outline-none ${(size === "xSmall" || size === "mediumSmall") ? "px-2" : "px-3"} ${disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : "bg-background-100 text-foreground"}${className ? ` ${className}` : ""}`}
+          className={clsx(
+            "w-full inline-flex appearance-none placeholder:text-gray-900 placeholder:opacity-70 outline-none",
+            (size === "xSmall" || size === "mediumSmall") ? "px-2" : "px-3",
+            disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : "bg-background-100 text-foreground",
+            className
+          )}
           placeholder={placeholder}
           disabled={disabled}
           value={_value}
@@ -89,7 +105,11 @@ export const Input = ({
           {...rest}
         />
         {suffix && (
-          <div className={`text-gray-700 fill-gray-700 h-full flex items-center justify-center ${suffixStyling === true ? "bg-background-200 border-l border-gray-alpha-400 px-3" : `pr-3${!suffixStyling ? "" : ` ${suffixStyling}`}`} ${size === "large" ? "rounded-r-lg" : "rounded-r-md"}`}>
+          <div className={clsx(
+            "text-gray-700 fill-gray-700 h-full flex items-center justify-center",
+            suffixStyling === true ? "bg-background-200 border-l border-gray-alpha-400 px-3" : `pr-3${!suffixStyling ? "" : ` ${suffixStyling}`}`,
+            size === "large" ? "rounded-r-lg" : "rounded-r-md"
+          )}>
             {suffix}
           </div>
         )}
