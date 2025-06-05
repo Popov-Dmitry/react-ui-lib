@@ -1,4 +1,5 @@
 import React from "react";
+import clsx from "clsx";
 
 interface ShowMoreProps {
   expanded: boolean;
@@ -7,9 +8,12 @@ interface ShowMoreProps {
   className?: string;
 }
 
-export const ShowMore = ({ expanded = false, onClick, noBorder = false, className = "" }: ShowMoreProps) => {
+export const ShowMore = ({ expanded = false, onClick, noBorder = false, className }: ShowMoreProps) => {
   return (
-    <div className={`w-[calc(100%_-_40px)] flex items-center justify-center min-h-[30px] ${className}`}>
+    <div className={clsx(
+      "w-[calc(100%_-_40px)] flex items-center justify-center min-h-[30px]",
+      className
+    )}>
       {!noBorder && <div className="h-[1px] -translate-x-[1px] flex-grow bg-gray-alpha-400" />}
       <div className="rounded-[99px] bg-background">
         <button
@@ -20,7 +24,7 @@ export const ShowMore = ({ expanded = false, onClick, noBorder = false, classNam
           <span className="text-nowrap inline-block">
             <div className="flex items-center">
               Show {expanded ? "Less" : "More"}
-              <span className={`inline-flex ml-1 duration-200${expanded ? " rotate-180" : ""}`}>
+              <span className={clsx("inline-flex ml-1 duration-200", expanded && "rotate-180")}>
                 <svg
                   height="16"
                   strokeLinejoin="round"
