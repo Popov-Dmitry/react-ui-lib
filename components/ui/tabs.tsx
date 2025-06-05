@@ -1,5 +1,6 @@
 import React from "react";
 import { Tooltip } from "@/components/ui/tooltip";
+import clsx from "clsx";
 
 type TTabVariant = "primary" | "secondary";
 
@@ -96,8 +97,11 @@ export const Tabs = ({
   variant = "primary"
 }: TabsProps) => {
   return (
-    <div
-      className={`flex${disabled ? " cursor-not-allowed" : ""} ${variant === "primary" ? "gap-6 pb-[1px] border-b border-accents-2" : "gap-2"}`}>
+    <div className={clsx(
+      "flex",
+      disabled && "cursor-not-allowed",
+      variant === "primary" ? "gap-6 pb-[1px] border-b border-accents-2" : "gap-2"
+    )}>
       {tabs.map((tab) => tab.tooltip ? (
         <Tooltip text={tab.tooltip}>
           <Tab
