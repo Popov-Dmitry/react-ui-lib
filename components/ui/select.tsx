@@ -1,5 +1,6 @@
 import React from "react";
 import { Error } from "@/components/ui/error";
+import clsx from "clsx";
 
 const sizes = [
   {
@@ -78,8 +79,10 @@ export const Select = ({
           {label}
         </label>
       )}
-      <div
-        className={`relative flex items-center ${disabled ? "fill-[#8f8f8f]" : "fill-[#666666] dark:fill-[#a1a1a1] hover:fill-[#171717] hover:dark:fill-[#ededed]"}`}>
+      <div className={clsx(
+        "relative flex items-center",
+        disabled ? "fill-[#8f8f8f]" : "fill-[#666666] dark:fill-[#a1a1a1] hover:fill-[#171717] hover:dark:fill-[#ededed]"
+      )}>
         <style>
           {`
           .xsmallIconContainer svg {
@@ -97,7 +100,12 @@ export const Select = ({
           disabled={disabled}
           value={value}
           onChange={onChange}
-          className={`font-sans appearance-none w-full border rounded-[5px] duration-200 outline-none ${sizes[prefix ? 1 : 0][size]} ${disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : variant === "default" ? "text-gray-1000 bg-background-100 cursor-pointer" : "bg-transparent text-accents-5"} ${error ? "border-error ring-red-900-alpha-160 ring-opacity-100 ring-[3px]" : `ring-gray-alpha-500 ring-opacity-100 focus:ring-[3px] ${variant === "default" ? "border-gray-alpha-400" : "border-transparent ring-none"}`}}`}
+          className={clsx(
+            "font-sans appearance-none w-full border rounded-[5px] duration-200 outline-none",
+            sizes[prefix ? 1 : 0][size],
+            disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : variant === "default" ? "text-gray-1000 bg-background-100 cursor-pointer" : "bg-transparent text-accents-5",
+            error ? "border-error ring-red-900-alpha-160 ring-opacity-100 ring-[3px]" : `ring-gray-alpha-500 ring-opacity-100 focus:ring-[3px] ${variant === "default" ? "border-gray-alpha-400" : "border-transparent ring-none"}`
+          )}
         >
           {placeholder && <option value="" disabled selected>{placeholder}</option>}
           {options && options.map((option) => (
@@ -107,13 +115,18 @@ export const Select = ({
           ))}
         </select>
         {prefix && (
-          <span
-            className={`inline-flex absolute ${size === "xsmall" ? "left-[5px]" : "left-3"} pointer-events-none duration-150 ${size}IconContainer`}>
+          <span className={clsx(
+            `inline-flex absolute pointer-events-none duration-150 ${size}IconContainer`,
+            size === "xsmall" ? "left-[5px]" : "left-3"
+          )}>
             {prefix}
           </span>
         )}
         <span
-          className={`inline-flex absolute ${size === "xsmall" ? "right-[5px]" : "right-3"} pointer-events-none duration-150 ${size}IconContainer`}>
+          className={clsx(
+            `inline-flex absolute pointer-events-none duration-150 ${size}IconContainer`,
+            size === "xsmall" ? "right-[5px]" : "right-3"
+          )}>
           {suffix ? suffix : <ArrowBottom />}
         </span>
       </div>
