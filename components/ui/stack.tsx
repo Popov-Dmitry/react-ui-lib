@@ -41,7 +41,7 @@ export const Stack = ({
         alignItems: align,
         gap: typeof _gap === "number" ? 4 * _gap : _gap,
         padding: typeof padding === "number" ? 4 * padding : padding
-    }}
+      }}
     >
       {children}
     </div>
