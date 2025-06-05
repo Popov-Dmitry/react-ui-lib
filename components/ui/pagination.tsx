@@ -62,7 +62,10 @@ export const Pagination = ({ next, previous, children }: PaginationProps) => {
         <div>{children}</div>
       )}
       {next && (
-        <a href={next.href} className="rounded-md ml-auto py-1 pl-2 pr-7 !no-underline font-sans text-gray-900 hover:text-gray-1000 fill-gray-900 hover:fill-gray-1000 duration-150">
+        <a
+          href={next.href}
+          className="rounded-md ml-auto py-1 pl-2 pr-7 !no-underline font-sans text-gray-900 hover:text-gray-1000 fill-gray-900 hover:fill-gray-1000 duration-150"
+        >
           <span className="text-[0.8125rem] leading-[1.125rem] mb-0.5">Next</span>
           <div className="relative">
             <span className="text-gray-1000 text-base font-medium">{next.title}</span>
