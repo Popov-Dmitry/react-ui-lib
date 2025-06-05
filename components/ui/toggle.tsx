@@ -1,37 +1,38 @@
 import React from "react";
+import clsx from "clsx";
 
 const colors = {
   blue: {
     backgroundColor: "bg-blue-700",
-    fill: "fill-blue-1000 dark:fill-blue-100",
+    fill: "fill-blue-1000 dark:fill-blue-100"
   },
   red: {
     backgroundColor: "bg-red-600",
-    fill: "fill-red-1000 dark:fill-red-100",
+    fill: "fill-red-1000 dark:fill-red-100"
   },
   amber: {
     backgroundColor: "bg-amber-700",
-    fill: "fill-amber-1000 dark:fill-amber-100",
+    fill: "fill-amber-1000 dark:fill-amber-100"
   },
   green: {
     backgroundColor: "bg-green-700",
-    fill: "fill-green-1000 dark:fill-green-100",
+    fill: "fill-green-1000 dark:fill-green-100"
   },
   teal: {
     backgroundColor: "bg-teal-700",
-    fill: "fill-teal-1000 dark:fill-teal-100",
+    fill: "fill-teal-1000 dark:fill-teal-100"
   },
   purple: {
     backgroundColor: "bg-purple-700",
-    fill: "fill-purple-1000 dark:fill-purple-100",
+    fill: "fill-purple-1000 dark:fill-purple-100"
   },
   pink: {
     backgroundColor: "bg-pink-700",
-    fill: "fill-pink-1000 dark:fill-pink-100",
+    fill: "fill-pink-1000 dark:fill-pink-100"
   },
   gray: {
     backgroundColor: "bg-gray-700",
-    fill: "fill-gray-1000 dark:fill-gray-100",
+    fill: "fill-gray-1000 dark:fill-gray-100"
   }
 };
 
@@ -100,7 +101,10 @@ export const Toggle = ({
 }: ToggleProps) => {
   return (
     <label
-      className={`relative inline-flex gap-2 items-center py-[3px] text-xs text-secondary select-none${direction === "switch-first" ? " flex-row-reverse" : ""}`}
+      className={clsx(
+        "relative inline-flex gap-2 items-center py-[3px] text-xs text-secondary select-none",
+        direction === "switch-first" && "flex-row-reverse"
+      )}
       {...rest}
     >
       {children && <span>{children}</span>}
