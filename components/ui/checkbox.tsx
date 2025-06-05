@@ -1,4 +1,5 @@
 import React from "react";
+import clsx from "clsx";
 
 interface CheckboxProps {
   checked?: boolean;
@@ -8,15 +9,15 @@ interface CheckboxProps {
   children?: React.ReactNode;
 }
 
-const getInputClasses = (checked: boolean, disabled : boolean, indeterminate: boolean) => {
+const getCheckboxClasses = (checked: boolean, disabled: boolean, indeterminate: boolean) => {
   let className = "relative border w-4 h-4 duration-200 rounded inline-flex items-center justify-center";
   if (disabled) {
     if (!checked || indeterminate) {
       className += " bg-gray-100 border-gray-500";
       if (indeterminate) {
-        className += " stroke-gray-500"
+        className += " stroke-gray-500";
       } else {
-        className += " fill-gray-100 stroke-gray-100"
+        className += " fill-gray-100 stroke-gray-100";
       }
     } else {
       className += " bg-gray-600 border-gray-600 fill-gray-600 stroke-gray-100";
@@ -26,9 +27,9 @@ const getInputClasses = (checked: boolean, disabled : boolean, indeterminate: bo
     if (!checked || indeterminate) {
       className += " bg-background-100 border-gray-700 group-hover:bg-gray-200";
       if (indeterminate) {
-        className += " stroke-gray-700"
+        className += " stroke-gray-700";
       } else {
-        className += " fill-background-100 stroke-background-100 group-hover:stroke-gray-200 group-hover:fill-gray-200"
+        className += " fill-background-100 stroke-background-100 group-hover:stroke-gray-200 group-hover:fill-gray-200";
       }
     } else {
       className += " bg-gray-1000 border-gray-1000 fill-gray-1000 stroke-gray-100";
@@ -38,10 +39,19 @@ const getInputClasses = (checked: boolean, disabled : boolean, indeterminate: bo
   return className;
 };
 
-export const Checkbox = ({ checked = false, onChange, disabled = false, indeterminate = false, children }: CheckboxProps) => {
+export const Checkbox = ({
+  checked = false,
+  onChange,
+  disabled = false,
+  indeterminate = false,
+  children
+}: CheckboxProps) => {
   return (
     <div
-      className={`flex items-center cursor-pointer text-[13px] font-sans group ${disabled ? "text-gray-500" : "text-gray-1000"}`}
+      className={clsx(
+        "flex items-center cursor-pointer text-[13px] font-sans group",
+        disabled ? "text-gray-500" : "text-gray-1000"
+      )}
       onClick={() => onChange && !indeterminate && onChange(!checked)}
     >
       <input
@@ -50,7 +60,7 @@ export const Checkbox = ({ checked = false, onChange, disabled = false, indeterm
         checked={checked}
         className="absolute w-[1px] h-[1px] p-0 overflow-hidden whitespace-nowrap border-none"
       />
-      <span className={getInputClasses(checked, disabled, indeterminate)}>
+      <span className={getCheckboxClasses(checked, disabled, indeterminate)}>
         <svg
           className="shrink-0"
           height="16"
