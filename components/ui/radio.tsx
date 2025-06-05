@@ -127,7 +127,6 @@ export const Radio = ({ disabled, checked, required, onChange, value }: RadioPro
 };
 
 
-
 export const useRadio = (props: RadioProps) => {
-  return { component: (<RadioGroupItem {...props} />) }
+  return { component: (<RadioGroupItem {...props} />) };
 };
