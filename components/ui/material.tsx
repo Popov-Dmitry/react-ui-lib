@@ -1,4 +1,5 @@
 import React from "react";
+import clsx from "clsx";
 
 const types = {
   base: "rounded-md shadow-border",
@@ -23,7 +24,11 @@ interface MaterialProps {
 export const Material = ({ type, children, className, ref, style, onClick }: MaterialProps) => {
   return (
     <div
-      className={`bg-background-100 ${types[type]}${className ? ` ${className}` : ""}`}
+      className={clsx(
+        "bg-background-100",
+        types[type],
+        className
+      )}
       ref={ref}
       style={style}
       onClick={onClick}
