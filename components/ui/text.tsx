@@ -96,8 +96,8 @@ export const Text = ({
         display: typeof truncate === "number" ? "-webkit-box" : undefined,
         WebkitBoxOrient: typeof truncate === "number" ? "vertical" : undefined,
         WebkitLineClamp: typeof truncate === "number" ? truncate : undefined,
-        overflow: typeof truncate === "number" ? "hidden" : undefined,
-    }}
+        overflow: typeof truncate === "number" ? "hidden" : undefined
+      }}
     >
       {children}
     </p>
