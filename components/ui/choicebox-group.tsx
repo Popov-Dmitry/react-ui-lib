@@ -1,4 +1,5 @@
 import React from "react";
+import clsx from "clsx";
 
 interface ChoiceboxGroupProps {
   direction: "row" | "column";
@@ -26,7 +27,7 @@ export const ChoiceboxGroup = ({
       {showLabel && label && (
         <label className="font-sans text-[13px] text-gray-900">{label}</label>
       )}
-      <div className={`flex ${direction === "row" ? "flex-row" : "flex-col"} gap-4`}>
+      <div className={clsx("flex gap-4", direction === "row" ? "flex-row" : "flex-col")}>
         {React.Children.map(children, (child) => {
           const props = disabled ? {
             onChange,
@@ -45,10 +46,10 @@ export const ChoiceboxGroup = ({
   );
 };
 
-const getInputClasses = (isSelected: boolean, type: "radio" | "checkbox") => {
+const getChoiceboxGroupClasses = (isSelected: boolean, type: "radio" | "checkbox") => {
   let className = "relative border w-4 h-4 duration-200";
   if (type === "radio") {
-    className += " rounded-[50%] after:w-2 after:h-2 after:rounded-[50%] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 bg-background-100"
+    className += " rounded-[50%] after:w-2 after:h-2 after:rounded-[50%] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 bg-background-100";
     if (isSelected) {
       className += " border-blue-900 after:bg-blue-900 after:scale-100";
     } else {
@@ -109,15 +110,25 @@ ChoiceboxGroup.Item = ({
 
   return (
     <div
-      className={`border ${isSelected ? "border-blue-600" : "border-gray-400"} w-full rounded-md duration-150 ${disabled ? "cursor-not-allowed" : "cursor-pointer"} ${isSelected ? "bg-blue-100" : "bg-transparent"}`}
+      className={clsx(
+        "border w-full rounded-md duration-150",
+        isSelected ? "border-blue-600" : "border-gray-400",
+        disabled ? "cursor-not-allowed" : "cursor-pointer",
+        isSelected ? "bg-blue-100" : "bg-transparent"
+      )}
       onClick={onClick}
     >
       <div className="flex items-center gap-4 p-3">
         <div className="flex flex-col gap-1 font-sans text-sm">
-          <span
-            className={`font-medium ${disabled ? "text-gray-500" : isSelected ? "text-blue-900" : "text-gray-1000"}`}>{title}</span>
-          <span
-            className={disabled ? " text-gray-500" : isSelected ? "text-blue-900" : "text-gray-900"}>{description}</span>
+          <span className={clsx(
+            "font-medium",
+            disabled ? "text-gray-500" : isSelected ? "text-blue-900" : "text-gray-1000"
+          )}>
+            {title}
+          </span>
+          <span className={disabled ? "text-gray-500" : isSelected ? "text-blue-900" : "text-gray-900"}>
+            {description}
+          </span>
         </div>
         <div className="flex items-center ml-auto">
           <input
@@ -128,16 +139,16 @@ ChoiceboxGroup.Item = ({
             onChange={onClick}
             className="absolute w-[1px] h-[1px] p-0 m-[-1] overflow-hidden whitespace-nowrap border-none"
           />
-          <span className={getInputClasses(isSelected, type)}>
+          <span className={getChoiceboxGroupClasses(isSelected, type)}>
             {type === "checkbox" && (
               <svg
-                className={`shrink-0 ${isSelected ? "fill-blue-900" : "fill-background"}`}
+                className={clsx("shrink-0", isSelected ? "fill-blue-900" : "fill-background")}
                 height="16"
                 viewBox="0 0 20 20"
                 width="16"
               >
                 <path
-                  className={`stroke-background`}
+                  className="stroke-background"
                   d="M14 7L8.5 12.5L6 10"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -149,7 +160,7 @@ ChoiceboxGroup.Item = ({
         </div>
       </div>
       {children && isSelected && (
-        <div className={`border-t ${isSelected ? "border-blue-600" : "border-gray-400"}`}>
+        <div className={clsx("border-t", isSelected ? "border-blue-600" : "border-gray-400")}>
           {children}
         </div>
       )}
