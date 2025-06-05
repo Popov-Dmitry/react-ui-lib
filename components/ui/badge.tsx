@@ -1,5 +1,6 @@
 import React from "react";
-import Link from 'next/link';
+import Link from "next/link";
+import clsx from "clsx";
 
 const variants = {
   gray: "bg-gray-700 text-white fill-white",
@@ -21,7 +22,7 @@ const variants = {
   inverted: "bg-gray-1000 text-gray-100 fill-gray-100",
   trial: "bg-gradient-to-br from-trial-start to-trial-end text-white fill-white",
   turbo: "bg-gradient-to-br from-turbo-start to-turbo-end text-white fill-white",
-  pill: "bg-background text-foreground fill-foreground border border-gray-alpha-400",
+  pill: "bg-background text-foreground fill-foreground border border-gray-alpha-400"
 };
 
 const sizes = {
@@ -67,7 +68,12 @@ export const Badge = ({ children, variant = "gray", size = "md", capitalize = tr
   if (as === Link && href) {
     return (
       <Link
-        className={`!no-underline inline-flex justify-center items-center shrink-0 rounded-[9999px] font-sans font-medium whitespace-nowrap tabular-nums ${variants[variant]} ${sizes[size]}${capitalize ? " capitalize" : ""}`}
+        className={clsx(
+          "!no-underline inline-flex justify-center items-center shrink-0 rounded-[9999px] font-sans font-medium whitespace-nowrap tabular-nums",
+          capitalize && "capitalize",
+          variants[variant],
+          sizes[size]
+        )}
         href={href}
       >
         <Content icon={icon} size={size} children={children} />
@@ -76,7 +82,12 @@ export const Badge = ({ children, variant = "gray", size = "md", capitalize = tr
   }
 
   return (
-    <div className={`inline-flex justify-center items-center shrink-0 rounded-[9999px] font-sans font-medium whitespace-nowrap tabular-nums ${variants[variant]} ${sizes[size]}${capitalize ? " capitalize" : ""}`}>
+    <div className={clsx(
+      "inline-flex justify-center items-center shrink-0 rounded-[9999px] font-sans font-medium whitespace-nowrap tabular-nums",
+      capitalize && "capitalize",
+      variants[variant],
+      sizes[size]
+    )}>
       <Content icon={icon} size={size} children={children} />
     </div>
   );
