@@ -43,14 +43,14 @@ interface BookProps {
 }
 
 export const Book = ({
-                       title,
-                       variant = "stripe",
-                       width = 196,
-                       color,
-                       textColor = "var(--ds-gray-1000)",
-                       illustration,
-                       textured = false
-                     }: BookProps) => {
+  title,
+  variant = "stripe",
+  width = 196,
+  color,
+  textColor = "var(--ds-gray-1000)",
+  illustration,
+  textured = false
+}: BookProps) => {
   const _width = useResponsive(width);
   const _color = color ? color : variant === "simple" ? "var(--ds-background-200)" : "var(--ds-amber-600)";
   const _illustration = illustration ? illustration : DefaultIllustration;
@@ -82,7 +82,7 @@ export const Book = ({
           <div
             className={clsx(
               "relative flex-1",
-              (variant === "stripe" || (variant === "simple" && color === undefined)) && "bg-background-200 dark:bg-book-gradient",
+              (variant === "stripe" || (variant === "simple" && color === undefined)) && "bg-background-200 dark:bg-book-gradient"
             )}
             style={{ background: variant === "simple" && color !== undefined ? _color : undefined }}
           >
@@ -115,7 +115,6 @@ export const Book = ({
               className="absolute top-0 left-0 inset-0 rotate-180 rounded-l-md rounded-r mix-blend-hard-light pointer-events-none bg-cover bg-no-repeat opacity-50 brightness-110 bg-[url('https://assets.vercel.com/image/upload/v1720554484/front/design/book-texture.avif')]" />
           )}
         </div>
-
 
         <div
           className="h-[calc(100%_-_2_*_3px)] w-[calc(29cqw_-_2px)] absolute top-[3px]"
