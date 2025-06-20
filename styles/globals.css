@@ -1,8 +1,277 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* This is Tailwind 4 CSS file */
+/* Extending Tailwind configuration */
+/* Use shadcn/ui format to extend the configuration */
+/* Add only the styles that your component needs */
 
+/* Base imports */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Custom dark variant for targeting dark mode elements */
+@custom-variant dark (&:is(.dark *));
+
+/* CSS variables and theme definitions */
+@theme inline {
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    --color-blue-100: var(--ds-blue-100);
+    --color-blue-200: var(--ds-blue-200);
+    --color-blue-300: var(--ds-blue-300);
+    --color-blue-400: var(--ds-blue-400);
+    --color-blue-500: var(--ds-blue-500);
+    --color-blue-600: var(--ds-blue-600);
+    --color-blue-700: var(--ds-blue-700);
+    --color-blue-800: var(--ds-blue-800);
+    --color-blue-900: var(--ds-blue-900);
+    --color-blue-1000: var(--ds-blue-1000);
+    --color-red-100: var(--ds-red-100);
+    --color-red-200: var(--ds-red-200);
+    --color-red-300: var(--ds-red-300);
+    --color-red-400: var(--ds-red-400);
+    --color-red-500: var(--ds-red-500);
+    --color-red-600: var(--ds-red-600);
+    --color-red-700: var(--ds-red-700);
+    --color-red-800: var(--ds-red-800);
+    --color-red-900: var(--ds-red-900);
+    --color-red-1000: var(--ds-red-1000);
+    --color-red-900-alpha-160: var(--ds-red-900-alpha-160);
+    --color-amber-100: var(--ds-amber-100);
+    --color-amber-200: var(--ds-amber-200);
+    --color-amber-300: var(--ds-amber-300);
+    --color-amber-400: var(--ds-amber-400);
+    --color-amber-500: var(--ds-amber-500);
+    --color-amber-600: var(--ds-amber-600);
+    --color-amber-700: var(--ds-amber-700);
+    --color-amber-800: var(--ds-amber-800);
+    --color-amber-850: var(--ds-amber-850);
+    --color-amber-900: var(--ds-amber-900);
+    --color-amber-1000: var(--ds-amber-1000);
+    --color-green-100: var(--ds-green-100);
+    --color-green-200: var(--ds-green-200);
+    --color-green-300: var(--ds-green-300);
+    --color-green-400: var(--ds-green-400);
+    --color-green-500: var(--ds-green-500);
+    --color-green-600: var(--ds-green-600);
+    --color-green-700: var(--ds-green-700);
+    --color-green-800: var(--ds-green-800);
+    --color-green-900: var(--ds-green-900);
+    --color-green-1000: var(--ds-green-1000);
+    --color-teal-100: var(--ds-teal-100);
+    --color-teal-200: var(--ds-teal-200);
+    --color-teal-300: var(--ds-teal-300);
+    --color-teal-400: var(--ds-teal-400);
+    --color-teal-500: var(--ds-teal-500);
+    --color-teal-600: var(--ds-teal-600);
+    --color-teal-700: var(--ds-teal-700);
+    --color-teal-800: var(--ds-teal-800);
+    --color-teal-900: var(--ds-teal-900);
+    --color-teal-1000: var(--ds-teal-1000);
+    --color-purple-100: var(--ds-purple-100);
+    --color-purple-200: var(--ds-purple-200);
+    --color-purple-300: var(--ds-purple-300);
+    --color-purple-400: var(--ds-purple-400);
+    --color-purple-500: var(--ds-purple-500);
+    --color-purple-600: var(--ds-purple-600);
+    --color-purple-700: var(--ds-purple-700);
+    --color-purple-800: var(--ds-purple-800);
+    --color-purple-900: var(--ds-purple-900);
+    --color-purple-1000: var(--ds-purple-1000);
+    --color-pink-100: var(--ds-pink-100);
+    --color-pink-200: var(--ds-pink-200);
+    --color-pink-300: var(--ds-pink-300);
+    --color-pink-400: var(--ds-pink-400);
+    --color-pink-500: var(--ds-pink-500);
+    --color-pink-600: var(--ds-pink-600);
+    --color-pink-700: var(--ds-pink-700);
+    --color-pink-800: var(--ds-pink-800);
+    --color-pink-900: var(--ds-pink-900);
+    --color-pink-1000: var(--ds-pink-1000);
+    --color-gray-100: var(--ds-gray-100);
+    --color-gray-200: var(--ds-gray-200);
+    --color-gray-300: var(--ds-gray-300);
+    --color-gray-400: var(--ds-gray-400);
+    --color-gray-500: var(--ds-gray-500);
+    --color-gray-600: var(--ds-gray-600);
+    --color-gray-700: var(--ds-gray-700);
+    --color-gray-800: var(--ds-gray-800);
+    --color-gray-900: var(--ds-gray-900);
+    --color-gray-1000: var(--ds-gray-1000);
+    --color-gray-1000-h: var(--ds-gray-1000-h);
+    --color-gray-alpha-100: var(--ds-gray-alpha-100);
+    --color-gray-alpha-200: var(--ds-gray-alpha-200);
+    --color-gray-alpha-300: var(--ds-gray-alpha-300);
+    --color-gray-alpha-400: var(--ds-gray-alpha-400);
+    --color-gray-alpha-500: var(--ds-gray-alpha-500);
+    --color-gray-alpha-600: var(--ds-gray-alpha-600);
+    --color-gray-alpha-700: var(--ds-gray-alpha-700);
+    --color-gray-alpha-800: var(--ds-gray-alpha-800);
+    --color-gray-alpha-900: var(--ds-gray-alpha-900);
+    --color-gray-alpha-1000: var(--ds-gray-alpha-1000);
+    --color-background-100: var(--ds-background-100);
+    --color-background-200: var(--ds-background-200);
+    --color-background-200-alpha-800: var(--ds-background-200-alpha-800);
+    --color-shadow: var(--ds-shadow);
+    --color-contrast-fg: var(--ds-contrast-fg);
+    --color-success-lighter: var(--geist-success-lighter);
+    --color-success-light: var(--geist-success-light);
+    --color-success: var(--geist-success);
+    --color-success-dark: var(--geist-success-dark);
+    --color-error-lighter: var(--geist-error-lighter);
+    --color-error-light: var(--geist-error-light);
+    --color-error: var(--geist-error);
+    --color-error-dark: var(--geist-error-dark);
+    --color-warning-lighter: var(--geist-warning-lighter);
+    --color-warning-light: var(--geist-warning-light);
+    --color-warning: var(--geist-warning);
+    --color-warning-dark: var(--geist-warning-dark);
+    --color-violet-lighter: var(--geist-violet-lighter);
+    --color-violet-light: var(--geist-violet-light);
+    --color-violet: var(--geist-violet);
+    --color-violet-dark: var(--geist-violet-dark);
+    --color-violet-background: var(--geist-violet-background);
+    --color-violet-background-secondary: var(--geist-violet-background-secondary);
+    --color-violet-background-tertiary: var(--geist-violet-background-tertiary);
+    --color-console-header: var(--geist-console-header);
+    --color-console-purple: var(--geist-console-purple);
+    --color-console-text-color-default: var(--geist-console-text-color-default);
+    --color-console-text-color-blue: var(--geist-console-text-color-blue);
+    --color-console-text-color-pink: var(--geist-console-text-color-pink);
+    --color-console-text-color-purple: var(--geist-console-text-color-purple);
+    --color-cyan-lighter: var(--geist-cyan-lighter);
+    --color-cyan-light: var(--geist-cyan-light);
+    --color-cyan: var(--geist-cyan);
+    --color-cyan-dark: var(--geist-cyan-dark);
+    --color-highlight-purple: var(--geist-highlight-purple);
+    --color-highlight-magenta: var(--geist-highlight-magenta);
+    --color-highlight-pink: var(--geist-highlight-pink);
+    --color-highlight-yellow: var(--geist-highlight-yellow);
+    --color-foreground: var(--geist-foreground);
+    --color-background: var(--geist-background);
+    --color-selection: var(--geist-selection);
+    --color-selection-text-color: var(--geist-selection-text-color);
+    --color-accents-1: var(--accents-1);
+    --color-accents-2: var(--accents-2);
+    --color-accents-3: var(--accents-3);
+    --color-accents-4: var(--accents-4);
+    --color-accents-5: var(--accents-5);
+    --color-accents-6: var(--accents-6);
+    --color-accents-7: var(--accents-7);
+    --color-accents-8: var(--accents-8);
+    --color-link-color: var(--geist-link-color);
+    --color-marketing-gray: var(--geist-marketing-gray);
+    --color-code: var(--geist-code);
+    --color-secondary-lighter: var(--geist-secondary-lighter);
+    --color-secondary-light: var(--geist-secondary-light);
+    --color-secondary: var(--geist-secondary);
+    --color-secondary-dark: var(--geist-secondary-dark);
+    --color-trial-start: var(--ds-trial-start);
+    --color-trial-end: var(--ds-trial-end);
+    --color-turbo-start: var(--ds-turbo-start);
+    --color-turbo-end: var(--ds-turbo-end);
+    --color-overlay: var(--ds-overlay);
+    --color-grid-debug: var(--ds-grid-debug);
+    --color-book-bind: var(--ds-book-bind);
+
+    --background-image-skeleton-gradient: linear-gradient(270deg, var(--accents-1), var(--accents-2), var(--accents-2), var(--accents-1));
+
+    --box-shadow-focus-ring: var(--ds-focus-ring);
+    --box-shadow-focus-input: var(--ds-input-ring);
+    --box-shadow-error-input: var(--ds-input-error-ring);
+    --box-shadow-error-input-hover: var(--ds-input-error-hover-ring);
+    --box-shadow-toggle: var(--ds-toggle-ring);
+    --box-shadow-focus-calendar-date: var(--ds-focus-calendar-date-ring);
+    --box-shadow-book: var(--ds-shadow-book);
+    --box-shadow-book-border: var(--ds-shadow-book-border);
+    --box-shadow-border: var(--ds-shadow-border);
+    --box-shadow-small: var(--ds-shadow-small);
+    --box-shadow-border-small: var(--ds-shadow-border-small);
+    --box-shadow-medium: var(--ds-shadow-medium);
+    --box-shadow-border-medium: var(--ds-shadow-border-medium);
+    --box-shadow-large: var(--ds-shadow-large);
+    --box-shadow-border-large: var(--ds-shadow-border-large);
+    --box-shadow-tooltip: var(--ds-shadow-tooltip);
+    --box-shadow-menu: var(--ds-shadow-menu);
+    --box-shadow-modal: var(--ds-shadow-modal);
+    --box-shadow-fullscreen: var(--ds-shadow-fullscreen);
+
+    --animate-fade-in: fade-in 1s ease-out forwards;
+    --animate-fade-out: fade-out 1s ease-out forwards;
+    --animate-fade-spin: fade-spin 1.2s linear infinite;
+    --animate-loading: loading 1.4s linear infinite;
+    --animate-skeleton-loading: skeleton-loading 8s infinite ease-in-out;
+
+}
+
+/* Light theme variables */
 :root {
+    --radius: 0.625rem;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+    --context-card-border: hsla(0, 0%, 92%, 1);
+
     --background: #ffffff;
     --foreground: #171717;
     --ds-blue-100: oklch(97.32% 0.0141 251.56);
@@ -166,6 +435,7 @@
     --ds-overlay: rgba(0, 0, 0, .4);
     --ds-grid-debug: rgba(255, 204, 109, 0.7);
     --ds-book-bind: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 12%, rgba(255, 255, 255, 0.25) 29.25%, rgba(255, 255, 255, 0) 50.5%, rgba(255, 255, 255, 0) 75.25%, rgba(255, 255, 255, 0.25) 91%, rgba(255, 255, 255, 0)), linear-gradient(90deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.1) 12%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.02) 50%, rgba(0, 0, 0, 0.2) 73.5%, rgba(0, 0, 0, 0.5) 75.25%, rgba(0, 0, 0, 0.15) 85.25%, rgba(0, 0, 0, 0));
+    --ds-book-background: var(--ds-background-200);
 
     --ds-focus-color: var(--ds-blue-700);
     --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
@@ -201,15 +471,47 @@
     --shiki-token-punctuation: hsla(0, 0%, 9%, 1);
     --shiki-token-link: oklch(51.75% 0.1453 147.65);
     --shiki-token-highlighted: oklch(94.58% 0.0293 249.84870859673202);
+
+    .bg-book-gradient {
+        background: var(--ds-background-200);
+    }
 }
 
-body {
-    color: var(--foreground);
-    background: var(--background);
-    font-family: Arial, Helvetica, sans-serif;
-}
-
+/* Dark theme variables */
 .dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+    --context-card-border: hsla(0, 0%, 18%, 1);
+
     --ds-blue-100: oklch(22.17% 0.069 259.89);
     --ds-blue-200: oklch(25.45% 0.0811 255.8);
     --ds-blue-300: oklch(30.86% 0.1022 255.21);
@@ -339,6 +641,8 @@ body {
     --ds-shadow-modal: var(--ds-shadow-border), 0px 1px 1px rgba(0, 0, 0, 0.02), 0px 8px 16px -4px rgba(0, 0, 0, 0.04), 0px 24px 32px -8px rgba(0, 0, 0, 0.06);
     --ds-shadow-fullscreen: var(--ds-shadow-border), 0px 1px 1px rgba(0, 0, 0, 0.02), 0px 8px 16px -4px rgba(0, 0, 0, 0.04), 0px 24px 32px -8px rgba(0, 0, 0, 0.06);
 
+    --ds-book-background: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0)), hsla(0, 0%, 12%, 1);
+
     --ds-input-ring: 0 0 0 1px var(--ds-gray-alpha-600), 0 0 0 4px rgba(255, 255, 255, .24);
 
     --shiki-color-text: hsla(0, 0%, 93%, 1);
@@ -353,6 +657,20 @@ body {
     --shiki-token-punctuation: hsla(0, 0%, 93%, 1);
     --shiki-token-link: oklch(73.1% 0.2158 148.29);
     --shiki-token-highlighted: oklch(30.86% 0.1022 255.21);
+
+    .bg-book-gradient {
+        background: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0)), hsla(0, 0%, 12%, 1);
+    }
+}
+
+/* Tailwind base styles */
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
 }
 
 a {
@@ -384,4 +702,43 @@ progress::-moz-progress-bar {
 
 .book-rotate:hover {
     transform: rotateY(-20deg) translateX(-8px) scale(1.066);
+}
+
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+@keyframes fade-in {
+    0% { opacity: 0; scale: 0.5 }
+    20% { opacity: 1; scale: 1 }
+    80% { opacity: 1; scale: 1 }
+    100% { opacity: 0; scale: 0.5 }
+}
+
+@keyframes fade-out {
+    0% { opacity: 1; scale: 1 }
+    20% { opacity: 0; scale: 0.5 }
+    80% { opacity: 0; scale: 0.5 }
+    100% { opacity: 1; scale: 1 }
+}
+
+@keyframes fade-spin {
+    0% { opacity: 0.15 }
+    100% { opacity: 1 }
+}
+
+@keyframes loading {
+    0% { opacity: 0.2 }
+    20% { opacity: 1 }
+    100% { opacity: 0.2 }
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0 }
+    100% { background-position: -200% 0 }
 }
