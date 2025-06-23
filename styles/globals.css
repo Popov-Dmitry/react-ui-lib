@@ -179,8 +179,8 @@
     --color-highlight-magenta: var(--geist-highlight-magenta);
     --color-highlight-pink: var(--geist-highlight-pink);
     --color-highlight-yellow: var(--geist-highlight-yellow);
-    --color-foreground: var(--geist-foreground);
-    --color-background: var(--geist-background);
+    --color-geist-foreground: var(--geist-foreground);
+    --color-geist-background: var(--geist-background);
     --color-selection: var(--geist-selection);
     --color-selection-text-color: var(--geist-selection-text-color);
     --color-accents-1: var(--accents-1);
@@ -196,7 +196,7 @@
     --color-code: var(--geist-code);
     --color-secondary-lighter: var(--geist-secondary-lighter);
     --color-secondary-light: var(--geist-secondary-light);
-    --color-secondary: var(--geist-secondary);
+    --color-geist-secondary: var(--geist-secondary);
     --color-secondary-dark: var(--geist-secondary-dark);
     --color-trial-start: var(--ds-trial-start);
     --color-trial-end: var(--ds-trial-end);
