@@ -82,7 +82,7 @@ export const Book = ({
           <div
             className={clsx(
               "relative flex-1",
-              (variant === "stripe" || (variant === "simple" && color === undefined)) && "bg-background-200 dark:bg-book-gradient"
+              (variant === "stripe" || (variant === "simple" && color === undefined)) && "bg-book-gradient"
             )}
             style={{ background: variant === "simple" && color !== undefined ? _color : undefined }}
           >
