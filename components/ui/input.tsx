@@ -92,7 +92,7 @@ export const Input = ({
           className={clsx(
             "w-full inline-flex appearance-none placeholder:text-gray-900 placeholder:opacity-70 outline-none",
             (size === "xSmall" || size === "mediumSmall") ? "px-2" : "px-3",
-            disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : "bg-background-100 text-foreground",
+            disabled ? "cursor-not-allowed bg-gray-100 text-gray-700" : "bg-background-100 text-geist-foreground",
             className
           )}
           placeholder={placeholder}
