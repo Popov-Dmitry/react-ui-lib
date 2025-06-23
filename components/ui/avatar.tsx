@@ -116,7 +116,7 @@ export const GitHubAvatar = ({ username, size = 24, src }: GitAvatarProps) => {
         />
       )}
       </span>
-      <div className="absolute -left-[3px] -bottom-[5px] flex items-center justify-center rounded-full overflow-hidden bg-white border border-background">
+      <div className="absolute -left-[3px] -bottom-[5px] flex items-center justify-center rounded-full overflow-hidden bg-white border border-geist-background">
         <GitHubIcon />
       </div>
     </div>
@@ -139,7 +139,7 @@ export const GitLabAvatar = ({ username, size = 24, src }: GitAvatarProps) => {
       )}
       </span>
       <div
-        className="absolute -left-[3px] -bottom-[5px] flex items-center justify-center rounded-full overflow-hidden bg-[#6b4fbb] border border-background">
+        className="absolute -left-[3px] -bottom-[5px] flex items-center justify-center rounded-full overflow-hidden bg-[#6b4fbb] border border-geist-background">
         <GitLabIcon />
       </div>
     </div>
@@ -162,7 +162,7 @@ export const BitbucketAvatar = ({ username, size = 24, src }: GitAvatarProps) =>
       )}
       </span>
       <div
-        className="absolute -left-[3px] -bottom-[5px] flex items-center justify-center rounded-full overflow-hidden bg-[#0052cc] border border-background">
+        className="absolute -left-[3px] -bottom-[5px] flex items-center justify-center rounded-full overflow-hidden bg-[#0052cc] border border-geist-background">
         <BitbucketIcon />
       </div>
     </div>
