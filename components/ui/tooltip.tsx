@@ -7,7 +7,7 @@ const types = {
   warning: "!bg-warning !text-black",
   error: "!bg-error !text-white",
   violet: "!bg-violet !text-white",
-  default: "!bg-foreground !text-background-100"
+  default: "!bg-geist-foreground !text-background-100"
 };
 
 interface TooltipProps {
