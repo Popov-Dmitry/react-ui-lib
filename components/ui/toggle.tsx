@@ -102,7 +102,7 @@ export const Toggle = ({
   return (
     <label
       className={clsx(
-        "relative inline-flex gap-2 items-center py-[3px] text-xs text-secondary select-none",
+        "relative inline-flex gap-2 items-center py-[3px] text-xs text-geist-secondary select-none",
         direction === "switch-first" && "flex-row-reverse"
       )}
       {...rest}
