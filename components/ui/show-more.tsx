@@ -15,10 +15,10 @@ export const ShowMore = ({ expanded = false, onClick, noBorder = false, classNam
       className
     )}>
       {!noBorder && <div className="h-[1px] -translate-x-[1px] flex-grow bg-gray-alpha-400" />}
-      <div className="rounded-[99px] bg-background">
+      <div className="rounded-[99px] bg-geist-background">
         <button
           type="submit"
-          className="h-8 px-3 text-sm rounded-[100px] text-gray-1000 font-sans bg-background-100 font-medium border border-gray-alpha-400 duration-150"
+          className="h-8 px-3 text-sm rounded-[100px] text-gray-1000 font-sans bg-geist-background-100 font-medium border border-gray-alpha-400 duration-150"
           onClick={() => onClick(!expanded)}
         >
           <span className="text-nowrap inline-block">
