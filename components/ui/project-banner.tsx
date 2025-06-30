@@ -27,7 +27,9 @@ export const ProjectBanner = ({
     )}>
       <div className="flex flex-col gap-2 px-6 w-full md:justify-center md:flex-row md:items-center">
         <div className="flex gap-2 items-center">
-          {icon}
+          <div className="w-4 h-4">
+            {icon}
+          </div>
           <p>{label}</p>
         </div>
         {callToAction && (
