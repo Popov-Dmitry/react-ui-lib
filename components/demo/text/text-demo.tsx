@@ -117,7 +117,7 @@ export const TextDemo = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2 w-3/4">
-        <div className="font-bold text-xl dark:text-white">Align</div>
+        <div className="font-bold text-xl dark:text-white">Monospace</div>
         <div>
           <Text>This is a sans-serif font.</Text>
 
