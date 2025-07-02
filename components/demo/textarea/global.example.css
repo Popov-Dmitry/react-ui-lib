@@ -56,7 +56,7 @@
     --color-geist-foreground: var(--geist-foreground);
     --color-error: var(--geist-error);
 
-    --box-shadow-focus-input: var(--ds-input-ring);
+    --shadow-focus-input: var(--ds-input-ring);
 }
 
 /* Light theme variables */

@@ -63,8 +63,8 @@
     --color-red-900-alpha-160: var(--ds-red-900-alpha-160);
     --color-error: var(--geist-error);
 
-    --box-shadow-focus-ring: var(--ds-focus-ring);
-    --box-shadow-border-small: var(--ds-shadow-border-small);
+    --shadow-focus-ring: var(--ds-focus-ring);
+    --shadow-border-small: var(--ds-shadow-border-small);
 
     --animate-fade-in: fade-in 1s ease-out forwards;
     --animate-fade-out: fade-out 1s ease-out forwards;

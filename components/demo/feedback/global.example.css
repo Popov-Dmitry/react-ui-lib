@@ -67,16 +67,16 @@
     --color-accents-1: var(--accents-1);
     --color-accents-2: var(--accents-2);
 
-    --box-shadow-focus-ring: var(--ds-focus-ring);
-    --box-shadow-border-small: var(--ds-shadow-border-small);
-    --box-shadow-focus-input: var(--ds-input-ring);
-    --box-shadow-border: var(--ds-shadow-border);
-    --box-shadow-border-medium: var(--ds-shadow-border-medium);
-    --box-shadow-border-large: var(--ds-shadow-border-large);
-    --box-shadow-tooltip: var(--ds-shadow-tooltip);
-    --box-shadow-menu: var(--ds-shadow-menu);
-    --box-shadow-modal: var(--ds-shadow-modal);
-    --box-shadow-fullscreen: var(--ds-shadow-fullscreen);
+    --shadow-focus-ring: var(--ds-focus-ring);
+    --shadow-border-small: var(--ds-shadow-border-small);
+    --shadow-focus-input: var(--ds-input-ring);
+    --shadow-border: var(--ds-shadow-border);
+    --shadow-border-medium: var(--ds-shadow-border-medium);
+    --shadow-border-large: var(--ds-shadow-border-large);
+    --shadow-tooltip: var(--ds-shadow-tooltip);
+    --shadow-menu: var(--ds-shadow-menu);
+    --shadow-modal: var(--ds-shadow-modal);
+    --shadow-fullscreen: var(--ds-shadow-fullscreen);
 }
 
 /* Light theme variables */

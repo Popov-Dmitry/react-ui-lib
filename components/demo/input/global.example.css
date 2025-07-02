@@ -53,9 +53,9 @@
     --color-background-200: var(--ds-background-200);
     --color-geist-foreground: var(--geist-foreground);
 
-    --box-shadow-focus-input: var(--ds-input-ring);
-    --box-shadow-error-input: var(--ds-input-error-ring);
-    --box-shadow-error-input-hover: var(--ds-input-error-hover-ring)"
+    --shadow-focus-input: var(--ds-input-ring);
+    --shadow-error-input: var(--ds-input-error-ring);
+    --shadow-error-input-hover: var(--ds-input-error-hover-ring)"
 }
 
 /* Light theme variables */

@@ -78,7 +78,7 @@
     --color-accents-2: var(--accents-2);
     --color-geist-secondary: var(--geist-secondary);
 
-    --box-shadow-toggle: var(--ds-toggle-ring);
+    --shadow-toggle: var(--ds-toggle-ring);
 }
 
 /* Light theme variables */

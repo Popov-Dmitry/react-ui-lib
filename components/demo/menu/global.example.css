@@ -52,7 +52,7 @@
     --color-background-100: var(--ds-background-100);
     --color-menu-link: var(--ds-menu-link);
 
-    --box-shadow-menu: var(--ds-shadow-menu);
+    --shadow-menu: var(--ds-shadow-menu);
 }
 
 /* Light theme variables */

@@ -57,8 +57,8 @@
     --color-gray-alpha-400: var(--ds-gray-alpha-400);
     --color-background-100: var(--ds-background-100);
 
-    --box-shadow-focus-ring: var(--ds-focus-ring);
-    --box-shadow-small: var(--ds-shadow-small);
+    --shadow-focus-ring: var(--ds-focus-ring);
+    --shadow-small: var(--ds-shadow-small);
 }
 
 /* Light theme variables */

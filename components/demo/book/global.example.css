@@ -51,8 +51,8 @@
     --color-background-200: var(--ds-background-200);
     --color-book-bind: var(--ds-book-bind);
 
-    --box-shadow-book: var(--ds-shadow-book);
-    --box-shadow-book-border: var(--ds-shadow-book-border);
+    --shadow-book: var(--ds-shadow-book);
+    --shadow-book-border: var(--ds-shadow-book-border);
 }
 
 /* Light theme variables */

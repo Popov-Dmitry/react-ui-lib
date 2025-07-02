@@ -59,9 +59,9 @@
     --color-contrast-fg: var(--ds-contrast-fg);
     --color-geist-background: var(--geist-background);
 
-    --box-shadow-focus-ring: var(--ds-focus-ring);
-    --box-shadow-border-small: var(--ds-shadow-border-small);
-    --box-shadow-menu: var(--ds-shadow-menu);
+    --shadow-focus-ring: var(--ds-focus-ring);
+    --shadow-border-small: var(--ds-shadow-border-small);
+    --shadow-menu: var(--ds-shadow-menu);
 }
 
 /* Light theme variables */
