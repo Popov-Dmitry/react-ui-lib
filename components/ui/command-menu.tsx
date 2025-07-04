@@ -95,7 +95,7 @@ const CommandMenuList = ({ children }: CommandMenuListProps) => {
 
         if (filteredGroupChildren.length > 0) {
           return React.cloneElement(child, {
-            children: filteredGroupChildren,
+            children: filteredGroupChildren
           });
         }
       }
@@ -162,4 +162,4 @@ export const CommandMenu = {
   List: CommandMenuList,
   Item: CommandMenuItem,
   Group: CommandMenuGroup
-}
+};

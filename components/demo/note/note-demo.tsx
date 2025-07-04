@@ -4,19 +4,19 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 const types: TNoteType[] = [
-  'secondary',
-  'tertiary',
-  'warning',
-  'success',
-  'default',
-  'alert',
-  'error',
-  'lite',
-  'ghost',
-  'alert',
-  'violet',
-  'cyan',
-  'rotate-ccw'
+  "secondary",
+  "tertiary",
+  "warning",
+  "success",
+  "default",
+  "alert",
+  "error",
+  "lite",
+  "ghost",
+  "alert",
+  "violet",
+  "cyan",
+  "rotate-ccw"
 ];
 
 export const NoteDemo = () => {
@@ -71,7 +71,7 @@ export const NoteDemo = () => {
           This note details some error information.
         </Note>
         <Note action={<Button size="small">Upgrade</Button>} type="error">
-          This note details some success information. Check{' '}
+          This note details some success information. Check{" "}
           <Link href="/geist#">the documentation</Link> to learn more.
         </Note>
         <Note fill type="error">
@@ -81,10 +81,10 @@ export const NoteDemo = () => {
           This filled note details some error information.
         </Note>
         <Note action={<Button size="small">Upgrade</Button>} fill type="error">
-          This filled note details some success information. Check{' '}
+          This filled note details some success information. Check{" "}
           <Link data-zone="same" href="/geist#">
             the documentation
-          </Link>{' '}
+          </Link>{" "}
           to learn more.
         </Note>
       </div>
@@ -95,7 +95,7 @@ export const NoteDemo = () => {
           This note details some warning information.
         </Note>
         <Note action={<Button size="small">Upgrade</Button>} type="warning">
-          This note details some success information. Check{' '}
+          This note details some success information. Check{" "}
           <Link href="/geist#">the documentation</Link> to learn more.
         </Note>
         <Note fill type="warning">
@@ -105,10 +105,10 @@ export const NoteDemo = () => {
           This filled note details some warning information.
         </Note>
         <Note action={<Button size="small">Upgrade</Button>} fill type="warning">
-          This filled note details some success information. Check{' '}
+          This filled note details some success information. Check{" "}
           <Link data-zone="same" href="/geist#">
             the documentation
-          </Link>{' '}
+          </Link>{" "}
           to learn more.
         </Note>
       </div>
@@ -121,10 +121,10 @@ export const NoteDemo = () => {
           This note details some secondary information.
         </Note>
         <Note action={<Button size="small">Upgrade</Button>} type="secondary">
-          This note details some success information. Check{' '}
+          This note details some success information. Check{" "}
           <Link data-zone="same" href="geist/#">
             the documentation
-          </Link>{' '}
+          </Link>{" "}
           to learn more.
         </Note>
         <Note fill type="secondary">
@@ -142,10 +142,10 @@ export const NoteDemo = () => {
           fill
           type="secondary"
         >
-          This filled note details some success information. Check{' '}
+          This filled note details some success information. Check{" "}
           <Link data-zone="same" href="/geist#">
             the documentation
-          </Link>{' '}
+          </Link>{" "}
           to learn more.
         </Note>
       </div>
@@ -156,7 +156,7 @@ export const NoteDemo = () => {
           This note details some violet information.
         </Note>
         <Note action={<Button size="small">Upgrade</Button>} type="violet">
-          This note details some success information. Check{' '}
+          This note details some success information. Check{" "}
           <Link href="/#">the documentation</Link> to learn more.
         </Note>
         <Note fill type="violet">
@@ -166,10 +166,10 @@ export const NoteDemo = () => {
           This filled note details some violet information.
         </Note>
         <Note action={<Button size="small">Upgrade</Button>} fill type="violet">
-          This filled note details some success information. Check{' '}
+          This filled note details some success information. Check{" "}
           <Link data-zone="same" href="/geist#">
             the documentation
-          </Link>{' '}
+          </Link>{" "}
           to learn more.
         </Note>
       </div>
@@ -180,10 +180,10 @@ export const NoteDemo = () => {
           This note details some cyan information.
         </Note>
         <Note action={<Button size="small">Upgrade</Button>} type="cyan">
-          This note details some success information. Check{' '}
+          This note details some success information. Check{" "}
           <Link data-zone="same" href="/geist#">
             the documentation
-          </Link>{' '}
+          </Link>{" "}
           to learn more.
         </Note>
         <Note fill type="cyan">
@@ -193,10 +193,10 @@ export const NoteDemo = () => {
           This filled note details some cyan information.
         </Note>
         <Note action={<Button size="small">Upgrade</Button>} fill type="cyan">
-          This filled note details some success information. Check{' '}
+          This filled note details some success information. Check{" "}
           <Link data-zone="same" href="/geist#">
             the documentation
-          </Link>{' '}
+          </Link>{" "}
           to learn more.
         </Note>
       </div>
@@ -216,10 +216,10 @@ export const NoteDemo = () => {
           fill
           type="warning"
         >
-          This filled note details some success information. Check{' '}
+          This filled note details some success information. Check{" "}
           <Link data-zone="same" href="/geist#">
             the documentation
-          </Link>{' '}
+          </Link>{" "}
           to learn more.
         </Note>
       </div>

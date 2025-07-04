@@ -162,7 +162,7 @@ export const ToggleDemo = () => {
             checked={checked6}
             icon={{
               checked: <LockClosedSmall />,
-              unchecked: <LockOpenSmall />,
+              unchecked: <LockOpenSmall />
             }}
             onChange={(): void => setChecked6(!checked6)}
           >
@@ -173,7 +173,7 @@ export const ToggleDemo = () => {
             direction="switch-first"
             icon={{
               checked: <LockClosedSmall />,
-              unchecked: <LockOpenSmall />,
+              unchecked: <LockOpenSmall />
             }}
             onChange={(): void => setChecked6(!checked6)}
           >
@@ -185,7 +185,7 @@ export const ToggleDemo = () => {
             checked={checked6}
             icon={{
               checked: <LockClosedSmall />,
-              unchecked: <LockOpenSmall />,
+              unchecked: <LockOpenSmall />
             }}
             onChange={(): void => setChecked6(!checked6)}
             size="large"
@@ -197,7 +197,7 @@ export const ToggleDemo = () => {
             direction="switch-first"
             icon={{
               checked: <LockClosedSmall />,
-              unchecked: <LockOpenSmall />,
+              unchecked: <LockOpenSmall />
             }}
             onChange={(): void => setChecked6(!checked6)}
             size="large"

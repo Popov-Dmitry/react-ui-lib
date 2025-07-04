@@ -29,7 +29,7 @@ const disabledTabs: ITab[] = [
     title: "Disabled",
     value: "disabled",
     disabled: true,
-    tooltip: "Disabled tooltip",
+    tooltip: "Disabled tooltip"
   }
 ];
 

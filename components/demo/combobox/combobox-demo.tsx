@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { Combobox } from "@/components/ui/combobox";
 
 const options = [
-  { value: 'a', label: 'One' },
-  { value: 'b', label: 'Two' },
-  { value: 'c', label: 'Three' },
+  { value: "a", label: "One" },
+  { value: "b", label: "Two" },
+  { value: "c", label: "Three" }
 ];
 
 export const ComboboxDemo = () => {
@@ -74,7 +74,7 @@ export const ComboboxDemo = () => {
           <Combobox.List maxWidth={500}>
             <Combobox.Option value="a">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua.{' '}
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.{" "}
             </Combobox.Option>
             <Combobox.Option value="b">
               Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris

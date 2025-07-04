@@ -117,7 +117,7 @@ const ContextMenuItem = ({ onClick, value, disabled, children, href, prefix, suf
         {children}
         {suffix && <span className="ml-auto">{suffix}</span>}
       </Link>
-    )
+    );
   }
 
   return (

@@ -91,8 +91,8 @@ const components: Component[] = [
     component: <ScrollerDemo />
   },
   {
-   title: "Slider",
-   component: <SliderDemo />
+    title: "Slider",
+    component: <SliderDemo />
   },
   {
     title: "Badge",

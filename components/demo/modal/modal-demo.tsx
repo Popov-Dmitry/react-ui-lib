@@ -45,7 +45,9 @@ export const ModalDemo = () => {
                 </Modal.Subtitle>
               </Modal.Header>
 
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
             </Modal.Body>
 
             <Modal.Actions>
@@ -70,58 +72,162 @@ export const ModalDemo = () => {
               <Modal.Header>
                 <Modal.Title>Create Token</Modal.Title>
               </Modal.Header>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
             </Modal.Body>
 
             <Modal.Actions>
@@ -155,7 +261,9 @@ export const ModalDemo = () => {
               <Modal.Header>
                 <Modal.Title>Create Token</Modal.Title>
               </Modal.Header>
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
             </Modal.Body>
             <Modal.Actions>
               <Modal.Action fullWidth onClick={() => setOpen3(false)}>
@@ -179,7 +287,9 @@ export const ModalDemo = () => {
                 <Modal.Subtitle>This is a modal.</Modal.Subtitle>
               </Modal.Header>
 
-              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">Some content contained within the modal.</div>
+              <div className="font-sans text-sm text-[#171717] dark:text-[#ededed]">
+                Some content contained within the modal.
+              </div>
             </Modal.Body>
 
             <Modal.Actions>

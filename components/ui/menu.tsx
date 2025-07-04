@@ -85,7 +85,7 @@ export const Menu = ({ children, width = 150, ...rest }: { children: React.React
               if (buttonRect.left + menuWidth <= viewportWidth) {
                 _position = { ..._position, left: window.scrollX + buttonRect.left };
               } else {
-                _position = { ..._position, left: window.scrollX + buttonRect.right - menuWidth  };
+                _position = { ..._position, left: window.scrollX + buttonRect.right - menuWidth };
               }
             } else {
               if (buttonRect.right - menuWidth >= 0) {
@@ -247,7 +247,8 @@ export const MenuLink = ({ children, href }: {
   const context = useContext(MenuContext);
 
   return (
-    <li className="flex items-center cursor-pointer h-10 w-full px-2 rounded-md hover:bg-gray-alpha-100 active:bg-gray-alpha-100 font-sans">
+    <li
+      className="flex items-center cursor-pointer h-10 w-full px-2 rounded-md hover:bg-gray-alpha-100 active:bg-gray-alpha-100 font-sans">
       <a
         className="text-gray-1000 h-full w-full flex items-center hover:no-underline"
         href={href}

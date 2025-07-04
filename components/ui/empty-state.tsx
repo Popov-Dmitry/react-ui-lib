@@ -42,5 +42,5 @@ const EmptyStateRoot = ({ icon, title, description, children }: EmptyStateRootPr
 
 export const EmptyState = {
   Root: EmptyStateRoot,
-  Icon: EmptyStateIcon,
+  Icon: EmptyStateIcon
 };

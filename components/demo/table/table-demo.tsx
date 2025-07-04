@@ -2,53 +2,53 @@ import React, { memo, useState } from "react";
 import { Table } from "@/components/ui/table";
 import { ShowMore } from "@/components/ui/show-more";
 
-const formatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
+const formatter = new Intl.NumberFormat("en-US", {
+  style: "currency",
   maximumFractionDigits: 2,
-  currency: 'usd',
+  currency: "usd"
 });
 
 const formatCurrency = (amount: number): string => {
   return formatter.format(amount);
-}
+};
 
 const items = [
   {
-    product: 'Brake Pads Set',
-    usage: '100 sets',
-    price: '$50 per set',
-    charge: 5000,
+    product: "Brake Pads Set",
+    usage: "100 sets",
+    price: "$50 per set",
+    charge: 5000
   },
   {
-    product: 'Oil Filters',
-    usage: '200 filters',
-    price: '$10 per filter',
-    charge: 2000,
+    product: "Oil Filters",
+    usage: "200 filters",
+    price: "$10 per filter",
+    charge: 2000
   },
   {
-    product: 'Car Batteries',
-    usage: '50 batteries',
-    price: '$100 per battery',
-    charge: 5000,
+    product: "Car Batteries",
+    usage: "50 batteries",
+    price: "$100 per battery",
+    charge: 5000
   },
   {
-    product: 'Headlight Bulbs',
-    usage: '300 bulbs',
-    price: '$15 per bulb',
-    charge: 4500,
+    product: "Headlight Bulbs",
+    usage: "300 bulbs",
+    price: "$15 per bulb",
+    charge: 4500
   },
   {
-    product: 'Windshield Wipers',
-    usage: '250 pairs',
-    price: '$20 per pair',
-    charge: 5000,
+    product: "Windshield Wipers",
+    usage: "250 pairs",
+    price: "$20 per pair",
+    charge: 5000
   },
   {
-    product: 'Spark Plugs',
-    usage: '500 sets',
-    price: '$5 per set',
-    charge: 2500,
-  },
+    product: "Spark Plugs",
+    usage: "500 sets",
+    price: "$5 per set",
+    charge: 2500
+  }
 ];
 
 export const TableDemo = () => {
@@ -218,10 +218,12 @@ export const TableDemo = () => {
             </Table.Body>
           </Table>
           {expanded ? null : (
-            <div className="pointer-events-none absolute bottom-0 left-0 h-[30%] w-full rounded bg-gradient-to-t from-white dark:from-[#0a0a0a] to-transparent opacity-80" />
+            <div
+              className="pointer-events-none absolute bottom-0 left-0 h-[30%] w-full rounded bg-gradient-to-t from-white dark:from-[#0a0a0a] to-transparent opacity-80" />
           )}
-          <div className={expanded ? 'h-16' : 'h-4'} />
-          <div className="pointer-events-none absolute bottom-0 left-0 flex h-[calc(100%-160px)] w-full flex-col justify-end">
+          <div className={expanded ? "h-16" : "h-4"} />
+          <div
+            className="pointer-events-none absolute bottom-0 left-0 flex h-[calc(100%-160px)] w-full flex-col justify-end">
             <ShowMore
               className="pointer-events-auto sticky bottom-4 mb-4"
               expanded={expanded}
@@ -235,7 +237,7 @@ export const TableDemo = () => {
   );
 };
 
-const Row = memo(function Row({ item, }: { item: (typeof items)[number] }) {
+const Row = memo(function Row({ item }: { item: (typeof items)[number] }) {
   return (
     <Table.Row>
       <Table.Cell>{item.product}</Table.Cell>

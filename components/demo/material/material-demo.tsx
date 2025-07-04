@@ -2,7 +2,7 @@ import React from "react";
 import { Material } from "@/components/ui/material";
 
 const Placeholder = () => (
-  <div style={{ width: '100%', height: 120 }} />
+  <div style={{ width: "100%", height: 120 }} />
 );
 
 export const MaterialDemo = () => {

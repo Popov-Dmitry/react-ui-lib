@@ -25,7 +25,7 @@ const title = {
   "golden-kitty": "Golden Kitty Awards",
   "product-of-the-day": "Product of the Day",
   "product-of-the-month": "Product of the Month",
-  "product-of-the-week": "Product of the Week",
+  "product-of-the-week": "Product of the Week"
 };
 
 export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
@@ -128,7 +128,7 @@ export const AwardBadge = ({ type, place, link }: AwardBadgeProps) => {
     setMatrix(oppositeMatrix);
     setIsTimeoutFinished(false);
     setTimeout(() => {
-      setIsTimeoutFinished(true)
+      setIsTimeoutFinished(true);
     }, 200);
   };
 

@@ -8,8 +8,8 @@ interface LoadingDotsProps {
 const dots = [
   { animationDelay: "0s" },
   { animationDelay: "0.2s", marginLeft: 1 },
-  { animationDelay: "0.4s", marginLeft: 1 },
-]
+  { animationDelay: "0.4s", marginLeft: 1 }
+];
 
 export const LoadingDots = ({ size = 2, children }: LoadingDotsProps) => {
   return (

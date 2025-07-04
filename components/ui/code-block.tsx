@@ -184,7 +184,7 @@ export const CodeBlock = ({
       <SyntaxHighlighter
         // @ts-ignore
         style={customTheme}
-        language={language ==="next" ? "tsx" : language}
+        language={language === "next" ? "tsx" : language}
         showLineNumbers={!hideLineNumbers}
         wrapLines
         lineProps={(lineNumber) => {

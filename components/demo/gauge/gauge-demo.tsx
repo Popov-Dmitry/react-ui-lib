@@ -43,16 +43,16 @@ export const GaugeDemo = () => {
               value={value * 10}
               size="small"
               colors={{
-                '0': '#420c25',
-                '10': '#571032',
-                '20': '#5d0c34',
-                '30': '#5d0c34',
-                '50': '#76063f',
-                '60': '#ba0056',
-                '70': '#f12b82',
-                '80': '#e7006d',
-                '90': '#ff4d8d',
-                '100': '#ffe9f4',
+                "0": "#420c25",
+                "10": "#571032",
+                "20": "#5d0c34",
+                "30": "#5d0c34",
+                "50": "#76063f",
+                "60": "#ba0056",
+                "70": "#f12b82",
+                "80": "#e7006d",
+                "90": "#ff4d8d",
+                "100": "#ffe9f4"
               }}
             />
           ))}
@@ -64,8 +64,8 @@ export const GaugeDemo = () => {
           <Gauge
             value={50}
             colors={{
-              primary: '#006efe',
-              secondary: '#002f62',
+              primary: "#006efe",
+              secondary: "#002f62"
             }}
           />
         </div>
@@ -78,8 +78,8 @@ export const GaugeDemo = () => {
             value={80}
             showValue
             colors={{
-              primary: '#006efe',
-              secondary: '#f13242',
+              primary: "#006efe",
+              secondary: "#f13242"
             }}
           />
         </div>

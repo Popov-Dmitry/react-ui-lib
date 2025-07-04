@@ -40,7 +40,7 @@ export const Grid = ({
         gridTemplateColumns: `repeat(${_columns}, 1fr)`,
         gridTemplateRows: `repeat(${_rows}, 1fr)`,
         height: (children || height === "preserve-aspect-ratio") ? "fit-content" : `calc(100cqw/${_columns}*${_rows})`,
-        aspectRatio: height === "preserve-aspect-ratio" ? _columns / _rows : undefined,
+        aspectRatio: height === "preserve-aspect-ratio" ? _columns / _rows : undefined
       }}
     >
       {children}
@@ -68,7 +68,7 @@ export const Grid = ({
                 aspectRatio: height === "preserve-aspect-ratio" ? 1 : undefined
               }}
             />
-          )
+          );
         })}
       </div>
     </section>
