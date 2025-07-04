@@ -16,7 +16,7 @@ export const ProgressDemo = () => {
         <Progress max={40} value={30} />
       </div>
       <div className="flex flex-col gap-4 w-1/2">
-        <div className="font-bold text-xl dark:text-white">Default</div>
+        <div className="font-bold text-xl dark:text-white">Dynamic colors</div>
         <Progress
           colors={{
             0: "var(--geist-foreground)",
