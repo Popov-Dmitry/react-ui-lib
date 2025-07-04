@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, Ref, RefObject, createContext, useC
 import { Button, ButtonProps } from "@/components/ui/button";
 import { useClickOutside } from "@/hooks/use-click-outside";
 import clsx from "clsx";
+import { Portal } from "@reach/portal";
 
 const MenuContext = createContext<{
   open: boolean;
@@ -74,93 +75,93 @@ export const Menu = ({ children, width = 150, ...rest }: { children: React.React
         switch (side) {
           case "top":
             if (buttonRect.top - menuHeight >= 0) {
-              _position = { bottom: buttonRect.height + 8 };
+              _position = { top: window.scrollY + buttonRect.top - menuHeight - 8 };
             } else if (buttonRect.bottom + menuHeight <= viewportHeight) {
-              _position = { top: buttonRect.height + 8 };
+              _position = { top: window.scrollY + buttonRect.top + buttonRect.height + 8 };
             } else {
-              _position = { bottom: buttonRect.height + 8 };
+              _position = { top: window.scrollY + buttonRect.top - menuHeight - 8 };
             }
             if (align === "start") {
               if (buttonRect.left + menuWidth <= viewportWidth) {
-                _position = { ..._position, left: 0 };
+                _position = { ..._position, left: window.scrollX + buttonRect.left };
               } else {
-                _position = { ..._position, right: 0 };
+                _position = { ..._position, left: window.scrollX + buttonRect.right - menuWidth  };
               }
             } else {
               if (buttonRect.right - menuWidth >= 0) {
-                _position = { ..._position, right: 0 };
+                _position = { ..._position, left: window.scrollX + buttonRect.right - menuWidth };
               } else {
-                _position = { ..._position, left: 0 };
+                _position = { ..._position, left: window.scrollX + buttonRect.left };
               }
             }
             break;
           case "bottom":
             if (buttonRect.bottom + menuHeight <= viewportHeight) {
-              _position = { top: buttonRect.height + 8 };
+              _position = { top: window.scrollY + buttonRect.top + buttonRect.height + 8 };
             } else if (buttonRect.top - menuHeight >= 0) {
-              _position = { bottom: buttonRect.height + 8 };
+              _position = { top: window.scrollY + buttonRect.top - menuHeight - 8 };
             } else {
-              _position = { top: buttonRect.height + 8 };
+              _position = { top: window.scrollY + buttonRect.top + buttonRect.height + 8 };
             }
             if (align === "start") {
               if (buttonRect.left + menuWidth <= viewportWidth) {
-                _position = { ..._position, left: 0 };
+                _position = { ..._position, left: window.scrollX + buttonRect.left };
               } else {
-                _position = { ..._position, right: 0 };
+                _position = { ..._position, left: window.scrollX + buttonRect.right - menuWidth };
               }
             } else {
               if (buttonRect.right - menuWidth >= 0) {
-                _position = { ..._position, right: 0 };
+                _position = { ..._position, left: window.scrollX + buttonRect.right - menuWidth };
               } else {
-                _position = { ..._position, left: 0 };
+                _position = { ..._position, left: window.scrollX + buttonRect.left };
               }
             }
             break;
           case "left":
             if (buttonRect.left - menuWidth >= 0) {
-              _position = { right: buttonRect.width + 8 };
+              _position = { left: window.scrollX + buttonRect.left - menuWidth - 8 };
             } else {
-              _position = { left: buttonRect.width + 8 };
+              _position = { left: window.scrollX + buttonRect.width + 8 };
             }
             if (align === "start") {
               if (buttonRect.bottom + menuHeight <= viewportHeight) {
-                _position = { ..._position, top: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top };
               } else if (buttonRect.top - menuHeight >= 0) {
-                _position = { ..._position, bottom: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top + buttonRect.height - menuHeight };
               } else {
-                _position = { ..._position, top: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top };
               }
             } else {
               if (buttonRect.top - menuHeight >= 0) {
-                _position = { ..._position, bottom: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top + buttonRect.height - menuHeight };
               } else if (buttonRect.bottom + menuHeight <= viewportHeight) {
-                _position = { ..._position, top: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top };
               } else {
-                _position = { ..._position, bottom: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top + buttonRect.height - menuHeight };
               }
             }
             break;
           case "right":
             if (buttonRect.right + menuWidth <= viewportWidth) {
-              _position = { left: buttonRect.width + 8 };
+              _position = { left: window.scrollX + buttonRect.right + 8 };
             } else {
-              _position = { right: buttonRect.width + 8 };
+              _position = { left: window.scrollX + buttonRect.left - menuWidth - 8 };
             }
             if (align === "start") {
               if (buttonRect.bottom + menuHeight <= viewportHeight) {
-                _position = { ..._position, top: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top };
               } else if (buttonRect.top - menuHeight >= 0) {
-                _position = { ..._position, bottom: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top + buttonRect.height - menuHeight };
               } else {
-                _position = { ..._position, top: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top };
               }
             } else {
               if (buttonRect.top - menuHeight >= 0) {
-                _position = { ..._position, bottom: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top + buttonRect.height - menuHeight };
               } else if (buttonRect.bottom + menuHeight <= viewportHeight) {
-                _position = { ..._position, top: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top };
               } else {
-                _position = { ..._position, bottom: 0 };
+                _position = { ..._position, top: window.scrollY + buttonRect.top + buttonRect.height - menuHeight };
               }
             }
             break;
@@ -182,16 +183,18 @@ export const Menu = ({ children, width = 150, ...rest }: { children: React.React
   }, [open]);
 
   return (
-    <ul
-      ref={menuRef}
-      className={clsx(
-        "absolute z-50 m-0 p-2 shadow-menu bg-background-100 rounded-xl text-sm overflow-x-hidden grow-0 transition-opacity",
-        open ? "opacity-100" : "opacity-0 pointer-events-none duration-200"
-      )}
-      style={{ width, ...position }}
-    >
-      {children}
-    </ul>
+    <Portal>
+      <ul
+        ref={menuRef}
+        className={clsx(
+          "absolute z-50 m-0 p-2 shadow-menu bg-background-100 rounded-xl text-sm overflow-x-hidden grow-0 transition-opacity",
+          open ? "opacity-100" : "opacity-0 pointer-events-none duration-200"
+        )}
+        style={{ width, ...position }}
+      >
+        {children}
+      </ul>
+    </Portal>
   );
 };
 

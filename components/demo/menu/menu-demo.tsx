@@ -130,6 +130,16 @@ export const MenuDemo = () => {
       <div className="flex flex-col gap-2 w-3/4">
         <div className="font-bold text-xl dark:text-white">Menu position</div>
         <div className="flex gap-4">
+          <MenuContainer position="top-start">
+            <MenuButton>Top Start</MenuButton>
+            <Menu width={200}>
+              <MenuItem>One</MenuItem>
+              <MenuItem>Two</MenuItem>
+              <MenuItem>Two</MenuItem>
+              <MenuItem>Two</MenuItem>
+              <MenuItem>Two</MenuItem>
+            </Menu>
+          </MenuContainer>
           <MenuContainer position="top-end">
             <MenuButton>Top End</MenuButton>
             <Menu width={200}>
@@ -137,8 +147,46 @@ export const MenuDemo = () => {
               <MenuItem>Two</MenuItem>
             </Menu>
           </MenuContainer>
+          <MenuContainer position="right-start">
+            <MenuButton>Right Start</MenuButton>
+            <Menu width={200}>
+              <MenuItem>One</MenuItem>
+              <MenuItem>Two</MenuItem>
+            </Menu>
+          </MenuContainer>
+          <MenuContainer position="right-end">
+            <MenuButton>Right End</MenuButton>
+            <Menu width={200}>
+              <MenuItem>One</MenuItem>
+              <MenuItem>Two</MenuItem>
+            </Menu>
+          </MenuContainer>
+          <MenuContainer position="bottom-start">
+            <MenuButton>Bottom Start</MenuButton>
+            <Menu width={200}>
+              <MenuItem>One</MenuItem>
+              <MenuItem>Two</MenuItem>
+              <MenuItem>Two</MenuItem>
+              <MenuItem>Two</MenuItem>
+              <MenuItem>Two</MenuItem>
+            </Menu>
+          </MenuContainer>
+          <MenuContainer position="bottom-end">
+            <MenuButton>Bottom End</MenuButton>
+            <Menu width={200}>
+              <MenuItem>One</MenuItem>
+              <MenuItem>Two</MenuItem>
+            </Menu>
+          </MenuContainer>
           <MenuContainer position="left-start">
             <MenuButton>Left Start</MenuButton>
+            <Menu width={200}>
+              <MenuItem>One</MenuItem>
+              <MenuItem>Two</MenuItem>
+            </Menu>
+          </MenuContainer>
+          <MenuContainer position="left-end">
+            <MenuButton>Left End</MenuButton>
             <Menu width={200}>
               <MenuItem>One</MenuItem>
               <MenuItem>Two</MenuItem>
