@@ -106,7 +106,7 @@ const ContextMenuItem = ({ onClick, value, disabled, children, href, prefix, suf
     return (
       <Link
         className={clsx(
-          "!no-underline flex items-center gap-2 cursor-pointer px-2 py-2.5 w-full rounded-l-md hover:bg-gray-alpha-100 active:bg-gray-alpha-100 font-sans text-sm text-gray-1000 fill-gray-1000",
+          "!no-underline flex items-center gap-2 cursor-pointer px-2 py-2.5 w-full rounded-md hover:bg-gray-alpha-100 active:bg-gray-alpha-100 font-sans text-sm text-gray-1000 fill-gray-1000",
           disabled && "text-gray-700 fill-gray-700 cursor-default pointer-events-none"
         )}
         onMouseDown={(e) => e.preventDefault()}
@@ -123,7 +123,7 @@ const ContextMenuItem = ({ onClick, value, disabled, children, href, prefix, suf
   return (
     <li
       className={clsx(
-        "flex items-center gap-2 cursor-pointer px-2 py-2.5 w-full rounded-l-md hover:bg-gray-alpha-100 active:bg-gray-alpha-100 font-sans text-sm text-gray-1000 fill-gray-1000",
+        "flex items-center gap-2 cursor-pointer px-2 py-2.5 w-full rounded-md hover:bg-gray-alpha-100 active:bg-gray-alpha-100 font-sans text-sm text-gray-1000 fill-gray-1000",
         disabled && "text-gray-700 fill-gray-700 cursor-default pointer-events-none"
       )}
       onMouseDown={(e) => e.preventDefault()}
