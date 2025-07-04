@@ -95,6 +95,11 @@
     --ds-gray-700: hsla(0, 0%, 56%, 1);
     --ds-gray-1000: hsla(0, 0%, 9%, 1);
     --ds-progress-color: var(--ds-gray-1000);
+    --geist-foreground: #000;
+    --geist-error: #ee0000;
+    --geist-warning: #f5a623;
+    --geist-highlight-pink: #ff0080;
+    --geist-success: #0070f3;
 }
 
 /* Dark theme variables */
@@ -138,6 +143,8 @@
     --ds-gray-200: hsla(0, 0%, 12%, 1);
     --ds-gray-700: hsla(0, 0%, 56%, 1);
     --ds-gray-1000: hsla(0, 0%, 93%, 1);
+    --geist-foreground: #fff;
+    --geist-error: #ff0000;
 }
 
 /* Tailwind base styles */
