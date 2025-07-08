@@ -59,6 +59,8 @@
 
     --shadow-focus-ring: var(--ds-focus-ring);
     --shadow-small: var(--ds-shadow-small);
+
+    --animate-fade-spin: fade-spin 1.2s linear infinite;
 }
 
 /* Light theme variables */
@@ -175,4 +177,9 @@
     body {
         @apply bg-background text-foreground;
     }
+}
+
+@keyframes fade-spin {
+    0% { opacity: 0.15 }
+    100% { opacity: 1 }
 }
