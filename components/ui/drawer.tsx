@@ -25,7 +25,7 @@ export const Drawer: React.FC<DrawerProps> = ({ height, onDismiss, show, childre
       <Material
         type="menu"
         className={clsx(
-          "fixed bottom-0 left-0 w-full bg-background-100 shadow-lg transition-transform duration-300 z-[999999] rounded-t-lg rounded-b-none",
+          "fixed bottom-0 left-0 w-full max-h-full overflow-y-auto hide-scrollbar bg-background-100 shadow-lg transition-transform duration-300 z-[999999] rounded-t-lg rounded-b-none",
           show ? "translate-y-0" : "translate-y-full"
         )}
         style={{ height }}
