@@ -232,7 +232,7 @@ export const Scroller = ({
       )}
       <div className={clsx(
         "absolute left-0 right-0 w-full h-10 bg-gradient-to-b from-white dark:from-black/75 to-white/0 duration-300",
-        showTopOverlay ? "top-0" : "-top-10"
+        showTopOverlay ? (withButtons ? "top-10" : "top-0") : "-top-10"
       )} />
       <div className={clsx(
         "absolute left-0 right-0 w-full h-10 bg-gradient-to-t from-white dark:from-black/75 to-white/0 duration-300",
