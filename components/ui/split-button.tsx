@@ -42,7 +42,7 @@ export const SplitButton = ({
   return (
     <MenuContainer position={menuAlignment}>
       <Button
-        className="rounded-r-none border-r-0 float-left"
+        className="rounded-r-none border-r-0 float-left focus:shadow-none"
         onClick={(event) => {
           event.stopPropagation();
           event.preventDefault();
@@ -60,7 +60,7 @@ export const SplitButton = ({
         size={buttonProps?.size}
         shadow={buttonProps?.shadow}
         className={clsx(
-          "rounded-l-none",
+          "rounded-l-none focus:shadow-none",
           buttonProps?.type === "secondary" && "border-l-gray-300",
           (buttonProps?.type === "error" || buttonProps?.type === "warning") && "border-l border-l-gray-300",
           (buttonProps?.type === "primary" || buttonProps?.type === undefined) && "border-l border-l-[#404040] dark:border-[#cdcdcd]"
