@@ -126,20 +126,24 @@ export const Note = ({
           "flex items-center m-0",
           typeof label === "string" ? "gap-1" : size === "small" ? "gap-2" : "gap-3"
         )}>
-          {((typeof label !== "string" && label !== false) || label === undefined) && {
-            default: <DefaultIcon />,
-            success: <SuccessIcon />,
-            warning: <WarningIcon />,
-            error: <ErrorIcon />,
-            alert: <DefaultIcon />,
-            secondary: <DefaultIcon />,
-            violet: <DefaultIcon />,
-            cyan: <DefaultIcon />,
-            lite: <DefaultIcon />,
-            ghost: <DefaultIcon />,
-            tertiary: <DefaultIcon />,
-            "rotate-ccw": <DefaultIcon />
-          }[type]}
+          {((typeof label !== "string" && label !== false) || label === undefined) && (
+            <div className="w-4 h-4">
+              {{
+                default: <DefaultIcon />,
+                success: <SuccessIcon />,
+                warning: <WarningIcon />,
+                error: <ErrorIcon />,
+                alert: <DefaultIcon />,
+                secondary: <DefaultIcon />,
+                violet: <DefaultIcon />,
+                cyan: <DefaultIcon />,
+                lite: <DefaultIcon />,
+                ghost: <DefaultIcon />,
+                tertiary: <DefaultIcon />,
+                "rotate-ccw": <DefaultIcon />
+              }[type]}
+            </div>
+          )}
           {typeof label === "string" && (
             <span className="font-semibold whitespace-nowrap">{label}:</span>
           )}
