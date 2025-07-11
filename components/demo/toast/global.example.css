@@ -46,13 +46,14 @@
 
     --color-red-800: var(--ds-red-800);
     --color-red-900: var(--ds-red-900);
+    --color-blue-700: var(--ds-blue-700);
     --color-amber-800: var(--ds-amber-800);
     --color-amber-850: var(--ds-amber-850);
     --color-gray-100: var(--ds-gray-100);
     --color-gray-400: var(--ds-gray-400);
     --color-gray-700: var(--ds-gray-700);
     --color-gray-1000: var(--ds-gray-1000);
-    --color-gray-1000-h: var(--ds-gray-1000)-h;
+    --color-gray-1000-h: var(--ds-gray-1000-h);
     --color-gray-alpha-200: var(--ds-gray-alpha-200);
     --color-gray-alpha-400: var(--ds-gray-alpha-400);
     --color-background-100: var(--ds-background-100);
@@ -62,6 +63,8 @@
     --shadow-focus-ring: var(--ds-focus-ring);
     --shadow-border-small: var(--ds-shadow-border-small);
     --shadow-menu: var(--ds-shadow-menu);
+
+    --animate-fade-spin: fade-spin 1.2s linear infinite;
 }
 
 /* Light theme variables */
@@ -122,6 +125,7 @@
     --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
     --ds-shadow-border: 0 0 0 1px rgba(0, 0, 0, 0.08);
     --ds-shadow-small: 0px 2px 2px rgba(0, 0, 0, 0.04);
+    --ds-shadow-border-small: var(--ds-shadow-border), var(--ds-shadow-small);
 }
 
 /* Dark theme variables */
@@ -177,6 +181,7 @@
     --ds-background-100: hsla(0,0%,4%, 1);
     --ds-shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.145);
     --ds-shadow-small: 0px 1px 2px rgba(0, 0, 0, 0.16);
+    --ds-shadow-border-small: var(--ds-shadow-border), 0px 1px 2px rgba(0, 0, 0, 0.16);
 }
 
 /* Tailwind base styles */
