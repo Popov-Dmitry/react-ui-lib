@@ -52,6 +52,10 @@
     --color-gray-900: var(--ds-gray-900);
     --color-gray-1000: var(--ds-gray-1000);
     --color-background-100: var(--ds-background-100);
+
+    --color-blue-700: var(--ds-blue-700);
+    --color-trial-start: var(--ds-trial-start);
+    --color-trial-end: var(--ds-trial-end);
 }
 
 /* Light theme variables */
@@ -98,6 +102,10 @@
     --ds-gray-900: hsla(0, 0%, 40%, 1);
     --ds-gray-1000: hsla(0, 0%, 9%, 1);
     --ds-background-100: hsla(0, 0%, 100%, 1);
+
+    --ds-blue-700: oklch(57.61% 0.2508 258.23);
+    --ds-trial-start: rgb(0, 112, 243);
+    --ds-trial-end: rgb(248, 28, 229);
 }
 
 /* Dark theme variables */
@@ -143,6 +151,8 @@
     --ds-gray-900: hsla(0, 0%, 63%, 1);
     --ds-gray-1000: hsla(0, 0%, 93%, 1);
     --ds-background-100: hsla(0,0%,4%, 1);
+
+    --ds-blue-700: oklch(57.61% 0.2321 258.23);
 }
 
 /* Tailwind base styles */

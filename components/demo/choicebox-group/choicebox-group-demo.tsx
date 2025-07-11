@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { ChoiceboxGroup } from "@/components/ui/choicebox-group";
 import { Badge } from "@/components/ui/badge";
 
-
 export const ChoiceboxGroupDemo = () => {
   const [value1, setValue1] = useState<string>("trial");
   const [value2, setValue2] = useState<string[]>([]);
